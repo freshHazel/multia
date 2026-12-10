@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+# Immutable project release and one Slurm job per stage. No raw survey inputs.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+host=myxjtluserver
+remote=/gpfs/work/int/zhiruifan20/fmp
+files=(backend/{__init__,decision,domain}.py backend/peer_choice/*.py backend/peer_choice/experiment_registry.json backend/interaction/{__init__,design,population,natural,peer,opportunities,request_audit,analysis,store}.py scripts/peer-choice-3.slurm scripts/verify-peer-choice-3.py)
+release=$(shasum -a 256 "${files[@]}" | shasum -a 256 | cut -c1-16)
+target="$remote/course-choice-30/$release"
+action=${1:?deploy, submit, state or fetch}
+case "$action" in
+location) echo "$target";;
+deploy)
+  ssh -o BatchMode=yes "$host" "mkdir -p $target/artifacts/fmp-peer-choice-3"
+  rsync -acR "${files[@]}" "$host:$target/"
+  echo "$target"
+  ;;
+submit-v2-pair)
+  bash "$0" submit network-v2
+  bash "$0" submit isolation-v2
+  ;;
+submit|state|fetch)
+  stage=${2:?pilot, network or isolation}
+  case "$stage" in
+    smoke-v2) rid=smoke5-native-v2-s7;;
+    smoke-v2-retry) rid=smoke5-native-v2-s11;;
+    network-v2) rid=natural30-required-appraisal-v2-five-day-s42;;
+    isolation-v2) rid=control30-required-appraisal-v2-five-day-s42;;
+    pilot) rid=hpc6-five-day-s42;; network) rid=natural30-five-day-s42;; network-required) rid=natural30-required-deadline-five-day-s42;; isolation) rid=control30-five-day-s42;; isolation-required) rid=control30-required-deadline-five-day-s42;; *) exit 2;; esac
+  receipt="artifacts/fmp-peer-choice-3/.jobs/$rid.job"
+  if [[ "$action" != submit && -s "$receipt.release" ]]; then
+    saved=$(cat "$receipt.release")
+    [[ "$saved" =~ ^[a-f0-9]{16}$ ]] || exit 2
+    target="$remote/course-choice-30/$saved"
+  fi
+  if [[ "$action" == submit ]]; then
+    if [[ "$stage" == *-v2 || "$stage" == smoke-v2-retry ]]; then
+      if [[ "$stage" != smoke-v2* ]]; then
+        .venv/bin/python scripts/check-appraisal-smoke.py
+        rsync -ac artifacts/v2-frozen-opening.json "$host:$target/artifacts/"
+        rsync -ac smoke-v2/formal-manifest.json "$host:$target/artifacts/v2-formal-manifest.json"
+      fi
+      git diff --quiet HEAD -- "${files[@]}" || { echo 'Commit the submitted simulation code first' >&2; exit 1; }
+    else
+      .venv/bin/python scripts/check-study-release.py "$stage"
+    fi
+    job=$(ssh -o BatchMode=yes "$host" bash -s -- "$target" "$stage" "$rid" "$(git rev-parse HEAD)" < scripts/submit-study-remote.sh)
+    [[ "$job" =~ ^[0-9]+$ ]] || { echo "Unexpected Slurm job ID: $job" >&2; exit 1; }
+    mkdir -p "artifacts/fmp-peer-choice-3/.jobs"
+    printf '%s\n' "$job" > "$receipt.tmp"
+    mv "$receipt.tmp" "$receipt"
+    printf '%s\n' "$release" > "$receipt.release"
+    printf '%s\n' "$job"
+  elif [[ "$action" == state ]];then
+    ssh -o BatchMode=yes "$host" "cd $target && if test -s artifacts/$rid.job; then x=\$(cat artifacts/$rid.job); sacct -X -n -P -j \$x -o JobID,State,Elapsed,ExitCode; else echo NOT_SUBMITTED; fi"
+  else
+    folder="artifacts/fmp-peer-choice-3/$rid"
+    mkdir -p artifacts/fmp-peer-choice-3
+    tmp=$(mktemp -d "artifacts/fmp-peer-choice-3/.incoming-$rid-XXXXXX")
+    rsync -ac "$host:$target/$folder/" "$tmp/"
+    # A partial or corrupt download cannot replace a stable local package.
+    .venv/bin/python - "$tmp" "$folder" <<'PY'
+import hashlib,json,os,sqlite3,sys
+from pathlib import Path
+from backend.peer_choice.engine import digest
+src,dest=map(Path,sys.argv[1:])
+d=json.loads((src/'run.json').read_text())
+h=d.pop('payload_sha256')
+if digest(d)!=h or d['config']['run_id']!=dest.name or d['config']['protocol']!='fmp-peer-choice-3':
+    raise ValueError('Invalid fetched run')
+with sqlite3.connect((src/'study.sqlite').resolve().as_uri()+'?mode=ro',uri=True) as db:
+    if db.execute('pragma integrity_check').fetchone()[0]!='ok':raise ValueError('Invalid SQLite')
+if dest.exists():
+    if (src/'run.json').read_bytes()!=(dest/'run.json').read_bytes():raise ValueError('Local package conflict')
+else:
+    os.rename(src,dest)
+print(dest,h)
+PY
+  fi
+  ;;
+*) exit 2;;
+esac

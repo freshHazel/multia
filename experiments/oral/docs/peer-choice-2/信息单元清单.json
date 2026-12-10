@@ -1,0 +1,3881 @@
+{
+  "units": [
+    {
+      "course": "1",
+      "dimension": "public_card",
+      "content": "Students apply statistical methods to practical data projects. Project and presentation. Individual or group project. End-of-term project. Milestone comments. Weekly hours and expected grades are unknown.",
+      "source_type": "course_card",
+      "year": "current",
+      "holder": "all",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "slots",
+      "content": "['1']",
+      "source_type": "eligibility_fact",
+      "year": "current",
+      "holder": "all",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "prerequisites",
+      "content": "[]",
+      "source_type": "eligibility_fact",
+      "year": "current",
+      "holder": "all",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "credits",
+      "content": "5",
+      "source_type": "eligibility_fact",
+      "year": "current",
+      "holder": "all",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "unspecified",
+      "content": "The current handbook lists individual or group project submissions",
+      "source_type": "handbook",
+      "year": "current",
+      "holder": "handbook",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "assessment",
+      "content": "A presentation is required",
+      "source_type": "handbook",
+      "year": "current",
+      "holder": "handbook",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "workload",
+      "content": "The date and weekly hours have not been announced",
+      "source_type": "handbook",
+      "year": "current",
+      "holder": "handbook",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "public_card",
+      "content": "Students design software in staged exercises. Three design exercises. Individual submissions. Staggered deadlines. Written exercise feedback. Weekly hours and expected grades are unknown.",
+      "source_type": "course_card",
+      "year": "current",
+      "holder": "all",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "slots",
+      "content": "['2']",
+      "source_type": "eligibility_fact",
+      "year": "current",
+      "holder": "all",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "prerequisites",
+      "content": "[]",
+      "source_type": "eligibility_fact",
+      "year": "current",
+      "holder": "all",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "credits",
+      "content": "5",
+      "source_type": "eligibility_fact",
+      "year": "current",
+      "holder": "all",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "teaching",
+      "content": "The current handbook lists three individual design exercises with written feedback",
+      "source_type": "handbook",
+      "year": "current",
+      "holder": "handbook",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "public_card",
+      "content": "Students explore intelligent systems through readings and lab work. Laboratory work and written exam. Individual exam. Weekly labs and final exam. Lab feedback. Weekly hours and expected grades are unknown.",
+      "source_type": "course_card",
+      "year": "current",
+      "holder": "all",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "slots",
+      "content": "['3']",
+      "source_type": "eligibility_fact",
+      "year": "current",
+      "holder": "all",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "prerequisites",
+      "content": "[]",
+      "source_type": "eligibility_fact",
+      "year": "current",
+      "holder": "all",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "credits",
+      "content": "5",
+      "source_type": "eligibility_fact",
+      "year": "current",
+      "holder": "all",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "assessment",
+      "content": "The current handbook lists laboratory work and an individual written exam",
+      "source_type": "handbook",
+      "year": "current",
+      "holder": "handbook",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "public_card",
+      "content": "Students investigate user needs through case analysis. Case report and short oral presentation. Individual presentation. Report and presentation near term end. Report feedback. Weekly hours and expected grades are unknown.",
+      "source_type": "course_card",
+      "year": "current",
+      "holder": "all",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "slots",
+      "content": "['4']",
+      "source_type": "eligibility_fact",
+      "year": "current",
+      "holder": "all",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "prerequisites",
+      "content": "[]",
+      "source_type": "eligibility_fact",
+      "year": "current",
+      "holder": "all",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "credits",
+      "content": "5",
+      "source_type": "eligibility_fact",
+      "year": "current",
+      "holder": "all",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "assessment",
+      "content": "The current handbook lists a case report and a short oral presentation",
+      "source_type": "handbook",
+      "year": "current",
+      "holder": "handbook",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is avoiding dependence on group scheduling.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S01",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I have little experience choosing electives.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S01",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "contact_background",
+      "content": "S02: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S01",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "contact_background",
+      "content": "S50: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S01",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "workload",
+      "content": "Last year I found the workload uneven around project milestones.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S01",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "difficulty",
+      "content": "Last year I found the final assignment more difficult than earlier work.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S01",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is fitting coursework around limited available evenings.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S02",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "A project helped me discover an interest.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S02",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "difficulty",
+      "content": "Last year I found the final assignment more difficult than earlier work.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S02",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "workload",
+      "content": "Last year I found the workload uneven around project milestones.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S02",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is predictable grading and clear assessment requirements.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S03",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I struggled to coordinate a previous group deliverable.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S03",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "contact_background",
+      "content": "S53: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S03",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is fitting coursework around limited available evenings.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S04",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "Written feedback helped me on a previous assignment.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S04",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "difficulty",
+      "content": "Last year I found the final assignment more difficult than earlier work.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S04",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is receiving feedback before the next assessed task.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S05",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "A project helped me discover an interest.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S05",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "contact_background",
+      "content": "S18: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S05",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "assessment",
+      "content": "A classmate relayed a previous student’s account of frequent assignments last year.",
+      "source_type": "relayed",
+      "year": "previous academic year",
+      "holder": "S05",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "workload",
+      "content": "Last year I found the workload uneven around project milestones.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S05",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "peer_intent",
+      "content": "S33: considering",
+      "source_type": "peer_intent",
+      "year": "pre-opening",
+      "holder": "S05",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is avoiding dependence on group scheduling.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S06",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I struggled to coordinate a previous group deliverable.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S06",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "contact_background",
+      "content": "S04: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S06",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "contact_background",
+      "content": "S16: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S06",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "contact_background",
+      "content": "S40: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S06",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "assessment",
+      "content": "Last year’s published course outline listed written assignments.",
+      "source_type": "public",
+      "year": "previous academic year",
+      "holder": "S06",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is fitting coursework around limited available evenings.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S07",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "Written feedback helped me on a previous assignment.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S07",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "assessment",
+      "content": "A classmate relayed a previous student’s account of frequent assignments last year.",
+      "source_type": "relayed",
+      "year": "previous academic year",
+      "holder": "S07",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "difficulty",
+      "content": "Last year I found the final assignment more difficult than earlier work.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S07",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is receiving feedback before the next assessed task.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S08",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I have little experience choosing electives.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S08",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "contact_background",
+      "content": "S04: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S08",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "contact_background",
+      "content": "S29: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S08",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "contact_background",
+      "content": "S54: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S08",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "contact_background",
+      "content": "S57: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S08",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "teaching",
+      "content": "Last year the instructor used worked examples that helped me.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S08",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is avoiding dependence on group scheduling.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S09",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "A project helped me discover an interest.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S09",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "contact_background",
+      "content": "S29: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S09",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "contact_background",
+      "content": "S52: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S09",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "workload",
+      "content": "Last year I found the workload uneven around project milestones.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S09",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "teaching",
+      "content": "Last year I found the grading feedback stricter than I expected.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S09",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "Study a subject closely matching my interest in product design",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S10",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "Written feedback helped me on a previous assignment.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S10",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "contact_background",
+      "content": "S16: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S10",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "assessment",
+      "content": "A classmate relayed a previous student’s account of frequent assignments last year.",
+      "source_type": "relayed",
+      "year": "previous academic year",
+      "holder": "S10",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is fitting coursework around limited available evenings.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S11",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I struggled to coordinate a previous group deliverable.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S11",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "contact_background",
+      "content": "S22: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S11",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "contact_background",
+      "content": "S56: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S11",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "peer_intent",
+      "content": "S56: considering",
+      "source_type": "peer_intent",
+      "year": "pre-opening",
+      "holder": "S11",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is predictable grading and clear assessment requirements.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S12",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "Written feedback helped me on a previous assignment.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S12",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "contact_background",
+      "content": "S02: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S12",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "contact_background",
+      "content": "S31: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S12",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "assessment",
+      "content": "A classmate relayed a previous student’s account of frequent assignments last year.",
+      "source_type": "relayed",
+      "year": "previous academic year",
+      "holder": "S12",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is receiving feedback before the next assessed task.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S13",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I have little experience choosing electives.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S13",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "contact_background",
+      "content": "S18: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S13",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "peer_intent",
+      "content": "S18: considering",
+      "source_type": "peer_intent",
+      "year": "pre-opening",
+      "holder": "S13",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is receiving feedback before the next assessed task.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S14",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I struggled to coordinate a previous group deliverable.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S14",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "peer_intent",
+      "content": "S07: considering",
+      "source_type": "peer_intent",
+      "year": "pre-opening",
+      "holder": "S14",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is predictable grading and clear assessment requirements.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S15",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "A project helped me discover an interest.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S15",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "difficulty",
+      "content": "Last year I found the final assignment more difficult than earlier work.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S15",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "Study a subject closely matching my interest in software development",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S16",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I struggled to coordinate a previous group deliverable.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S16",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "teaching",
+      "content": "Last year the instructor used worked examples that helped me.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S16",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "teaching",
+      "content": "Last year the instructor used worked examples that helped me.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S16",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is predictable grading and clear assessment requirements.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S17",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I struggled to coordinate a previous group deliverable.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S17",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "assessment",
+      "content": "A classmate relayed a previous student’s account of frequent assignments last year.",
+      "source_type": "relayed",
+      "year": "previous academic year",
+      "holder": "S17",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "teaching",
+      "content": "Last year the instructor used worked examples that helped me.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S17",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "Study a subject closely matching my interest in data analysis",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S18",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I have little experience choosing electives.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S18",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "contact_background",
+      "content": "S17: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S18",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "workload",
+      "content": "Last year I found the workload uneven around project milestones.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S18",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "assessment",
+      "content": "A classmate relayed a previous student’s account of frequent assignments last year.",
+      "source_type": "relayed",
+      "year": "previous academic year",
+      "holder": "S18",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is fitting coursework around limited available evenings.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S19",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "Written feedback helped me on a previous assignment.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S19",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is receiving feedback before the next assessed task.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S20",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I have little experience choosing electives.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S20",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "contact_background",
+      "content": "S22: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S20",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is predictable grading and clear assessment requirements.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S21",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I struggled to coordinate a previous group deliverable.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S21",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "peer_intent",
+      "content": "S63: considering",
+      "source_type": "peer_intent",
+      "year": "pre-opening",
+      "holder": "S21",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "Study a subject closely matching my interest in software development",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S22",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "Written feedback helped me on a previous assignment.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S22",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "contact_background",
+      "content": "S02: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S22",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "contact_background",
+      "content": "S08: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S22",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "contact_background",
+      "content": "S17: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S22",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "contact_background",
+      "content": "S29: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S22",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "contact_background",
+      "content": "S57: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S22",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "difficulty",
+      "content": "Last year I found the final assignment more difficult than earlier work.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S22",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is receiving feedback before the next assessed task.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S23",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "Written feedback helped me on a previous assignment.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S23",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "difficulty",
+      "content": "Last year I found the final assignment more difficult than earlier work.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S23",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is receiving feedback before the next assessed task.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S24",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I have little experience choosing electives.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S24",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is predictable grading and clear assessment requirements.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S25",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I have little experience choosing electives.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S25",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "contact_background",
+      "content": "S36: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S25",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "workload",
+      "content": "Last year I found the workload uneven around project milestones.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S25",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "difficulty",
+      "content": "Last year I found the final assignment more difficult than earlier work.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S25",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "peer_intent",
+      "content": "S43: considering",
+      "source_type": "peer_intent",
+      "year": "pre-opening",
+      "holder": "S25",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is fitting coursework around limited available evenings.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S26",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "Written feedback helped me on a previous assignment.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S26",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "Study a subject closely matching my interest in artificial intelligence",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S27",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I have little experience choosing electives.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S27",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "teaching",
+      "content": "Last year I found the grading feedback stricter than I expected.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S27",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "workload",
+      "content": "Last year I found the workload uneven around project milestones.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S27",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "peer_intent",
+      "content": "S56: considering",
+      "source_type": "peer_intent",
+      "year": "pre-opening",
+      "holder": "S27",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is predictable grading and clear assessment requirements.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S28",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I have little experience choosing electives.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S28",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is predictable grading and clear assessment requirements.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S29",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I struggled to coordinate a previous group deliverable.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S29",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "contact_background",
+      "content": "S18: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S29",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "contact_background",
+      "content": "S31: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S29",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "teaching",
+      "content": "Last year I found the grading feedback stricter than I expected.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S29",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "peer_intent",
+      "content": "S18: considering",
+      "source_type": "peer_intent",
+      "year": "pre-opening",
+      "holder": "S29",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is receiving feedback before the next assessed task.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S30",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I struggled to coordinate a previous group deliverable.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S30",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "peer_intent",
+      "content": "S31: considering",
+      "source_type": "peer_intent",
+      "year": "pre-opening",
+      "holder": "S30",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is predictable grading and clear assessment requirements.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S31",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I struggled to coordinate a previous group deliverable.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S31",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "contact_background",
+      "content": "S15: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S31",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "teaching",
+      "content": "Last year I found the grading feedback stricter than I expected.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S31",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "difficulty",
+      "content": "Last year I found the final assignment more difficult than earlier work.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S31",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "peer_intent",
+      "content": "S24: considering",
+      "source_type": "peer_intent",
+      "year": "pre-opening",
+      "holder": "S31",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is fitting coursework around limited available evenings.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S32",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I have little experience choosing electives.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S32",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is predictable grading and clear assessment requirements.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S33",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "A project helped me discover an interest.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S33",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "contact_background",
+      "content": "S01: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S33",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "peer_intent",
+      "content": "S44: considering",
+      "source_type": "peer_intent",
+      "year": "pre-opening",
+      "holder": "S33",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is receiving feedback before the next assessed task.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S34",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I have little experience choosing electives.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S34",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "contact_background",
+      "content": "S02: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S34",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "contact_background",
+      "content": "S57: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S34",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "assessment",
+      "content": "A classmate relayed a previous student’s account of frequent assignments last year.",
+      "source_type": "relayed",
+      "year": "previous academic year",
+      "holder": "S34",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "assessment",
+      "content": "Last year’s published course outline listed written assignments.",
+      "source_type": "public",
+      "year": "previous academic year",
+      "holder": "S34",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "peer_intent",
+      "content": "S57: considering",
+      "source_type": "peer_intent",
+      "year": "pre-opening",
+      "holder": "S34",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is predictable grading and clear assessment requirements.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S35",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I struggled to coordinate a previous group deliverable.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S35",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "contact_background",
+      "content": "S08: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S35",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "teaching",
+      "content": "Last year I found the grading feedback stricter than I expected.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S35",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "Study a subject closely matching my interest in product design",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S36",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "Written feedback helped me on a previous assignment.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S36",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "workload",
+      "content": "Last year I found the workload uneven around project milestones.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S36",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "difficulty",
+      "content": "Last year I found the final assignment more difficult than earlier work.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S36",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is fitting coursework around limited available evenings.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S37",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "A project helped me discover an interest.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S37",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "assessment",
+      "content": "A classmate relayed a previous student’s account of frequent assignments last year.",
+      "source_type": "relayed",
+      "year": "previous academic year",
+      "holder": "S37",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "difficulty",
+      "content": "Last year I found the final assignment more difficult than earlier work.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S37",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "Study a subject closely matching my interest in software development",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S38",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I have little experience choosing electives.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S38",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is receiving feedback before the next assessed task.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S39",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I have little experience choosing electives.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S39",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "contact_background",
+      "content": "S15: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S39",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "assessment",
+      "content": "A classmate relayed a previous student’s account of frequent assignments last year.",
+      "source_type": "relayed",
+      "year": "previous academic year",
+      "holder": "S39",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is avoiding dependence on group scheduling.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S40",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "A project helped me discover an interest.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S40",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "contact_background",
+      "content": "S59: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S40",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "teaching",
+      "content": "Last year I found the grading feedback stricter than I expected.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S40",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is receiving feedback before the next assessed task.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S41",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I struggled to coordinate a previous group deliverable.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S41",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is fitting coursework around limited available evenings.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S42",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "Written feedback helped me on a previous assignment.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S42",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "contact_background",
+      "content": "S67: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S42",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "workload",
+      "content": "Last year I found the workload uneven around project milestones.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S42",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is predictable grading and clear assessment requirements.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S43",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "Written feedback helped me on a previous assignment.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S43",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "contact_background",
+      "content": "S29: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S43",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "contact_background",
+      "content": "S36: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S43",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "assessment",
+      "content": "A classmate relayed a previous student’s account of frequent assignments last year.",
+      "source_type": "relayed",
+      "year": "previous academic year",
+      "holder": "S43",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is predictable grading and clear assessment requirements.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S44",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "Written feedback helped me on a previous assignment.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S44",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is receiving feedback before the next assessed task.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S45",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I struggled to coordinate a previous group deliverable.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S45",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "contact_background",
+      "content": "S15: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S45",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "assessment",
+      "content": "A classmate relayed a previous student’s account of frequent assignments last year.",
+      "source_type": "relayed",
+      "year": "previous academic year",
+      "holder": "S45",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "Study a subject closely matching my interest in data analysis",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S46",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "A project helped me discover an interest.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S46",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "contact_background",
+      "content": "S09: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S46",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "teaching",
+      "content": "Last year the instructor used worked examples that helped me.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S46",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "Study a subject closely matching my interest in artificial intelligence",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S47",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I struggled to coordinate a previous group deliverable.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S47",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "workload",
+      "content": "Last year I found the workload uneven around project milestones.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S47",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "difficulty",
+      "content": "Last year I found the final assignment more difficult than earlier work.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S47",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "Study a subject closely matching my interest in product design",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S48",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I struggled to coordinate a previous group deliverable.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S48",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "contact_background",
+      "content": "S04: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S48",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "peer_intent",
+      "content": "S20: considering",
+      "source_type": "peer_intent",
+      "year": "pre-opening",
+      "holder": "S48",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is predictable grading and clear assessment requirements.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S49",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I struggled to coordinate a previous group deliverable.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S49",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is avoiding dependence on group scheduling.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S50",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "Written feedback helped me on a previous assignment.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S50",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "contact_background",
+      "content": "S60: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S50",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "assessment",
+      "content": "A classmate relayed a previous student’s account of frequent assignments last year.",
+      "source_type": "relayed",
+      "year": "previous academic year",
+      "holder": "S50",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "teaching",
+      "content": "Last year the instructor used worked examples that helped me.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S50",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is receiving feedback before the next assessed task.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S51",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I have little experience choosing electives.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S51",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "contact_background",
+      "content": "S01: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S51",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is fitting coursework around limited available evenings.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S52",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "A project helped me discover an interest.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S52",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "assessment",
+      "content": "Last year’s published course outline listed written assignments.",
+      "source_type": "public",
+      "year": "previous academic year",
+      "holder": "S52",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "difficulty",
+      "content": "Last year I found the final assignment more difficult than earlier work.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S52",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is fitting coursework around limited available evenings.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S53",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I struggled to coordinate a previous group deliverable.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S53",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "workload",
+      "content": "Last year I found the workload uneven around project milestones.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S53",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "assessment",
+      "content": "A classmate relayed a previous student’s account of frequent assignments last year.",
+      "source_type": "relayed",
+      "year": "previous academic year",
+      "holder": "S53",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is predictable grading and clear assessment requirements.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S54",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I struggled to coordinate a previous group deliverable.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S54",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "contact_background",
+      "content": "S37: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S54",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "contact_background",
+      "content": "S46: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S54",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "difficulty",
+      "content": "Last year I found the final assignment more difficult than earlier work.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S54",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "assessment",
+      "content": "Last year’s published course outline listed written assignments.",
+      "source_type": "public",
+      "year": "previous academic year",
+      "holder": "S54",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is receiving feedback before the next assessed task.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S55",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "A project helped me discover an interest.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S55",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "contact_background",
+      "content": "S54: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S55",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "assessment",
+      "content": "A classmate relayed a previous student’s account of frequent assignments last year.",
+      "source_type": "relayed",
+      "year": "previous academic year",
+      "holder": "S55",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "assessment",
+      "content": "A classmate relayed a previous student’s account of frequent assignments last year.",
+      "source_type": "relayed",
+      "year": "previous academic year",
+      "holder": "S55",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "peer_intent",
+      "content": "S02: considering",
+      "source_type": "peer_intent",
+      "year": "pre-opening",
+      "holder": "S55",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is predictable grading and clear assessment requirements.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S56",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "A project helped me discover an interest.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S56",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "contact_background",
+      "content": "S46: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S56",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "teaching",
+      "content": "Last year the instructor used worked examples that helped me.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S56",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "assessment",
+      "content": "Last year’s published course outline listed written assignments.",
+      "source_type": "public",
+      "year": "previous academic year",
+      "holder": "S56",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is fitting coursework around limited available evenings.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S57",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "A project helped me discover an interest.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S57",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "teaching",
+      "content": "Last year I found the grading feedback stricter than I expected.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S57",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "assessment",
+      "content": "Last year’s published course outline listed written assignments.",
+      "source_type": "public",
+      "year": "previous academic year",
+      "holder": "S57",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "peer_intent",
+      "content": "S63: considering",
+      "source_type": "peer_intent",
+      "year": "pre-opening",
+      "holder": "S57",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is predictable grading and clear assessment requirements.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S58",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I have little experience choosing electives.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S58",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "contact_background",
+      "content": "S27: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S58",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "contact_background",
+      "content": "S50: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S58",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "peer_intent",
+      "content": "S65: considering",
+      "source_type": "peer_intent",
+      "year": "pre-opening",
+      "holder": "S58",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "Study a subject closely matching my interest in artificial intelligence",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S59",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I struggled to coordinate a previous group deliverable.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S59",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "contact_background",
+      "content": "S16: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S59",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "contact_background",
+      "content": "S40: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S59",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "contact_background",
+      "content": "S68: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S59",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "assessment",
+      "content": "A classmate relayed a previous student’s account of frequent assignments last year.",
+      "source_type": "relayed",
+      "year": "previous academic year",
+      "holder": "S59",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "teaching",
+      "content": "Last year I found the grading feedback stricter than I expected.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S59",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is fitting coursework around limited available evenings.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S60",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "Written feedback helped me on a previous assignment.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S60",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "teaching",
+      "content": "Last year the instructor used worked examples that helped me.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S60",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "teaching",
+      "content": "Last year I found the grading feedback stricter than I expected.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S60",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "Study a subject closely matching my interest in software development",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S61",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "Written feedback helped me on a previous assignment.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S61",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "contact_background",
+      "content": "S52: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S61",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "peer_intent",
+      "content": "S52: considering",
+      "source_type": "peer_intent",
+      "year": "pre-opening",
+      "holder": "S61",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is fitting coursework around limited available evenings.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S62",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "A project helped me discover an interest.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S62",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "teaching",
+      "content": "Last year the instructor used worked examples that helped me.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S62",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "Study a subject closely matching my interest in software development",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S63",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I struggled to coordinate a previous group deliverable.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S63",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "contact_background",
+      "content": "S16: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S63",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "contact_background",
+      "content": "S22: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S63",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "peer_intent",
+      "content": "S22: considering",
+      "source_type": "peer_intent",
+      "year": "pre-opening",
+      "holder": "S63",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is avoiding dependence on group scheduling.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S64",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "A project helped me discover an interest.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S64",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "contact_background",
+      "content": "S40: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S64",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "Study a subject closely matching my interest in data analysis",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S65",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I struggled to coordinate a previous group deliverable.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S65",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "contact_background",
+      "content": "S35: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S65",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "assessment",
+      "content": "Last year’s published course outline listed written assignments.",
+      "source_type": "public",
+      "year": "previous academic year",
+      "holder": "S65",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "assessment",
+      "content": "A classmate relayed a previous student’s account of frequent assignments last year.",
+      "source_type": "relayed",
+      "year": "previous academic year",
+      "holder": "S65",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is fitting coursework around limited available evenings.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S66",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I have little experience choosing electives.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S66",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "contact_background",
+      "content": "S18: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S66",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "assessment",
+      "content": "A classmate relayed a previous student’s account of frequent assignments last year.",
+      "source_type": "relayed",
+      "year": "previous academic year",
+      "holder": "S66",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "peer_intent",
+      "content": "S58: considering",
+      "source_type": "peer_intent",
+      "year": "pre-opening",
+      "holder": "S66",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is avoiding dependence on group scheduling.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S67",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "Written feedback helped me on a previous assignment.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S67",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "contact_background",
+      "content": "S35: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S67",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "contact_background",
+      "content": "S57: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S67",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "teaching",
+      "content": "Last year the instructor used worked examples that helped me.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S67",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "assessment",
+      "content": "A classmate relayed a previous student’s account of frequent assignments last year.",
+      "source_type": "relayed",
+      "year": "previous academic year",
+      "holder": "S67",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is fitting coursework around limited available evenings.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S68",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "A project helped me discover an interest.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S68",
+      "origin": "synthetic"
+    },
+    {
+      "course": "1",
+      "dimension": "teaching",
+      "content": "Last year I found the grading feedback stricter than I expected.",
+      "source_type": "firsthand",
+      "year": "previous academic year",
+      "holder": "S68",
+      "origin": "synthetic"
+    },
+    {
+      "course": "2",
+      "dimension": "peer_intent",
+      "content": "S02: considering",
+      "source_type": "peer_intent",
+      "year": "pre-opening",
+      "holder": "S68",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is receiving feedback before the next assessed task.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S69",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "I have little experience choosing electives.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S69",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "contact_background",
+      "content": "S42: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S69",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "assessment",
+      "content": "A classmate relayed a previous student’s account of frequent assignments last year.",
+      "source_type": "relayed",
+      "year": "previous academic year",
+      "holder": "S69",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_priority",
+      "content": "All four subject areas are acceptable to me. My priority is predictable grading and clear assessment requirements.",
+      "source_type": "personal_tradeoff",
+      "year": "opening",
+      "holder": "S70",
+      "origin": "synthetic"
+    },
+    {
+      "course": null,
+      "dimension": "personal_experience",
+      "content": "A project helped me discover an interest.",
+      "source_type": "personal_experience",
+      "year": "previous",
+      "holder": "S70",
+      "origin": "synthetic"
+    },
+    {
+      "course": "4",
+      "dimension": "contact_background",
+      "content": "S05: Previously mentioned taking this course",
+      "source_type": "contact_hint",
+      "year": "previous academic year",
+      "holder": "S70",
+      "origin": "synthetic"
+    },
+    {
+      "course": "3",
+      "dimension": "peer_intent",
+      "content": "S64: considering",
+      "source_type": "peer_intent",
+      "year": "pre-opening",
+      "holder": "S70",
+      "origin": "synthetic"
+    }
+  ],
+  "questions": [
+    {
+      "student": "S01",
+      "question": "What is the weekly project workload for Software Design?",
+      "course": [
+        "2"
+      ],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S01",
+      "question": "What is the exam format for Data Practice?",
+      "course": [
+        "1"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": [
+        "S55"
+      ]
+    },
+    {
+      "student": "S02",
+      "question": "What did previous students find difficult about Data Practice?",
+      "course": [
+        "1"
+      ],
+      "dimension": "difficulty",
+      "candidate_holders": []
+    },
+    {
+      "student": "S03",
+      "question": "What are my contacts considering, and why?",
+      "course": [],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S03",
+      "question": "What is the weekly project workload for Interaction Research?",
+      "course": [
+        "4"
+      ],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S04",
+      "question": "What is the expected time commitment per week? Are the design exercises cumulative or standalone? How detailed is the written feedback provided?",
+      "course": [],
+      "dimension": "teaching",
+      "candidate_holders": []
+    },
+    {
+      "student": "S05",
+      "question": "What is the exam format for Software Design?",
+      "course": [
+        "2"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": [
+        "S18"
+      ]
+    },
+    {
+      "student": "S05",
+      "question": "What is the exam format for Interaction Research?",
+      "course": [
+        "4"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": []
+    },
+    {
+      "student": "S06",
+      "question": "Would the practical experience in Data Practice be worth my time?",
+      "course": [
+        "1"
+      ],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S06",
+      "question": "What is the weekly project workload for Data Practice?",
+      "course": [
+        "1"
+      ],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S07",
+      "question": "What are my contacts considering, and why?",
+      "course": [],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S07",
+      "question": "What is the weekly project workload for Software Design?",
+      "course": [
+        "2"
+      ],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S08",
+      "question": "What is the typical workload for the case report and presentation?",
+      "course": [],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S08",
+      "question": "How detailed is the feedback provided on the case report?",
+      "course": [],
+      "dimension": "teaching",
+      "candidate_holders": []
+    },
+    {
+      "student": "S08",
+      "question": "Are there opportunities for revision based on the feedback?",
+      "course": [],
+      "dimension": "teaching",
+      "candidate_holders": []
+    },
+    {
+      "student": "S09",
+      "question": "What did previous students find difficult about Interaction Research?",
+      "course": [
+        "4"
+      ],
+      "dimension": "difficulty",
+      "candidate_holders": [
+        "S31",
+        "S52"
+      ]
+    },
+    {
+      "student": "S09",
+      "question": "What is the presentation schedule for Interaction Research?",
+      "course": [
+        "4"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": []
+    },
+    {
+      "student": "S10",
+      "question": "How much time will the case analysis and report require? Will it be manageable with my 15 free hours?",
+      "course": [],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S12",
+      "question": "What did previous students find difficult about Software Design?",
+      "course": [
+        "2"
+      ],
+      "dimension": "difficulty",
+      "candidate_holders": [
+        "S02"
+      ]
+    },
+    {
+      "student": "S13",
+      "question": "What are my contacts considering, and why?",
+      "course": [],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S13",
+      "question": "What is the workload distribution for the project? How detailed are the milestone comments? Are there opportunities for individual or group work?",
+      "course": [],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S14",
+      "question": "What did previous students find difficult about Data Practice?",
+      "course": [
+        "1"
+      ],
+      "dimension": "difficulty",
+      "candidate_holders": []
+    },
+    {
+      "student": "S14",
+      "question": "What is the weekly project workload for Intelligent Systems?",
+      "course": [
+        "3"
+      ],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S15",
+      "question": "What is the presentation schedule for Intelligent Systems?",
+      "course": [
+        "3"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": []
+    },
+    {
+      "student": "S15",
+      "question": "What is the exam format for Interaction Research?",
+      "course": [
+        "4"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": []
+    },
+    {
+      "student": "S16",
+      "question": "What is the difficulty level of the design exercises?",
+      "course": [],
+      "dimension": "difficulty",
+      "candidate_holders": []
+    },
+    {
+      "student": "S16",
+      "question": "How much prior programming experience is assumed?",
+      "course": [],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S17",
+      "question": "What are my contacts considering, and why?",
+      "course": [],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S17",
+      "question": "What is the weekly project workload for Interaction Research?",
+      "course": [
+        "4"
+      ],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S17",
+      "question": "What is the typical weekly workload for Software Design?",
+      "course": [
+        "2"
+      ],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S17",
+      "question": "Are the design exercises clearly defined with specific criteria for success?",
+      "course": [],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S18",
+      "question": "What is the presentation schedule for Data Practice?",
+      "course": [
+        "1"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": [
+        "S17",
+        "S52"
+      ]
+    },
+    {
+      "student": "S18",
+      "question": "What is the presentation schedule for Interaction Research?",
+      "course": [
+        "4"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": []
+    },
+    {
+      "student": "S19",
+      "question": "What are my contacts considering, and why?",
+      "course": [],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S19",
+      "question": "What is the exam format for Software Design?",
+      "course": [
+        "2"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": []
+    },
+    {
+      "student": "S20",
+      "question": "What did previous students find difficult about Intelligent Systems?",
+      "course": [
+        "3"
+      ],
+      "dimension": "difficulty",
+      "candidate_holders": []
+    },
+    {
+      "student": "S20",
+      "question": "What is the weekly project workload for Data Practice?",
+      "course": [
+        "1"
+      ],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S21",
+      "question": "What did previous students find difficult about Data Practice?",
+      "course": [
+        "1"
+      ],
+      "dimension": "difficulty",
+      "candidate_holders": []
+    },
+    {
+      "student": "S22",
+      "question": "What did previous students find difficult about Software Design?",
+      "course": [
+        "2"
+      ],
+      "dimension": "difficulty",
+      "candidate_holders": [
+        "S02",
+        "S15"
+      ]
+    },
+    {
+      "student": "S22",
+      "question": "What is the presentation schedule for Interaction Research?",
+      "course": [
+        "4"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": [
+        "S57"
+      ]
+    },
+    {
+      "student": "S23",
+      "question": "What is the typical workload per week for this course?",
+      "course": [],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S23",
+      "question": "How detailed is the written feedback provided?",
+      "course": [],
+      "dimension": "teaching",
+      "candidate_holders": []
+    },
+    {
+      "student": "S24",
+      "question": "Would the practical experience in Interaction Research be worth my time?",
+      "course": [
+        "4"
+      ],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S25",
+      "question": "What did previous students find difficult about Intelligent Systems?",
+      "course": [
+        "3"
+      ],
+      "dimension": "difficulty",
+      "candidate_holders": []
+    },
+    {
+      "student": "S25",
+      "question": "What is the presentation schedule for Intelligent Systems?",
+      "course": [
+        "3"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": [
+        "S69"
+      ]
+    },
+    {
+      "student": "S25",
+      "question": "What did previous students find difficult about Software Design? What is the presentation schedule for Software Design?",
+      "course": [
+        "2"
+      ],
+      "dimension": "difficulty",
+      "candidate_holders": []
+    },
+    {
+      "student": "S26",
+      "question": "What did previous students find difficult about Interaction Research?",
+      "course": [
+        "4"
+      ],
+      "dimension": "difficulty",
+      "candidate_holders": []
+    },
+    {
+      "student": "S27",
+      "question": "What did previous students find difficult about Data Practice?",
+      "course": [
+        "1"
+      ],
+      "dimension": "difficulty",
+      "candidate_holders": []
+    },
+    {
+      "student": "S28",
+      "question": "What is the presentation schedule for Data Practice?",
+      "course": [
+        "1"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": []
+    },
+    {
+      "student": "S28",
+      "question": "What is the exam format for Intelligent Systems?",
+      "course": [
+        "3"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": [
+        "S56"
+      ]
+    },
+    {
+      "student": "S29",
+      "question": "What is the exam format for Interaction Research?",
+      "course": [
+        "4"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": []
+    },
+    {
+      "student": "S30",
+      "question": "What are my contacts considering, and why?",
+      "course": [],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S30",
+      "question": "What are the expected weekly hours for 'Software Design'? Will the feedback be detailed enough to help me improve? How does the assessment structure compare to other courses in terms of difficulty?",
+      "course": [
+        "2"
+      ],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S31",
+      "question": "What is the exam format for Software Design?",
+      "course": [
+        "2"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": []
+    },
+    {
+      "student": "S31",
+      "question": "What is the exam format for Intelligent Systems?",
+      "course": [
+        "3"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": []
+    },
+    {
+      "student": "S32",
+      "question": "What is the exam format for Data Practice?",
+      "course": [
+        "1"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": []
+    },
+    {
+      "student": "S32",
+      "question": "What is the exam format for Intelligent Systems?",
+      "course": [
+        "3"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": []
+    },
+    {
+      "student": "S33",
+      "question": "Would the practical experience in Data Practice be worth my time?",
+      "course": [
+        "1"
+      ],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S34",
+      "question": "What are my contacts considering, and why?",
+      "course": [],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S34",
+      "question": "What is the presentation schedule for Intelligent Systems?",
+      "course": [
+        "3"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": [
+        "S55"
+      ]
+    },
+    {
+      "student": "S34",
+      "question": "What is the workload like for weekly labs? Are they time-intensive?",
+      "course": [],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S34",
+      "question": "How detailed is the lab feedback? Is it actionable for improvement?",
+      "course": [],
+      "dimension": "teaching",
+      "candidate_holders": []
+    },
+    {
+      "student": "S34",
+      "question": "What is the difficulty level of the written exam?",
+      "course": [],
+      "dimension": "difficulty",
+      "candidate_holders": []
+    },
+    {
+      "student": "S35",
+      "question": "What is the typical grading scale for the design exercises?",
+      "course": [],
+      "dimension": "grade",
+      "candidate_holders": []
+    },
+    {
+      "student": "S35",
+      "question": "How detailed is the written feedback provided?",
+      "course": [],
+      "dimension": "teaching",
+      "candidate_holders": []
+    },
+    {
+      "student": "S36",
+      "question": "How does the difficulty of the design exercises compare to the final assignment in other courses?",
+      "course": [],
+      "dimension": "difficulty",
+      "candidate_holders": []
+    },
+    {
+      "student": "S37",
+      "question": "How does the difficulty of the design exercises compare to other courses?",
+      "course": [],
+      "dimension": "difficulty",
+      "candidate_holders": []
+    },
+    {
+      "student": "S37",
+      "question": "Are the staggered deadlines sufficient for someone with limited evening availability?",
+      "course": [],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S38",
+      "question": "What is the exam format for Intelligent Systems?",
+      "course": [
+        "3"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": []
+    },
+    {
+      "student": "S38",
+      "question": "What is the weekly project workload for Data Practice?",
+      "course": [
+        "1"
+      ],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S39",
+      "question": "How much time does each design exercise typically require?",
+      "course": [],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S39",
+      "question": "What is the difficulty level of the exercises?",
+      "course": [],
+      "dimension": "difficulty",
+      "candidate_holders": []
+    },
+    {
+      "student": "S39",
+      "question": "Are there opportunities for collaboration or peer review?",
+      "course": [],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S41",
+      "question": "What is the presentation schedule for Interaction Research?",
+      "course": [
+        "4"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": []
+    },
+    {
+      "student": "S42",
+      "question": "How does the workload of the staggered deadlines compare to other courses?",
+      "course": [],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S42",
+      "question": "Is the feedback timely and actionable?",
+      "course": [],
+      "dimension": "teaching",
+      "candidate_holders": []
+    },
+    {
+      "student": "S43",
+      "question": "What are my contacts considering, and why?",
+      "course": [],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S43",
+      "question": "What is the typical workload per week for this course?",
+      "course": [],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S43",
+      "question": "How detailed is the written feedback provided?",
+      "course": [],
+      "dimension": "teaching",
+      "candidate_holders": []
+    },
+    {
+      "student": "S44",
+      "question": "Would the practical experience in Data Practice be worth my time?",
+      "course": [
+        "1"
+      ],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S44",
+      "question": "What is the weekly project workload for Software Design?",
+      "course": [
+        "2"
+      ],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S45",
+      "question": "What did previous students find difficult about Interaction Research?",
+      "course": [
+        "4"
+      ],
+      "dimension": "difficulty",
+      "candidate_holders": []
+    },
+    {
+      "student": "S46",
+      "question": "What is the expected workload for the project and presentation?",
+      "course": [],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S46",
+      "question": "How detailed are the milestone comments provided?",
+      "course": [],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S46",
+      "question": "Are there opportunities for collaboration or group work?",
+      "course": [],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S47",
+      "question": "What is the presentation schedule for Intelligent Systems?",
+      "course": [
+        "3"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": [
+        "S69"
+      ]
+    },
+    {
+      "student": "S47",
+      "question": "What is the presentation schedule for Data Practice?",
+      "course": [
+        "1"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": []
+    },
+    {
+      "student": "S48",
+      "question": "What is the expected workload for the case report and presentation? Are there specific tools or methodologies emphasized in the course?",
+      "course": [],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S49",
+      "question": "Would the practical experience in Interaction Research be worth my time?",
+      "course": [
+        "4"
+      ],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S49",
+      "question": "What is the exam format for Interaction Research?",
+      "course": [
+        "4"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": []
+    },
+    {
+      "student": "S50",
+      "question": "What is the presentation schedule for Data Practice?",
+      "course": [
+        "1"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": []
+    },
+    {
+      "student": "S51",
+      "question": "Would the practical experience in Intelligent Systems be worth my time?",
+      "course": [
+        "3"
+      ],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S53",
+      "question": "What are my contacts considering, and why?",
+      "course": [],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S53",
+      "question": "What is the exam format for Intelligent Systems?",
+      "course": [
+        "3"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": []
+    },
+    {
+      "student": "S54",
+      "question": "Would the practical experience in Intelligent Systems be worth my time?",
+      "course": [
+        "3"
+      ],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S54",
+      "question": "What is the presentation schedule for Interaction Research?",
+      "course": [
+        "4"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": []
+    },
+    {
+      "student": "S55",
+      "question": "What is the presentation schedule for Intelligent Systems?",
+      "course": [
+        "3"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": []
+    },
+    {
+      "student": "S57",
+      "question": "What did previous students find difficult about Interaction Research?",
+      "course": [
+        "4"
+      ],
+      "dimension": "difficulty",
+      "candidate_holders": []
+    },
+    {
+      "student": "S58",
+      "question": "What are my contacts considering, and why?",
+      "course": [],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S58",
+      "question": "What is the presentation schedule for Intelligent Systems?",
+      "course": [
+        "3"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": []
+    },
+    {
+      "student": "S58",
+      "question": "What are the typical weekly hours required for Software Design?",
+      "course": [
+        "2"
+      ],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S58",
+      "question": "What is the grading distribution for the three design exercises?",
+      "course": [],
+      "dimension": "grade",
+      "candidate_holders": []
+    },
+    {
+      "student": "S59",
+      "question": "What is the difficulty level of the written exam?",
+      "course": [],
+      "dimension": "difficulty",
+      "candidate_holders": []
+    },
+    {
+      "student": "S59",
+      "question": "How much time is expected for the lab work each week?",
+      "course": [],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S59",
+      "question": "What is the grading curve for this course?",
+      "course": [],
+      "dimension": "grade",
+      "candidate_holders": []
+    },
+    {
+      "student": "S60",
+      "question": "Would the practical experience in Software Design be worth my time?",
+      "course": [
+        "2"
+      ],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S61",
+      "question": "What did previous students find difficult about Intelligent Systems?",
+      "course": [
+        "3"
+      ],
+      "dimension": "difficulty",
+      "candidate_holders": []
+    },
+    {
+      "student": "S64",
+      "question": "What are my contacts considering, and why?",
+      "course": [],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S64",
+      "question": "What is the expected workload for each design exercise?",
+      "course": [],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S64",
+      "question": "How does the difficulty of the exercises scale over time?",
+      "course": [],
+      "dimension": "difficulty",
+      "candidate_holders": []
+    },
+    {
+      "student": "S65",
+      "question": "What is the typical workload for the end-of-term project?",
+      "course": [],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S65",
+      "question": "How detailed are the milestone comments provided?",
+      "course": [],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S66",
+      "question": "Would the practical experience in Data Practice be worth my time?",
+      "course": [
+        "1"
+      ],
+      "dimension": "unspecified",
+      "candidate_holders": []
+    },
+    {
+      "student": "S67",
+      "question": "What is the typical workload per week for this course? Are the staggered deadlines manageable with my free hours?",
+      "course": [],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S68",
+      "question": "What did previous students find difficult about Software Design?",
+      "course": [
+        "2"
+      ],
+      "dimension": "difficulty",
+      "candidate_holders": [
+        "S02"
+      ]
+    },
+    {
+      "student": "S68",
+      "question": "What is the weekly project workload for Intelligent Systems?",
+      "course": [
+        "3"
+      ],
+      "dimension": "workload",
+      "candidate_holders": [
+        "S02"
+      ]
+    },
+    {
+      "student": "S69",
+      "question": "How much time does each design exercise typically require? Are the deadlines flexible? What is the quality of the written feedback provided?",
+      "course": [],
+      "dimension": "teaching",
+      "candidate_holders": []
+    },
+    {
+      "student": "S70",
+      "question": "What is the weekly project workload for Software Design?",
+      "course": [
+        "2"
+      ],
+      "dimension": "workload",
+      "candidate_holders": []
+    },
+    {
+      "student": "S70",
+      "question": "What is the exam format for Interaction Research?",
+      "course": [
+        "4"
+      ],
+      "dimension": "assessment",
+      "candidate_holders": []
+    }
+  ],
+  "matching": "Named course plus coarse dimension; candidate leads, not verified answers. Unspecified course/dimension stays unresolved.",
+  "source": "R5 seed 42, 70 existing openings; read-only snapshot",
+  "counts": {
+    "course_card": 4,
+    "eligibility_fact": 12,
+    "handbook": 6,
+    "personal_tradeoff": 70,
+    "personal_experience": 70,
+    "contact_hint": 63,
+    "firsthand": 45,
+    "relayed": 20,
+    "peer_intent": 21,
+    "public": 7
+  },
+  "questions_with_candidate": 13
+}

@@ -1,0 +1,17 @@
+{
+  "protocol": "fmp-peer-choice-3",
+  "population":30, "days":5, "seed":42, "pilot_size":6,
+  "window":{"open":"Day 0 09:00","deadline":"Day 5 17:00"},
+  "conditions":["natural_main","isolation_control"],
+  "unit":"one matched pair of simulated networks",
+  "model":"Qwen3-14B-AWQ","revision":"31c69efc29464b6bb0aee1398b5a7b50a99340c3",
+  "local_revision":"500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "contact_rate_multiplier":1,"candidate_encounter_per_actor_day":0.25,"pair_daily_cap":1,
+  "contact_rate_basis":"Legacy baseline candidate rate, before checking overlap, one unordered pair per day. Independent of utterances.",
+  "profile_version":2,"budget":10,"conversation_cap":6,"sampling":{"temperature":0,"tokens":512,"context":8192},
+  "chain":{"pilot_min_conversations":1,"formal_min_conversations":2,"formal_min_initiators":2,"formal_min_named_courses":2,"checkpoint_minute":5340,
+    "unit":"Distinct student-initiated conversation with a course-related utterance, delivery, actual reading and a successful sourced appraisal explicitly maintaining or changing a private judgement.",
+    "basis":"The archived six-person trace (local-6-s42, first three encounters) contains a multi-course question and recipient replies. Two independent initiating students and two named courses permit descriptive cross-case comparison. The checkpoint uses the same criterion. No action quota."},
+  "future_work":{"contact_sensitivity":"NOT RUN","controlled_exposure":"NOT RUN","multiple_networks":"NOT RUN","70_or_74_students":"NOT RUN"},
+  "exclusions":["mock or legacy data","observer leak","incompatible model or opening","failed validation","insufficient natural chains"]
+}

@@ -1,0 +1,238 @@
+"""Build and persist the actual model-visible menu and evidence."""
+import json
+import random
+import time
+from urllib.parse import urlsplit
+
+import httpx
+
+from ..decision import constraints
+from ..interaction.population import PERSONAL_TRAITS
+from ..interaction.request_audit import check_request
+
+LABELS = {'send':'Send a message to someone available.', 'consult':'Look up one available course handbook.',
+          'wait':'Revisit this choice at a later time.', 'submit':'Submit your choice of one course.',
+          'defer':'Defer your choice at the deadline.', 'hold':'Keep your decision open for now.', 'none':'Take no action on this occasion.',
+          'read':'Open one message in your inbox.'}
+TEXT = dict(type='string', minLength=1)
+DIMS = ['interest','career','teaching','workload','grade','assessment','team','peer']
+
+
+def enum(values):
+    return dict(enum=list(values))
+
+
+def fields(**properties):
+    return dict(type='object',properties=properties,required=list(properties),additionalProperties=False)
+
+
+def prepare(cards, state, event, cfg):
+    t, actor, kind, payload = (event[k] for k in ('t','actor','kind','payload'))
+    cards=sorted(cards,key=lambda c:state['course_order'].index(c['id']))
+    eligible=[c['id'] for c in cards if not constraints(state['profile'],c)]
+    context=dict(student=actor,minute=t,task=kind,goal=state['goal'],free_hours=state['free_hours'],
+                 profile={k:state['profile'][k] for k in ('interests','career_goals','unavailable_slots','academic_stage')},
+                 private_leaning=state.get('personal_leaning',''),questions=state['open_questions'])
+    prompt='Act as this student. Use only your visible information. Keep answers brief.'
+    context['eligible']=eligible
+    context['handbook_notice']=state.get('last_notice')
+    context['deadline_minute']=cfg['days']*1440+1020
+    required_choice = cfg.get('require_deadline_choice', False)
+    if required_choice:
+        context['selection_rule'] = 'You must submit exactly one eligible course by the deadline. Your submission is final.'
+        if state.get('choice'):
+            context['submitted_course'] = state['choice']
+    context['source_trust']=state['source_trust']
+    context['previous_experience']=state['history']
+    context['risk_tolerance']=state['profile']['risk_tolerance']
+    if cfg.get('profile_version',1)==2:
+        context['profile'].update({key:state['profile'][key] for key in ('major','completed_courses','max_credits', *PERSONAL_TRAITS)})
+        prompt+=' Your numeric traits run from 0 (low) to 1 (high). Use them when weighing your options.'
+    if state.get('private_review'):
+        context['own_recent_review']=state['private_review']
+    if payload.get('retry'):
+        context['previous_response_error']=payload.get('error','Invalid response format')
+    if kind=='private_reconsideration':
+        context['own_opening']=state['private_opening']
+        context['previous_private_review']=state.get('private_review')
+        context['read_material']={key:item['text'] for key,item in state['seen'].items()}
+        context['course_names']={c['id']:c['name'] for c in cards}
+        schema=fields(leaning=enum(['',*(c['id'] for c in cards)]),reason=TEXT,
+                      questions=dict(type='array',items=TEXT),confidence=enum(['uncertain','tentative','confident']))
+        prompt+=' Review your decision at the time you requested. Record your current leaning, reasons and unresolved questions.'
+    elif kind in ('appraise','appraisal_fallback'):
+        src=state['seen'][payload['source']]
+        context['source']={k:src.get(k) for k in ('text','source_type','year','sender','course')}
+        context['source_id']=payload['source']
+        if kind=='appraisal_fallback':
+            schema=fields(reason=TEXT)
+            prompt+=' Describe briefly what remains uncertain about this evidence.'
+        else:
+            context['eligible_courses']={c['id']:c['name'] for c in cards if c['id'] in eligible}
+            dimensions=['unchanged']
+            if src.get('course'):
+                dimensions.extend(d for d in DIMS if d!='peer')
+                if src.get('intent') and src.get('sender') in state['contacts']:dimensions.append('peer')
+            if cfg.get('appraisal_protocol')=='v2':
+                from .appraisal_v2 import contract
+                schema, instruction = contract(context,dimensions)
+                prompt += instruction
+                if cfg.get('source_first_appraisal'):
+                    prompt += (' For each claim, first identify the sentence or sentences in read_sentences '
+                               'whose content you are evaluating. Put their exact IDs in its '
+                               'evidence_ids even when you disagree or are unsure. One claim is sufficient '
+                               'when the source contains only one claim. Put remaining personal questions '
+                               'in questions; your own goals and questions do not supply evidence IDs.')
+            else:
+                claim=fields(assessment=enum(['accept','partly_accept','doubt','reject','unresolved']),
+                             quote=TEXT, dimension=enum(dimensions), value=enum([0,0.25,0.5,0.75,1]),
+                             applicability=TEXT)
+                schema=fields(claims=dict(type='array',items=claim,minItems=1,maxItems=4),
+                              leaning=enum(['',*eligible]), reason=TEXT, questions=dict(type='array',items=TEXT))
+                prompt+=' Evaluate distinct claims separately. Copy each quote exactly from the source. Explain its applicability to you. Use unchanged for a claim you do not adopt. Higher workload means more demanding. Record your current leaning and remaining questions.'
+    else:
+        context.update(courses=[{k:c[k] for k in ('id','name','description','slots','credits','prerequisites','handbook_directory')} for c in cards],
+                       evidence={k:{f:e.get(f) for f in ('text','year','source_type','course','sender')} for k,e in state['seen'].items()},
+                       own_experience=state['prior_experience'], contacts=state['contacts'],
+                       contact_background=state['contact_background'],known_intentions=state['known_intentions'],
+                       sharing_style=state['sharing_style'])
+        if kind=='private_opening':
+            schema=fields(course=enum(['',*eligible]),alternative=enum(eligible),reason=TEXT,tradeoff=TEXT,
+                          questions=dict(type='array',items=TEXT),confidence=enum(['uncertain','tentative','confident']))
+            prompt+=' Form your private leaning. Give a different closest alternative, the trade-off and any remaining questions.'
+        else:
+            inbox=state.get('previews',{})
+            context['inbox']=[dict(id=i,**p) for i,p in inbox.items()]
+            if kind in ('encounter','reply_opportunity'):
+                target=payload['partner']
+                context['present_contact' if kind=='encounter' else 'reply_to_sender']=target
+                if kind=='reply_opportunity':
+                    context['responding_to']=state['seen'][payload['source']]['text']
+                targets=[target];actions=['send','none']
+                if kind=='reply_opportunity' and cfg.get('group_reply_choice') and state['seen'][payload['source']]['channel']=='group':
+                    targets = ['student_group'] + ([target] if target else [])
+                    context['reply_destinations'] = {'student_group': 'Public reply to the student group'}
+                    if target:
+                        context['reply_destinations'][target] = 'Private reply to the sender'
+            elif kind=='deadline_final':
+                actions=['submit'] if required_choice else ['submit','hold','defer','none']
+                targets=[]
+            else:
+                targets=list(state['contacts'])
+                if cfg['stage']!='isolation':targets+=['student_group']
+                else:targets=[]
+                actions=['wait','hold','none','submit']
+                if required_choice and (state.get('choice') or t >= context['deadline_minute']):
+                    actions.remove('submit')
+                if targets:actions.append('send')
+                if inbox:actions.append('read')
+                if state.get('handbook_available') and any('handbook-'+cid not in state['seen'] for cid in eligible):actions.append('consult')
+            rng=random.Random(f"{cfg['seed']}:{actor}:{t}:{kind}:{payload.get('source','')}")
+            rng.shuffle(actions)
+            context['menu']=[dict(action=a,description=LABELS[a]) for a in actions]
+            branches=[]
+            for action in actions:
+                extra={}
+                if action=='send':extra=dict(to=enum(targets),text=TEXT)
+                if action=='read':extra=dict(message=enum(inbox))
+                if action=='consult':extra=dict(course=enum(c for c in eligible if 'handbook-'+c not in state['seen']))
+                if action=='submit':extra=dict(course=enum(eligible),reason=TEXT)
+                if action=='wait':
+                    for unit,limit in [('wait_hours',120),('wait_days',5)]:
+                        branch=fields(action=enum([action]),reason=TEXT,**{unit:dict(type='integer',minimum=1,maximum=limit)})
+                        branch['properties']['wait_for']=enum(['reply','deadline_approaching','personal_review'])
+                        branches.append(branch)
+                    continue
+                branch=fields(action=enum([action]),**extra)
+                if action in ('hold','none','defer'):
+                    branch['properties']['reason']=TEXT
+                branches.append(branch)
+            schema=branches[0] if len(branches)==1 else dict(oneOf=branches)
+            if 'send' in actions:
+                if cfg.get('group_reply_choice') and 'student_group' in targets:
+                    prompt+=' Sending to student_group posts publicly. A student ID addresses one person privately.' if len(targets)>1 else ' Sending to student_group posts publicly.'
+                else:
+                    prompt+=' You may ask the other person a question.'
+    return dict(messages=[dict(role='system',content=prompt),dict(role='user',content=json.dumps(context,ensure_ascii=False))],
+                schema=schema,seed=cfg['seed'])
+
+
+def matches(rule, obj):
+    if 'oneOf' in rule:
+        return sum(matches(r,obj) for r in rule['oneOf'])==1
+    if 'enum' in rule:
+        return not isinstance(obj,bool) and obj in rule['enum']
+    if rule['type']=='object':
+        return isinstance(obj,dict) and set(rule['required'])<=obj.keys()<=rule['properties'].keys() and all(
+            matches(rule['properties'][k],v) for k,v in obj.items())
+    if rule['type']=='array':
+        return isinstance(obj,list) and rule.get('minItems',0)<=len(obj)<=rule.get('maxItems',len(obj)) and all(matches(rule['items'],v) for v in obj)
+    if rule['type']=='integer':
+        return type(obj) is int and rule['minimum']<=obj<=rule['maximum']
+    if rule['type']=='number':
+        return type(obj) in (int,float) and rule['minimum']<=obj<=rule['maximum']
+    return isinstance(obj,str) and bool(obj.strip())
+
+
+def validate(request, response):
+    ctx=json.loads(request['messages'][1]['content'])
+    if ctx.get('appraisal_protocol')=='v2':
+        from .appraisal_v2 import evaluate
+        result=evaluate(request,response,1)
+        if not result['adopted']:raise ValueError(','.join(result['error_codes']))
+        return
+    if not matches(request['schema'],response):
+        raise ValueError('response outside available options or required fields')
+    if ctx['task']=='private_opening' and response['course']==response['alternative']:
+        raise ValueError('closest alternative matches first choice')
+    if ctx['task']=='appraise':
+        for claim in response['claims']:
+            if claim['dimension']!='unchanged' and claim['assessment'] not in ('accept','partly_accept'):
+                raise ValueError('belief update requires an accepted claim')
+            if claim['quote'] not in ctx['source']['text']:
+                raise ValueError('quote absent from the read source')
+            course=ctx['source']['course']
+            for cid,name in ctx['eligible_courses'].items():
+                if course and cid!=course and name.lower() in claim['quote'].lower() and claim['dimension']!='unchanged':
+                    raise ValueError('claim explicitly names a different course')
+
+
+class Transport:
+    def __init__(self, cfg):
+        self.cfg=cfg
+        self.url=cfg['endpoint'].rstrip('/')
+        parts=urlsplit(self.url)
+        if parts.scheme!='http' or parts.hostname not in ('localhost','127.0.0.1','::1'):
+            raise ValueError('Model endpoint must be loopback HTTP')
+
+    def __call__(self, request):
+        cfg=self.cfg
+        ollama=cfg['provider']=='ollama'
+        body=dict(model=cfg['model'],messages=request['messages'])
+        if ollama:
+            body.update(format=request['schema'],think=False,stream=False,options=dict(seed=request['seed'],temperature=0,num_ctx=8192,num_predict=512))
+        else:
+            body.update(guided_json=request['schema'],temperature=0,seed=request['seed'],max_tokens=512,
+                        chat_template_kwargs=dict(enable_thinking=False))
+        if json.loads(request['messages'][1]['content']).get('appraisal_protocol')=='v2':
+            from .appraisal_v2 import MAX_TOKENS
+            if ollama:body['options']['num_predict']=MAX_TOKENS
+            else:body['max_tokens']=MAX_TOKENS
+        if check_request(body):raise ValueError('observer-only data in student request')
+        start=time.monotonic()
+        meta={'request':body,'finish_reason':None}
+        try:
+            r=httpx.post(self.url+('/api/chat' if ollama else '/v1/chat/completions'),json=body,timeout=180,trust_env=False)
+            r.raise_for_status();d=r.json()
+            meta['finish_reason']=d.get('done_reason') if ollama else d['choices'][0].get('finish_reason')
+            raw=d['message']['content'] if ollama else d['choices'][0]['message']['content']
+            meta['raw_output']=raw
+            meta['total_tokens']=d.get('prompt_eval_count',0)+d.get('eval_count',0) if ollama else (d.get('usage') or {}).get('total_tokens')
+            if not isinstance(raw,str):
+                raise ValueError('missing response text')
+            response=json.loads(raw)
+            if not isinstance(response,dict):
+                raise ValueError('decision must be a JSON object')
+        except (httpx.HTTPError,ValueError,KeyError,IndexError) as exc:
+            response=dict(error=f'{type(exc).__name__}: {str(exc)[:200]}')
+        return response,meta,time.monotonic()-start

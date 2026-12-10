@@ -1,0 +1,405 @@
+{
+  "opening_hash": "ee417398554eb111ad4d1d3e74783c71d610f3ff76a88bc9d297e062d29ec66e",
+  "calls": {
+    "S01": {
+      "context_hash": "fa68507471bbde0a4d7accbee310716a11e6604b062a9feef829e16f6c98e998",
+      "response": {
+        "alternative": "C04",
+        "confidence": "confident",
+        "course": "C01",
+        "questions": [
+          "What is the weekly project workload for Software Design?",
+          "What is the exam format for Data Practice?"
+        ],
+        "reason": "C01 offers project-based learning and feedback, aligning with my goal of receiving feedback before the next assessed task. C04 also provides feedback but focuses on research and presentations, which may be less aligned with my interest in data analysis.",
+        "tradeoff": "C01 may have uneven workload around project milestones, while C04 has unknown workload and teaching style."
+      }
+    },
+    "S02": {
+      "context_hash": "914baa351a22607a9b1fc4ef2fda68a89aab2d97ef5f45e2476156744420bffc",
+      "response": {
+        "alternative": "C02",
+        "confidence": "confident",
+        "course": "C03",
+        "questions": [
+          "What did previous students find difficult about Data Practice?"
+        ],
+        "reason": "C03 aligns with my interest in artificial intelligence and career goals in data analysis. C02 is also a strong option, but C03 offers a more direct link to my interests.",
+        "tradeoff": "C03 may have uneven workload around project milestones, while C02 has a final assignment that may be more difficult."
+      }
+    },
+    "S03": {
+      "context_hash": "403af7373f4b45ca8082e0eb1fb91cad98212541c63cbfb396d90aa9bc8bc698",
+      "response": {
+        "alternative": "C01",
+        "confidence": "confident",
+        "course": "C03",
+        "questions": [
+          "What are my contacts considering, and why?",
+          "What is the weekly project workload for Interaction Research?"
+        ],
+        "reason": "C03 aligns with my interest in artificial intelligence and offers a direct study of intelligent systems, which is relevant to my career in product design. C01 is more focused on data practice, which is less aligned with my interest in AI.",
+        "tradeoff": "C03 may have a higher workload compared to C01, but it better matches my interest in AI."
+      }
+    },
+    "S04": {
+      "context_hash": "793e9c518a19c523160bfdbfb280c44bac1a64a71bb408050ac656fafdd2ccf5",
+      "response": {
+        "alternative": "C04",
+        "confidence": "confident",
+        "course": "C03",
+        "questions": [
+          "What is the typical workload for C03?"
+        ],
+        "reason": "C03 offers lab feedback, which aligns with my goal of receiving feedback before the next assessed task. C04 also provides feedback but has a higher risk of difficulty based on past experience.",
+        "tradeoff": "C03 may have a different workload compared to C04, but the feedback mechanism is more aligned with my needs."
+      }
+    },
+    "S05": {
+      "context_hash": "cc5ea0c38504b41a7162b66517e80c3be923df6a3a9edf7e721e2f677c4e8390",
+      "response": {
+        "alternative": "C03",
+        "confidence": "confident",
+        "course": "C02",
+        "questions": [
+          "What is the expected workload for C02?"
+        ],
+        "reason": "C02 aligns with my interest in data analysis and offers individual submissions, which helps avoid dependence on group scheduling. C03 is a close alternative but involves lab work, which may require more coordination.",
+        "tradeoff": "C02 may have unknown workload and grading habits, while C03 has similar uncertainties."
+      }
+    },
+    "S06": {
+      "context_hash": "51f73a683cce3758ff6aa60eefa96683a4fef50765d019d9714ea0f466ad034a",
+      "response": {
+        "alternative": "C03",
+        "confidence": "confident",
+        "course": "C02",
+        "questions": [
+          "How does the workload of C02 compare to other courses?"
+        ],
+        "reason": "C02 emphasizes individual work, aligning with my goal of avoiding group scheduling. C03 also has individual exams but involves lab work, which may be more time-intensive.",
+        "tradeoff": "C03 may offer more technical depth, but C02 better suits my preference for independent work."
+      }
+    },
+    "S07": {
+      "context_hash": "dbc3e40d926df12bb588cad3cb265a10fd44d50d4ccae87c73352f06a0861b9f",
+      "response": {
+        "alternative": "C03",
+        "confidence": "confident",
+        "course": "C01",
+        "questions": [
+          "What is the expected workload for C01?",
+          "How are grades determined in C01?"
+        ],
+        "reason": "C01 aligns with software development through data analysis, which is relevant to software design. C03 offers lab work and exams, which may be more structured but less directly related to software development.",
+        "tradeoff": "C01 may have a higher workload and unknown grading habits, while C03 offers a more structured assessment format."
+      }
+    },
+    "S08": {
+      "context_hash": "566a28fde0dd88e519b721dfee0a3e429d60a0159a3a2b61d8eb2a94e1a2ab96",
+      "response": {
+        "alternative": "C01",
+        "confidence": "confident",
+        "course": "C04",
+        "questions": [
+          "What is the expected workload for C04?",
+          "How are grades determined in C04?"
+        ],
+        "reason": "C04 aligns with my interest in product design and offers individual presentation, which avoids group scheduling. C01 is a close alternative but involves group projects, which I want to avoid.",
+        "tradeoff": "C04 may have unknown workload and grading habits, while C01 has some known positive feedback from past experience."
+      }
+    },
+    "S09": {
+      "context_hash": "84d1e57b826a4c4135b5a0c95b8f6fdde201e006f98027679cb9dd822691f7a0",
+      "response": {
+        "alternative": "C03",
+        "confidence": "confident",
+        "course": "C02",
+        "questions": [
+          "How much time per week does C02 typically require?"
+        ],
+        "reason": "C02 has staggered deadlines, which better fits my limited evening availability. C03 may have more concentrated workload around lab sessions.",
+        "tradeoff": "C03 might offer more hands-on experience with intelligent systems, which could be relevant to my career goals in product design."
+      }
+    },
+    "S10": {
+      "context_hash": "f9f352924223c58c1985f03d84187d7a37dacc852d0bc677dff463c7ec8d52f8",
+      "response": {
+        "alternative": "C02",
+        "confidence": "confident",
+        "course": "C04",
+        "questions": [
+          "What is the expected workload for C04?"
+        ],
+        "reason": "C04 aligns with my interest in product design and has a positive past experience with the instructor. C02 is a close alternative but may involve more frequent assignments.",
+        "tradeoff": "C04 may have unknown workload, while C02 has potential for frequent assignments."
+      }
+    },
+    "S11": {
+      "context_hash": "df60c81178bbf20a5cc64403ab6ebe29476308df695e2975a922c9d8f8925b0d",
+      "response": {
+        "alternative": "C01",
+        "confidence": "confident",
+        "course": "C02",
+        "questions": [
+          "What did previous students find difficult about Software Design?",
+          "What is the exam format for Software Design?"
+        ],
+        "reason": "Software Design (C02) aligns with my interest in product design and offers staggered deadlines, which better fit my limited evening availability. Data Practice (C01) is a close alternative but involves group work, which I found challenging in the past.",
+        "tradeoff": "C02 may have a higher workload, but its structured deadlines make it more manageable for my schedule. C01 offers collaboration but risks repeating past difficulties with group coordination."
+      }
+    },
+    "S12": {
+      "context_hash": "f94ff645fbd23111504fab5597fe5c860e550a90227684278869071e5e0f38d6",
+      "response": {
+        "alternative": "C04",
+        "confidence": "confident",
+        "course": "C02",
+        "questions": [
+          "What did previous students find difficult about Interaction Research?",
+          "What is the exam format for Software Design?"
+        ],
+        "reason": "Software Design aligns with my interest in software development and product design. Interaction Research is also relevant but focuses more on user needs, which is less aligned with my career goals.",
+        "tradeoff": "Software Design may have uneven workload around project milestones, based on previous experience. Interaction Research may have less predictable grading habits."
+      }
+    },
+    "S13": {
+      "context_hash": "3436a7db4831f6618c9189cf349f29da6bb7b9b30cb5420853b28e3994e15181",
+      "response": {
+        "alternative": "C03",
+        "confidence": "confident",
+        "course": "C02",
+        "questions": [
+          "What did previous students find difficult about Software Design?"
+        ],
+        "reason": "C02 offers individual submissions and staggered deadlines, aligning with my preference for predictable grading and clear assessment requirements. C03 involves a written exam, which may be less predictable in grading.",
+        "tradeoff": "C03 may offer more structured assessment through exams, but C02 better matches my preference for predictable grading."
+      }
+    },
+    "S14": {
+      "context_hash": "3dbea327fd8e2765743969098b7763a48ab86b5d3f5be2a3edf529691fe7cb3a",
+      "response": {
+        "alternative": "C01",
+        "confidence": "confident",
+        "course": "C02",
+        "questions": [
+          "How does the workload of C02 compare to my free hours?"
+        ],
+        "reason": "C02 fits my interest in software development and has a more structured approach with staggered deadlines, which aligns with my limited evening availability. C01 involves group work, which I struggled with previously.",
+        "tradeoff": "C01 might offer more collaboration opportunities, but C02 better suits my schedule and interest."
+      }
+    },
+    "S15": {
+      "context_hash": "d6fc1f0adba887e3943d56543681ad374442d28e3b780fa8fd22b76c8caadee1",
+      "response": {
+        "alternative": "C02",
+        "confidence": "confident",
+        "course": "C04",
+        "questions": [
+          "Would the practical experience in Interaction Research be worth my time?"
+        ],
+        "reason": "Interaction Research offers feedback through case reports and presentations, aligning with my goal of receiving feedback before the next assessed task. Software Design also provides written feedback but may have a different focus.",
+        "tradeoff": "Interaction Research may have a different workload profile than Software Design, though both are unknown at this stage."
+      }
+    },
+    "S16": {
+      "context_hash": "bfe32009ef2b739fc2f440daf2757b05f23a37eea7365f3759884375884a570e",
+      "response": {
+        "alternative": "C03",
+        "confidence": "confident",
+        "course": "C02",
+        "questions": [
+          "Would the practical experience in Data Practice be worth my time?"
+        ],
+        "reason": "C02 aligns with my interest in software development and avoids group work, which I previously struggled with. C03 is a close alternative but involves lab work, which may be less preferable.",
+        "tradeoff": "C02 offers individual work and aligns with my interest in software design, while C03 involves lab work and may have unknown grading habits."
+      }
+    },
+    "S17": {
+      "context_hash": "c6397f0fc3975261c40189c087f05a6b27bdecd77c403f0321212b4a6c7ca4bd",
+      "response": {
+        "alternative": "C04",
+        "confidence": "confident",
+        "course": "C02",
+        "questions": [
+          "Would the practical experience in Software Design be worth my time?"
+        ],
+        "reason": "Software Design offers individual work and staggered deadlines, which aligns with my preference for managing coursework around limited evenings. Interaction Research also fits but may require more coordination for presentations.",
+        "tradeoff": "Software Design may have unknown grading habits, while Interaction Research involves group work and presentations."
+      }
+    },
+    "S18": {
+      "context_hash": "6a499dd8fb869c23a6186e8821dcdcbeb5fec16cd910d66168078fa5b65ba0a7",
+      "response": {
+        "alternative": "C02",
+        "confidence": "confident",
+        "course": "C01",
+        "questions": [
+          "What is the presentation schedule for Data Practice?",
+          "What are the specific feedback mechanisms in C01?"
+        ],
+        "reason": "C01 provides feedback through milestone comments, which aligns with the priority of receiving feedback before the next assessed task. C02 also offers written feedback but may be less aligned with the need for feedback on practical data projects.",
+        "tradeoff": "C01 may involve collaboration, which could affect workload, while C02 is individual and may offer more control over the workload."
+      }
+    },
+    "S19": {
+      "context_hash": "ba06a6cf42f6cb52d64e52659f787ddbac4b9340c3193d424f3ae9ca02c56c33",
+      "response": {
+        "alternative": "C02",
+        "confidence": "confident",
+        "course": "C03",
+        "questions": [
+          "What is the expected workload for C03?"
+        ],
+        "reason": "C03 aligns with my interest in product design and career goals in data analysis, while C02 has a higher risk of frequent assignments based on prior experience. However, C02 offers individual submissions and staggered deadlines, which may be more manageable for my workload sensitivity.",
+        "tradeoff": "C03 may have a more unpredictable workload, while C02 has a known risk of frequent assignments."
+      }
+    },
+    "S20": {
+      "context_hash": "a4d581bc2158156503fa5ff00321f8a92038eca2b8840fd643fdea52a669297e",
+      "response": {
+        "alternative": "C04",
+        "confidence": "confident",
+        "course": "C02",
+        "questions": [
+          "How much time does the oral presentation in C04 require?"
+        ],
+        "reason": "C02 has staggered deadlines, which may better fit limited evenings. C04 has a short oral presentation, which may be less time-consuming than a written report.",
+        "tradeoff": "C02 may have more individual work, while C04 may have more collaboration."
+      }
+    },
+    "S21": {
+      "context_hash": "7c93aa02694978bc84c58f619f26e1a7866623bb5bc3f983da6540b21c4ebb1c",
+      "response": {
+        "alternative": "C03",
+        "confidence": "confident",
+        "course": "C02",
+        "questions": [
+          "Would the practical experience in Data Practice be worth my time?"
+        ],
+        "reason": "Software Design offers predictable grading with written feedback and staggered deadlines, aligning with my priority for clear assessment requirements. Intelligent Systems also provides structured assessment with lab work and an exam, but its grading habits are less clear.",
+        "tradeoff": "C02 may have a higher workload due to staged exercises, while C03 has a final exam that could be more stressful."
+      }
+    },
+    "S22": {
+      "context_hash": "8351e7c577d604ccf5c7caf9b4f290fc496b3176ffd84c0c99a24fe57a21827a",
+      "response": {
+        "alternative": "C03",
+        "confidence": "confident",
+        "course": "C02",
+        "questions": [
+          "What did previous students find difficult about Interaction Research?"
+        ],
+        "reason": "Software Design aligns with my interest in software development and offers individual submissions, which suits my preference for independent work. Intelligent Systems is a close alternative but focuses more on theory than practical software design.",
+        "tradeoff": "Software Design may have a higher workload compared to Intelligent Systems, but it better matches my interest in software development."
+      }
+    },
+    "S23": {
+      "context_hash": "114bafc81ed430baea2023f2359ddfd1c3ae85fb05b7933695f203f0547e4126",
+      "response": {
+        "alternative": "C02",
+        "confidence": "confident",
+        "course": "C03",
+        "questions": [
+          "What is the weekly project workload for Intelligent Systems?"
+        ],
+        "reason": "C03 offers lab feedback, which aligns with my goal of receiving feedback before the next assessed task. C02 also provides written feedback but may have a different workload.",
+        "tradeoff": "C03's grading feedback may be stricter, but it provides the needed feedback. C02's workload is unknown, which could affect my free hours."
+      }
+    },
+    "S24": {
+      "context_hash": "b589e68247925f1058e5efd4aeb22fdc0b1f85b1b58f8953e2959821a0c9ac9b",
+      "response": {
+        "alternative": "C03",
+        "confidence": "confident",
+        "course": "C02",
+        "questions": [
+          "Would the practical experience in Interaction Research be worth my time?",
+          "What is the weekly project workload for Intelligent Systems?"
+        ],
+        "reason": "Software Design (C02) aligns with my career goals in software development and offers written feedback, which is important for my goal of receiving feedback before the next assessed task. However, Intelligent Systems (C03) offers practical experience in a relevant field, which may be worth considering.",
+        "tradeoff": "C02 provides direct feedback but may have a stricter grading style, while C03 offers practical experience but lacks clarity on workload and grading habits."
+      }
+    },
+    "S25": {
+      "context_hash": "bcf1cfcd20557b731a587cd1905f276cf71ff89af4e7752023afcf8dadfa5ca9",
+      "response": {
+        "alternative": "C03",
+        "confidence": "confident",
+        "course": "C02",
+        "questions": [
+          "What is the grading distribution for C02? Are there past student experiences with its workload?"
+        ],
+        "reason": "C02 offers structured design exercises with staggered deadlines and written feedback, aligning with my preference for predictable grading. C03 involves lab work and an exam, which may be less predictable.",
+        "tradeoff": "C02 may have unknown workload and grading habits, while C03 has lab feedback but an exam component."
+      }
+    },
+    "S26": {
+      "context_hash": "81270a12ecb3dbe68d5acdb714aab55a503d7ebe974a45e685f570cf5e742550",
+      "response": {
+        "alternative": "C02",
+        "confidence": "confident",
+        "course": "C03",
+        "questions": [
+          "What is the exam format for Intelligent Systems?"
+        ],
+        "reason": "C03 aligns with my interest in software development and provides a written exam, which I can prepare for systematically. C02 also fits well but has a final assignment that might be more challenging based on past experience.",
+        "tradeoff": "C03 has an exam format, which may be more predictable, while C02 has a final assignment that could be more difficult."
+      }
+    },
+    "S27": {
+      "context_hash": "13d0020d1c1d3634397d4483530c5fcaa32d6df0c6128e7dd7b61d11be0bcc42",
+      "response": {
+        "alternative": "C04",
+        "confidence": "confident",
+        "course": "C03",
+        "questions": [
+          "What did previous students find difficult about Interaction Research?",
+          "What is the presentation schedule for Interaction Research?"
+        ],
+        "reason": "C03 aligns with my interest in artificial intelligence and offers a direct exploration of intelligent systems, which is highly relevant to my career goals. C04 is also relevant but focuses more on user needs and case analysis, which is slightly less aligned with my interest in AI.",
+        "tradeoff": "C03 may have a higher workload or grading difficulty, but my interest and career relevance make it a stronger fit. C04 is a close alternative with a focus on research and presentation, which could still be valuable."
+      }
+    },
+    "S28": {
+      "context_hash": "3339e58ad9ab70c732f23a0a4b34dd9ce3022094facd48dca859539bbac52a01",
+      "response": {
+        "alternative": "C02",
+        "confidence": "confident",
+        "course": "C03",
+        "questions": [
+          "What did previous students find difficult about Interaction Research?",
+          "What is the weekly project workload for Intelligent Systems?"
+        ],
+        "reason": "C03 has a written exam, which may offer clearer grading expectations compared to C02's design exercises. However, C02's staggered deadlines might be more predictable for workload management.",
+        "tradeoff": "C03's exam may be more stressful, while C02's design exercises may be more flexible."
+      }
+    },
+    "S29": {
+      "context_hash": "29d8e6fbaf0b32d935a0af20d865e731a2fec106a42a8db3009a7c38dee5f377",
+      "response": {
+        "alternative": "C03",
+        "confidence": "confident",
+        "course": "C02",
+        "questions": [
+          "What is the exam format for Software Design?"
+        ],
+        "reason": "C02 fits better with limited evenings due to staggered deadlines. C03 has weekly labs which may be more time-consuming.",
+        "tradeoff": "C02 has unknown workload, while C03 has a final exam."
+      }
+    },
+    "S30": {
+      "context_hash": "44600bc77a9cbbcb8d1f16d7b15efd16509882d1a23611207fcc27b695966254",
+      "response": {
+        "alternative": "C03",
+        "confidence": "confident",
+        "course": "C02",
+        "questions": [
+          "What is the difficulty level of the design exercises in Software Design?"
+        ],
+        "reason": "Software Design (C02) aligns with my career goals in software development and offers individual submissions with staggered deadlines, reducing coordination challenges. Intelligent Systems (C03) is a close alternative but involves lab work and exams, which may be more demanding.",
+        "tradeoff": "C02 offers more structured individual work, while C03 may provide more collaborative learning opportunities."
+      }
+    }
+  }
+}

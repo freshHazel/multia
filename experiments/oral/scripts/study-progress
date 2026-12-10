@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Read a compact, transaction-consistent snapshot from this frozen release.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+checkout=$(bash scripts/study-cluster location)
+ssh -o BatchMode=yes -o ConnectTimeout=8 myxjtluserver "cd $checkout && /gpfs/work/int/zhiruifan20/fmp-llm/envs/fmp-app-py312/bin/python -" <<'PY'
+import json
+import sqlite3
+import subprocess
+from pathlib import Path
+
+for receipt in sorted(Path('artifacts').glob('*.job')):
+    job = receipt.read_text().strip()
+    result = subprocess.check_output(['sacct','-X','-n','-P','-j',job,'-o','JobID,State,Elapsed,ExitCode'],text=True)
+    print(receipt.stem, result.strip())
+    path = Path('artifacts/fmp-peer-choice-3')/receipt.stem/'study.sqlite'
+    if not path.exists():
+        continue
+    with sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True,timeout=3) as db:
+        db.execute('begin')
+        minute, count = db.execute('select max(t), count(*) from queue where done=1').fetchone()
+        calls = db.execute('select count(*) from calls').fetchone()[0]
+        if minute is None:
+            continue
+        print(f"day={minute//1440} {minute%1440//60:02d}:{minute%60:02d}, events={count}, model_calls={calls}")
+        print(dict(db.execute("select kind,count(*) from queue where done=1 and kind in ('encounter','sent','read','appraise','validation_failed','mechanism_checkpoint','deadline') group by kind")))
+PY

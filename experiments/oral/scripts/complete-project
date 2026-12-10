@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Plan, execute and resume the one frozen network pair."""
+import argparse
+import hashlib
+import datetime
+import re
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+PROJECT=Path(__file__).resolve().parents[1]
+os.chdir(PROJECT)
+PYTHON=PROJECT/'.venv/bin/python'
+if Path(sys.prefix).resolve()!=(PROJECT/'.venv').resolve():
+    os.execv(str(PYTHON),[str(PYTHON),__file__,*sys.argv[1:]])
+sys.path.insert(0,str(PROJECT))
+from backend.peer_choice import VERSION
+from backend.peer_choice.__main__ import load
+from backend.peer_choice.gates import REGISTRY, mechanism
+from backend.peer_choice.report import audit_run
+
+ROOT=Path('artifacts')/VERSION
+DEST=Path('FINAL_DELIVERY')
+IDS={'local':'local6-five-day-s42','pilot':'hpc6-five-day-s42','network':'natural30-required-deadline-five-day-s42','isolation':'control30-required-deadline-five-day-s42'}
+def run(*args, env=None):
+    argv=[str(x) for x in args]
+    start=datetime.datetime.now(datetime.timezone.utc)
+    rc=None
+    try:
+        proc=subprocess.run(argv,env=env)
+        rc=proc.returncode
+        proc.check_returncode()
+    finally:
+        entry=dict(command=argv,start=start.isoformat(),end=datetime.datetime.now(datetime.timezone.utc).isoformat(),exit_code=rc)
+        with (DEST/'execution.jsonl').open('a') as f:f.write(json.dumps(entry)+'\n')
+
+def engineering(after_import=False):
+    results={}
+    for name,argv in [('python-regression',[str(PYTHON),'-m','pytest','-q']),
+                      ('frontend-regression',['npm','--prefix','frontend','test']),
+                      ('frontend-build',['npm','--prefix','frontend','run','build'])]:
+        out=DEST/(name+'.log')
+        with out.open('w') as log:
+            subprocess.run(argv,stdout=log,stderr=subprocess.STDOUT,check=True)
+        results[name]=out.read_text()
+    py=re.search(r'(\d+) passed',results['python-regression'])
+    js=re.search(r'^\s*Tests\s+(\d+) passed',results['frontend-regression'],re.M)
+    if not py or not js:raise SystemExit('Could not extract regression counts')
+    record=dict(python_passed=int(py[1]),frontend_passed=int(js[1]),production_build=True,tested_after_import=after_import)
+    (DEST/'engineering-tests.json').write_text(json.dumps(record,indent=2)+'\n')
+
+def result(stage):
+    folder=ROOT/IDS[stage]
+    if not (folder/'run.json').is_file():return 'IN_PROGRESS' if (folder/'study.sqlite').is_file() else 'NOT RUN'
+    d=load(IDS[stage]);cfg=d['config']
+    if d['status']!='complete':return d['status']
+    if cfg['stage']!=('pilot' if stage=='local' else stage) or not audit_run(d)['validation']['passed']:return 'FAILED'
+    if stage!='isolation' and not mechanism(d)['passed']:return 'BLOCKED_MECHANISM'
+    return 'PASS'
+
+def status():
+    evaluation=subprocess.check_output([str(PYTHON),'scripts/accept-delivery.py','--check'],text=True)
+    return json.loads(evaluation)
+
+def view(stage,pair=None):
+    rid=IDS[stage];folder=ROOT/rid
+    result=subprocess.check_output([str(PYTHON),'scripts/verify-peer-choice-3.py',rid],text=True)
+    (folder/'offline-verification.json').write_text(result)
+    run(PYTHON,'scripts/export_events.py',rid)
+    args=['--pair',pair] if pair else []
+    run(PYTHON,'scripts/build_replay.py',folder/'run.json',folder/'replay.html',*args)
+    env=dict(os.environ)
+    env.setdefault('CHROME_BIN','/Users/fzr/fmp/downloads/cache/chromium/direct-159.0.8154.6/chrome-headless-shell-mac-arm64/chrome-headless-shell')
+    env.setdefault('PLAYWRIGHT_PACKAGE','/Users/fzr/fmp/downloads/cache/playwright/node_modules/playwright')
+    run('node','scripts/verify-viewer.cjs',folder/'replay.html',DEST/'screenshots'/rid,rid,6 if stage in ('local','pilot') else 30,env=env)
+
+def proceed():
+    engineering()
+    for stage,rid in IDS.items():
+        if stage=='local' and status()['local_chain_verified']:
+            continue
+        if result(stage) in ('NOT RUN','IN_PROGRESS'):
+            if stage=='local':
+                args=['--resume'] if (ROOT/rid/'study.sqlite').exists() else []
+                run(PYTHON,'-m','backend.peer_choice','pilot',rid,*args,env=dict(os.environ,FMP_MODEL_REVISION=REGISTRY['local_revision']))
+            else:
+                cluster_stage = stage+'-required' if stage in ('network','isolation') else stage
+                run('bash','scripts/study-cluster','deploy')
+                run('bash','scripts/study-cluster','submit',cluster_stage)
+                while True:
+                    state=subprocess.check_output(['bash','scripts/study-cluster','state',cluster_stage],text=True).strip()
+                    if state and not any(x in state for x in ('RUNNING','PENDING','CONFIGURING','COMPLETING','SUSPENDED','NOT_SUBMITTED')):break
+                    time.sleep(45)
+                run('bash','scripts/study-cluster','fetch',cluster_stage)
+        if result(stage)!='PASS':raise SystemExit(f'{rid}: {result(stage)}')
+        if stage in ('local','pilot'):view(stage)
+    finish_reports()
+    run(PYTHON,'scripts/accept-delivery.py')
+
+def finish_reports():
+    import shutil
+    run(PYTHON,'scripts/study_report.py')
+    for stage in ('network','isolation'):
+        view(stage,Path('research/paired.json'))
+    plotting=Path(os.environ.get('FMP_PLOT_PYTHON','/Users/fzr/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3'))
+    run(plotting,'scripts/study_figures.py')
+    shutil.copyfile('research/manifests/formal_runs.csv',DEST/'formal_run_manifest.csv')
+    engineering(after_import=True)
+
+p=argparse.ArgumentParser(description=__doc__)
+p.add_argument('action',choices=['plan','verify','run','resume','report'])
+a=p.parse_args()
+if a.action in ('run','resume'):proceed()
+elif a.action=='verify':
+    for stage in IDS:
+        if result(stage)=='PASS':run(PYTHON,'scripts/verify-peer-choice-3.py',IDS[stage])
+elif a.action=='report' and result('network')==result('isolation')=='PASS':
+    finish_reports()
+    run(PYTHON,'scripts/accept-delivery.py')
+print(json.dumps(status(),indent=2))
