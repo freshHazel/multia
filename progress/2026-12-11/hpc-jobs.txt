@@ -1,13 +1,27 @@
-Last observed queue, 2026-12-11 about 04:04 Asia/Shanghai
-JOBID STATE PARTITION ELAPSED NAME
-3321731 PENDING gpu3090 0:00 pair-gpa-main
-3322294_2 PENDING gpu3090 0:00 v3e-ab-year
-3322294_3 PENDING gpu3090 0:00 v3e-ab-year
-3322293 PENDING gpu3090 0:00 v3e-ab-pilot
-3322296_2 PENDING sat3090 0:00 v4e-ab-year
-3322296_3 PENDING sat3090 0:00 v4e-ab-year
-3322295 PENDING sat3090 0:00 v4e-ab-pilot
-3321777_3 RUNNING sat3090 2:39:23 v4-survey-gpa-y2
-3321777_2 RUNNING sat3090 2:46:53 v4-survey-gpa-y2
-3321886 RUNNING sat3090 2:04:17 v2-fixed-natural-y3
-3321885 RUNNING sat3090 2:31:21 v2-fixed-natural-y2
+2026-12-11T04:24:23+08:00
+JOBID STATE PARTITION TIME NAME DEPENDENCY
+3321731 PENDING gpu3090 0:00 pair-gpa-main (null)
+3322294_2 PENDING gpu3090 0:00 v3e-ab-year afterok:3322293(unfulfilled)
+3322294_3 PENDING gpu3090 0:00 v3e-ab-year afterok:3322293(unfulfilled)
+3322293 PENDING gpu3090 0:00 v3e-ab-pilot after:3321731(unfulfilled)
+3322392 PENDING gpu3090 0:00 T2-v4e-pairs afterok:3322390(unfulfilled),afterok:3322391(unfulfilled)
+3322391 PENDING gpu3090 0:00 T1-v4e-y3 afterok:3322296_3(unfulfilled)
+3322390 PENDING gpu3090 0:00 T1-v4e-y2 afterok:3322296_2(unfulfilled)
+3322296_2 PENDING sat3090 0:00 v4e-ab-year afterok:3322295(unfulfilled)
+3322296_3 PENDING sat3090 0:00 v4e-ab-year afterok:3322295(unfulfilled)
+3322295 PENDING sat3090 0:00 v4e-ab-pilot after:3321731(unfulfilled)
+3321777_3 RUNNING sat3090 3:00:19 v4-survey-gpa-y2 (null)
+3321777_2 RUNNING sat3090 3:07:49 v4-survey-gpa-y2 (null)
+3321886 RUNNING sat3090 2:25:13 v2-fixed-natural-y3 (null)
+3321885 RUNNING sat3090 2:52:17 v2-fixed-natural-y2 (null)
+JobID                          JobName      State    Elapsed ExitCode 
+------------ ------------------------- ---------- ---------- -------- 
+3321718             pair-v3-archived-2  COMPLETED   01:06:25      0:0 
+3321719             pair-v4-archived-2  COMPLETED   00:57:36      0:0 
+3321723             pair-v3-archived-3  COMPLETED   00:50:22      0:0 
+3321727                 pair-reference  COMPLETED   00:37:31      0:0 
+3322252                      v4e-pilot     FAILED   00:24:02      1:0 
+3322253_[2-+                  v4e-year  CANCELLED   00:00:00      0:0 
+3322390                      T1-v4e-y2    PENDING   00:00:00      0:0 
+3322391                      T1-v4e-y3    PENDING   00:00:00      0:0 
+3322392                   T2-v4e-pairs    PENDING   00:00:00      0:0 
