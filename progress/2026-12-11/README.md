@@ -15,6 +15,6 @@
 
 [四个已完成的原画像独立组](../../experiments/december/independent-results-20261211) · [共用消融实验实现](../../experiments/december/e-ablations) · [固定表单 v2](../../experiments/december/v2-natural-fixed) · [问卷 GPA 实验](../../experiments/december/supplement-20261211) · [项目对话](../../codex-messages/README.md)
 
-[下载本地实验文件归档](https://github.com/freshHazel/multia/releases/tag/progress-20261211-0404)。归档含实验源码、分析、论文材料及可识别的结果数据库。local-files.tsv 列出 SHA-256、字节数及相对路径。12 月 10 日的综合归档另存于仓库顶层。未发布新的对话、整套历史备份、Git 历史包或 HPC 诊断包。
+[下载本地已保存的模拟结果](simulation-results.tar.zst)。565 个模拟输出文件包括自然组和独立组的运行记录、逐人轨迹、学长答复条件、分年级汇总与模拟数据库。数据库按实验表结构检查，带学生快照的数据库另核验模拟学生编号。local-files.tsv 列出 SHA-256、字节数及相对路径；SHA256SUMS 用于验证整个压缩包。12 月 10 日的综合归档另存于仓库顶层。
 
-作业表按最后一次成功读取的队列编写。此次尚未取得正在运行的 HPC 数据库副本。
+作业表按最后一次成功读取的队列编写。此次尚未取得正在运行的 HPC 数据库副本。新增聊天记录、历史问卷数据库、个人声明、整套历史备份、Git 历史包和 HPC 诊断包均未纳入此归档。
