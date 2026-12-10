@@ -1,0 +1,109 @@
+--- a/backend/peer_choice/experiment_registry.json
++++ b/backend/peer_choice/experiment_registry.json
+@@ -9,6 +9,7 @@
+   "contact_rate_multiplier":1,"candidate_encounter_per_actor_day":0.25,"pair_daily_cap":1,
+   "contact_rate_basis":"Legacy baseline candidate rate, before checking overlap, one unordered pair per day. Independent of utterances.",
+   "profile_version":2,"budget":10,"conversation_cap":6,"sampling":{"temperature":0,"tokens":512,"context":8192},
++  "deliberation":{"submission_open_minute":3420},
+   "chain":{"pilot_min_conversations":1,"formal_min_conversations":2,"formal_min_initiators":2,"formal_min_named_courses":2,"checkpoint_minute":5340,
+     "unit":"Distinct student-initiated conversation with a course-related utterance, delivery, actual reading and a successful sourced appraisal explicitly maintaining or changing a private judgement.",
+     "basis":"The archived six-person trace (local-6-s42, first three encounters) contains a multi-course question and recipient replies. Two independent initiating students and two named courses permit descriptive cross-case comparison. The checkpoint uses the same criterion. No action quota."},
+--- a/backend/peer_choice/__main__.py
++++ b/backend/peer_choice/__main__.py
+@@ -51,6 +51,7 @@
+     parser.add_argument('--baseline')
+     parser.add_argument('--require-deadline-choice', action='store_true')
+     parser.add_argument('--appraisal-v2', action='store_true')
++    parser.add_argument('--deliberation-window',action='store_true')
+     parser.add_argument('--advice-mode', choices=('direct','clarify'))
+     parser.add_argument('--opening-file', type=Path)
+     parser.add_argument('--resume',action='store_true')
+@@ -79,6 +80,11 @@
+     cfg['prompt_hash']=hashlib.sha256(Path(__file__).with_name('model.py').read_bytes()).hexdigest()
+     cfg['profile_version']=REGISTRY['profile_version']
+     cfg['pair_id']=f"{VERSION}-profiles{cfg['profile_version']}-s{args.seed}"
++    if args.deliberation_window:
++        if not args.require_deadline_choice:
++            parser.error('the deliberation window requires a mandatory deadline choice')
++        cfg.update(REGISTRY['deliberation'])
++        cfg['pair_id']+='-deliberation'
+     if args.academic_year is not None:
+         cfg['academic_year']=args.academic_year
+         cfg['pair_id']+=f'-year{args.academic_year}'
+@@ -117,7 +123,7 @@
+     if args.academic_year and args.advice_mode=='direct' and not args.opening_file and args.stage=='network' and args.appraisal_v2:
+         cfg['advice_mode']='direct'
+     elif args.advice_mode or args.opening_file:
+-        if not (args.advice_mode and args.opening_file and args.appraisal_v2 and args.stage=='network'):
++        if not (args.opening_file and (args.advice_mode or args.deliberation_window) and args.appraisal_v2 and args.stage=='network'):
+             parser.error('Use both --advice-mode and --opening-file with a v2 network run')
+         saved_openings = json.loads(args.opening_file.read_text())
+         if args.academic_year and saved_openings.get('academic_year')!=args.academic_year:
+--- a/backend/peer_choice/model.py
++++ b/backend/peer_choice/model.py
+@@ -38,10 +38,17 @@
+     context['handbook_notice']=state.get('last_notice')
+     context['deadline_minute']=cfg['days']*1440+1020
+     required_choice = cfg.get('require_deadline_choice', False)
++    submission_open = cfg.get('submission_open_minute')
++    deliberating = submission_open is not None and t < submission_open
+     if required_choice:
+         context['selection_rule'] = 'You must submit exactly one eligible course by the deadline. Your submission is final.'
+         if state.get('choice'):
+             context['submitted_course'] = state['choice']
++    if submission_open is not None:
++        context['submission_open_minute'] = submission_open
++        context['submission_available'] = not deliberating and not state.get('choice')
++        prompt += (' Before formal submission opens, your course preference is provisional. Use the time '
++                   'to consider any remaining questions and decide whether to look for information.')
+     context['source_trust']=state['source_trust']
+     context['previous_experience']=state['history']
+     context['risk_tolerance']=state['profile']['risk_tolerance']
+@@ -135,12 +142,16 @@
+             elif kind=='deadline_final':
+                 actions=['submit'] if required_choice else ['submit','hold','defer','none']
+                 targets=[]
++            elif kind=='inbox_window' and deliberating:
++                actions=['read','none']
++                targets=[]
++                prompt+=' At this inbox check, choose whether to open one message from its preview or leave the inbox as it is.'
+             else:
+                 targets=list(state['contacts'])
+                 if cfg['stage']!='isolation':targets+=['student_group']
+                 else:targets=[]
+                 actions=['wait','hold','none','submit']
+-                if required_choice and (state.get('choice') or t >= context['deadline_minute']):
++                if deliberating or required_choice and (state.get('choice') or t >= context['deadline_minute']):
+                     actions.remove('submit')
+                 if targets:actions.append('send')
+                 if inbox:actions.append('read')
+--- a/backend/peer_choice/engine.py
++++ b/backend/peer_choice/engine.py
+@@ -80,6 +80,7 @@
+             start=self.add(540,'selection_open')
+             deadline=end_minute(cfg['days'])
+             published=self.add(600,'document_available',parent=start)
++            submission_open=cfg.get('submission_open_minute')
+             for actor,s in agents.items():
+                 self.save(start,actor,540,s,self.cards)
+                 if not frozen:self.add(540,'private_opening',actor,parent=start)
+@@ -90,6 +91,10 @@
+                     self.add(deadline-days_left*1440,'deadline_reminder',actor,dict(days_left=days_left),start)
+                 for day in range(cfg['days']+1):
+                     self.add(day*1440+s['contact_window'][0],'inbox_window',actor,parent=start)
++                if submission_open is not None:
++                    when=next_awake(s,submission_open)
++                    if when<deadline:
++                        self.add(when,'opportunity',actor,dict(source='submission_open'),start)
+                 self.add(deadline,'deadline_final',actor,parent=start)
+             isolation=cfg['stage']=='isolation'
+             self.add(600,'suppressed_by_condition' if isolation else 'group_background',payload={'opportunity':'group_background'},parent=start)
+@@ -257,6 +262,8 @@
+             elif action=='read':add('read',message=int(r['message']))
+             elif action=='consult':add('document_read',course=r['course'])
+             elif action=='submit':
++                if t<self.cfg.get('submission_open_minute',0):
++                    raise ValueError('submission attempted before the window opened')
+                 s.update(choice=r['course'],commitment='decided',final_outcome='submitted',submission_reason=r['reason'])
+             elif k=='deadline_final':
+                 s.update(final_outcome={'defer':'deferred','hold':'reserved','none':'no_choice'}[action],
