@@ -1,6 +1,6 @@
 # 大学生选课决策多智能体实验
 
-[口头答辩原件（PDF）](2036848_OralPresentation.pdf) · [完整实验归档](FMP-experiments-20261210.tar.zst)
+[口头答辩原件（PDF）](2036848_OralPresentation.pdf) · [完整实验归档](FMP-experiments-20261210.tar.zst) · [项目总结](项目总结.md)
 
 ## 在 GitHub 运行
 
