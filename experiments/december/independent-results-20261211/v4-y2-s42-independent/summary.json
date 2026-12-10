@@ -1,0 +1,60 @@
+{
+  "protocol": "fmp-peer-choice-3",
+  "stage": "isolation",
+  "students": 30,
+  "participation_definition": "Students who sent or read a course-related student utterance. Environment messages excluded.",
+  "participants": 0,
+  "survey_reference": [
+    69,
+    74
+  ],
+  "strata": {
+    "known_course_background": {
+      "students": 18,
+      "participated": 0,
+      "document_read": 48
+    },
+    "contacts_without_course_background": {
+      "students": 10,
+      "participated": 0,
+      "document_read": 28
+    },
+    "no_contacts": {
+      "students": 2,
+      "participated": 0,
+      "document_read": 5
+    }
+  },
+  "messages_by_channel": {
+    "handbook": 81
+  },
+  "handbook_reads": 81,
+  "failures": [
+    {
+      "id": 739,
+      "t": 3856,
+      "kind": "validation_failed",
+      "actor": "S11",
+      "payload": {
+        "reason": "response outside available options or required fields",
+        "task": "opportunity"
+      },
+      "parent": 738,
+      "done": 1
+    },
+    {
+      "id": 741,
+      "t": 3856,
+      "kind": "validation_failed",
+      "actor": "S11",
+      "payload": {
+        "reason": "response outside available options or required fields",
+        "task": "opportunity"
+      },
+      "parent": 740,
+      "done": 1
+    }
+  ],
+  "mechanism_errors": [],
+  "silence": []
+}

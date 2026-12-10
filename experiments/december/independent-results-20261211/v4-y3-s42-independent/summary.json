@@ -1,0 +1,96 @@
+{
+  "protocol": "fmp-peer-choice-3",
+  "stage": "isolation",
+  "students": 30,
+  "participation_definition": "Students who sent or read a course-related student utterance. Environment messages excluded.",
+  "participants": 0,
+  "survey_reference": [
+    69,
+    74
+  ],
+  "strata": {
+    "known_course_background": {
+      "students": 18,
+      "participated": 0,
+      "document_read": 44
+    },
+    "contacts_without_course_background": {
+      "students": 10,
+      "participated": 0,
+      "document_read": 22
+    },
+    "no_contacts": {
+      "students": 2,
+      "participated": 0,
+      "document_read": 5
+    }
+  },
+  "messages_by_channel": {
+    "handbook": 71
+  },
+  "handbook_reads": 71,
+  "failures": [
+    {
+      "id": 456,
+      "t": 678,
+      "kind": "validation_failed",
+      "actor": "S02",
+      "payload": {
+        "reason": "response outside available options or required fields",
+        "task": "opportunity"
+      },
+      "parent": 455,
+      "done": 1
+    },
+    {
+      "id": 684,
+      "t": 2691,
+      "kind": "validation_failed",
+      "actor": "S02",
+      "payload": {
+        "reason": "response outside available options or required fields",
+        "task": "opportunity"
+      },
+      "parent": 683,
+      "done": 1
+    },
+    {
+      "id": 686,
+      "t": 2691,
+      "kind": "validation_failed",
+      "actor": "S02",
+      "payload": {
+        "reason": "response outside available options or required fields",
+        "task": "opportunity"
+      },
+      "parent": 685,
+      "done": 1
+    },
+    {
+      "id": 689,
+      "t": 3420,
+      "kind": "validation_failed",
+      "actor": "S03",
+      "payload": {
+        "reason": "response outside available options or required fields",
+        "task": "opportunity"
+      },
+      "parent": 40,
+      "done": 1
+    },
+    {
+      "id": 704,
+      "t": 3420,
+      "kind": "validation_failed",
+      "actor": "S03",
+      "payload": {
+        "reason": "response outside available options or required fields",
+        "task": "opportunity"
+      },
+      "parent": 690,
+      "done": 1
+    }
+  ],
+  "mechanism_errors": [],
+  "silence": []
+}

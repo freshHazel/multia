@@ -1,0 +1,120 @@
+{
+  "protocol": "fmp-peer-choice-3",
+  "stage": "isolation",
+  "students": 30,
+  "participation_definition": "Students who sent or read a course-related student utterance. Environment messages excluded.",
+  "participants": 0,
+  "survey_reference": [
+    69,
+    74
+  ],
+  "strata": {
+    "known_course_background": {
+      "students": 18,
+      "participated": 0,
+      "document_read": 51
+    },
+    "contacts_without_course_background": {
+      "students": 10,
+      "participated": 0,
+      "document_read": 30
+    },
+    "no_contacts": {
+      "students": 2,
+      "participated": 0,
+      "document_read": 7
+    }
+  },
+  "messages_by_channel": {
+    "handbook": 88
+  },
+  "handbook_reads": 88,
+  "failures": [
+    {
+      "id": 588,
+      "t": 747,
+      "kind": "validation_failed",
+      "actor": "S21",
+      "payload": {
+        "reason": "RESPONSE_FORMAT",
+        "task": "appraise"
+      },
+      "parent": 587,
+      "done": 1
+    },
+    {
+      "id": 733,
+      "t": 3420,
+      "kind": "validation_failed",
+      "actor": "S04",
+      "payload": {
+        "reason": "response outside available options or required fields",
+        "task": "opportunity"
+      },
+      "parent": 53,
+      "done": 1
+    },
+    {
+      "id": 735,
+      "t": 3420,
+      "kind": "validation_failed",
+      "actor": "S07",
+      "payload": {
+        "reason": "response outside available options or required fields",
+        "task": "opportunity"
+      },
+      "parent": 91,
+      "done": 1
+    },
+    {
+      "id": 737,
+      "t": 3420,
+      "kind": "validation_failed",
+      "actor": "S08",
+      "payload": {
+        "reason": "response outside available options or required fields",
+        "task": "opportunity"
+      },
+      "parent": 103,
+      "done": 1
+    },
+    {
+      "id": 741,
+      "t": 3420,
+      "kind": "validation_failed",
+      "actor": "S10",
+      "payload": {
+        "reason": "response outside available options or required fields",
+        "task": "opportunity"
+      },
+      "parent": 128,
+      "done": 1
+    },
+    {
+      "id": 743,
+      "t": 3420,
+      "kind": "validation_failed",
+      "actor": "S11",
+      "payload": {
+        "reason": "response outside available options or required fields",
+        "task": "opportunity"
+      },
+      "parent": 140,
+      "done": 1
+    },
+    {
+      "id": 753,
+      "t": 3420,
+      "kind": "validation_failed",
+      "actor": "S11",
+      "payload": {
+        "reason": "response outside available options or required fields",
+        "task": "opportunity"
+      },
+      "parent": 744,
+      "done": 1
+    }
+  ],
+  "mechanism_errors": [],
+  "silence": []
+}
