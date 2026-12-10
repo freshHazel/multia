@@ -1,0 +1,13 @@
+Last observed queue, 2026-12-11 about 04:04 Asia/Shanghai
+JOBID STATE PARTITION ELAPSED NAME
+3321731 PENDING gpu3090 0:00 pair-gpa-main
+3322294_2 PENDING gpu3090 0:00 v3e-ab-year
+3322294_3 PENDING gpu3090 0:00 v3e-ab-year
+3322293 PENDING gpu3090 0:00 v3e-ab-pilot
+3322296_2 PENDING sat3090 0:00 v4e-ab-year
+3322296_3 PENDING sat3090 0:00 v4e-ab-year
+3322295 PENDING sat3090 0:00 v4e-ab-pilot
+3321777_3 RUNNING sat3090 2:39:23 v4-survey-gpa-y2
+3321777_2 RUNNING sat3090 2:46:53 v4-survey-gpa-y2
+3321886 RUNNING sat3090 2:04:17 v2-fixed-natural-y3
+3321885 RUNNING sat3090 2:31:21 v2-fixed-natural-y2

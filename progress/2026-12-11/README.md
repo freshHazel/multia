@@ -15,4 +15,6 @@
 
 [四个已完成的原画像独立组](../../experiments/december/independent-results-20261211) · [共用消融实验实现](../../experiments/december/e-ablations) · [固定表单 v2](../../experiments/december/v2-natural-fixed) · [问卷 GPA 实验](../../experiments/december/supplement-20261211) · [项目对话](../../codex-messages/README.md)
 
-本地归档收录工作区实验源码、过程记录、结果数据库、文稿、演示材料及历史实验备份。按相对路径、文件大小和 SHA-256 核对 local-files.tsv。12 月 10 日已发布的综合包在仓库顶层。包内省略软件安装缓存、模型权重、虚拟环境、Git 内部目录和含环境的历史整机打包。
+[下载本地实验文件归档](https://github.com/freshHazel/multia/releases/tag/progress-20261211-0404)。归档含实验源码、分析、论文材料及可识别的结果数据库。local-files.tsv 列出 SHA-256、字节数及相对路径。12 月 10 日的综合归档另存于仓库顶层。未发布新的对话、整套历史备份、Git 历史包或 HPC 诊断包。
+
+作业表按最后一次成功读取的队列编写。此次尚未取得正在运行的 HPC 数据库副本。
