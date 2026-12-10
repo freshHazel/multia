@@ -4,6 +4,12 @@
 > 基准代码：`academic-year-6195eb91/main` 发布目录（本仓库 `experiments/december/academic-year-6195eb91/main/`；带年级 GPA 设定的版本在 `experiments/december/supplement-20261211/release/`）。行号按本仓库这份代码，修改前请对照 HPC 上的实际版本。
 > 本文档可以单独使用。它和 `v4修改方案_重跑规格.md`（v4e）、`消融实验方案.md` 共用同一套代码改动：**如果 v4e 也要做，代码只改一次，v3e 和 v4e 只是运行参数不同**（`--profile-version 3` 或 `4`）。
 
+> **已确定的参数（2026-12-11）**
+> 1. 同伴经验：`--peer-experience relayed`（两个年级都只有转述经验，各 12 人持有）
+> 2. 年级设定：问卷 GPA 设定，`--cohort year2` / `--cohort year3`（大二 18/30、大三 21/30 优先保 GPA，每人看得到四门课的预估分），并加对应的 `--academic-year 2|3`
+> 3. v3e 与 v4e 一起做，共用同一份代码，只差 `--profile-version 3|4`
+> 4. 不运行 30 人全员答复
+
 ---
 
 ## 0. v3 是什么、v3e 要做什么
@@ -144,7 +150,7 @@
 ```
 --profile-version 3 --deliberation-window --recall-appraisals --reply-notifications
 --require-deadline-choice --appraisal-v2 --academic-year 2|3
---evidence-gate --peer-experience relayed --submission-evidence
+--evidence-gate --peer-experience relayed --submission-evidence --cohort year2|year3
 ```
 
 **年级 GPA 设定**：采用问卷 GPA 设定时加 `--cohort year2|year3`；采用"只给大三提高成绩权重"时按 3321731 的参数。两种都要就各跑一套。**提交前请确定 `--peer-experience` 用 `relayed` 还是 `mixed`**（`mixed` 会让年级对比里混进"手上信息多少"的差别）。
