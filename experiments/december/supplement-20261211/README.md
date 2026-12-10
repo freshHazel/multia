@@ -64,8 +64,7 @@ sbatch /path/to/supplement-20261211/run-controls.sh
 |---|---|---|---|
 | 1 | 自然组 `network` | `v4-y3-gpa-s42` | 自然交流 |
 | 2 | 独立组 `isolation` | `v4-y3-gpa-s42-control` | 自然组 vs 独立组 |
-| 3 | 30 人全员答复 `peer-advice` | `v4-y3-gpa-s42-advice` | 回答程度：无回复 / 摘录 / 摘录+建议 |
-| 4 | 随机 12 人答复 `peer-advice --reply-slots 12` | `v4-y3-gpa-s42-advice-limit12` | 回答覆盖面：12 人 vs 30 人 |
+| 3 | 随机 12 人答复 `peer-advice --reply-slots 12` | `v4-y3-gpa-s42-advice-limit12` | 回答程度：无回复 / 摘录 / 摘录+建议 |
 
 最后用 `verify_advice.py` 逐人核验第 4 步。
 
