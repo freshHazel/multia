@@ -1,0 +1,21 @@
+2026-12-12T01:59:08+08:00
+JobID|JobName|State|Elapsed|ExitCode
+3326316|share2-pilot3|COMPLETED|01:29:39|0:0
+3326317|share2-pilot4|COMPLETED|02:02:43|0:0
+3326627|share2-N3y2|RUNNING|00:12:45|0:0
+3326628|share2-N3y3|PENDING|00:00:00|0:0
+3326629|share2-N4y2|PENDING|00:00:00|0:0
+3326630|share2-N4y3|PENDING|00:00:00|0:0
+3326631|share2-P4y2|PENDING|00:00:00|0:0
+3326632|share2-P4y3|PENDING|00:00:00|0:0
+3326633|share2-P3y2|PENDING|00:00:00|0:0
+3326634|share2-P3y3|PENDING|00:00:00|0:0
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+           3326630   sat3090 share2-N zhiruifa PD       0:00      1 (Priority)
+           3326629   sat3090 share2-N zhiruifa PD       0:00      1 (Priority)
+           3326628   sat3090 share2-N zhiruifa PD       0:00      1 (Resources)
+           3326634   sat3090 share2-P zhiruifa PD       0:00      1 (Dependency)
+           3326633   sat3090 share2-P zhiruifa PD       0:00      1 (Dependency)
+           3326632   sat3090 share2-P zhiruifa PD       0:00      1 (Dependency)
+           3326631   sat3090 share2-P zhiruifa PD       0:00      1 (Dependency)
+           3326627   sat3090 share2-N zhiruifa  R      12:45      1 gpu3090n9
