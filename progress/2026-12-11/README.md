@@ -31,4 +31,4 @@
 
 [12 月 11 日最终结果归档，含第二轮分享试跑和质量报告](final-results/README.md)
 
-[第三轮引用修复试跑：V3e 最终结果与 V4e 运行快照](share-r3-ba0bfa1/README.md)
+[第三轮引用修复试跑：V3e、V4e 最终结果及质量报告](share-r3-ba0bfa1/README.md)
