@@ -99,6 +99,9 @@ def review(rid):
                 updates=updates,updates_before_submission=before,
                 cited_at_submission=sum(bool(s['submission_evidence']) for s in states.values()),
                 changed_from_opening=sum(s['choice']!=s['private_opening']['course'] for s in states.values()))
+    receipts = [row['claim'].get('deduplicated_ids', 0) for row in measured['claims']]
+    report['deduplicated_claims'] = sum(count > 0 for count in receipts)
+    report['deduplicated_ids'] = sum(receipts)
     report['student_messages']=len(messages)
     report['private_reviews']=sum(e['kind']=='private_reconsideration' for e in events.values())
     report['wait_actions']=sum(c['response'].get('action')=='wait' and c['event'] not in failed for c in run['calls'])

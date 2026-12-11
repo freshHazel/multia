@@ -124,6 +124,8 @@ def main():
             if old:
                 if json.loads(old[0])!=req: raise ValueError('cached request differs')
                 answer=json.loads(old[1])
+                if not matches(req['schema'], answer):
+                    raise ValueError('cached ballot outside schema')
             elif a in cached:
                 q,r,u=cached[a]
                 answer=json.loads(r)

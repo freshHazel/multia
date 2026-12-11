@@ -117,10 +117,19 @@ def evaluate(request, response, attempt):
     header['required'] = [k for k in header['required'] if k!='claims']
     header_ok = isinstance(response,dict) and matches(header,{k:v for k,v in response.items() if k!='claims'})
     response_error = None if header_ok and isinstance(claims,list) and 1<=len(claims)<=MAX_CLAIMS else 'RESPONSE_FORMAT'
+    revised = request.get('appraisal_validation_revision') == 4
     rows = []
     for index,c in enumerate(claims if isinstance(claims,list) else []):
+        audit = {}
+        if revised and ctx.get('evidence_gate') and isinstance(c, dict):
+            ids = c.get('evidence_ids')
+            if isinstance(ids, list) and all(isinstance(i, str) for i in ids):
+                unique = list(dict.fromkeys(ids))
+                if len(unique) != len(ids):
+                    audit = dict(raw_evidence_ids=ids, deduplicated_ids=len(ids)-len(unique))
+                    c = dict(c, evidence_ids=unique)
         code = 'CLAIM_LIMIT' if index>=MAX_CLAIMS else error_code(c,ctx)
-        row = dict(index=index+1, adopted=code is None, error_code=code)
+        row = dict(index=index+1, adopted=code is None, error_code=code, **audit)
         if not code:
             row.update(c)
             if ctx.get('evidence_gate'):
@@ -132,12 +141,12 @@ def evaluate(request, response, attempt):
         if not response_error:
             citations=[i for row in rows if row['adopted'] for i in row['evidence_ids']]
             response_error=check_comparison(ctx,response,citations)
-        if response_error:
-            # Retry the whole peer judgement before writing beliefs or its cited preference change.
-            header_ok=adopted=False
-            for row in rows:
-                if row['adopted']:
-                    row.update(adopted=False,error_code=response_error)
+    if response_error and (revised or 'comparison_sentences' in ctx):
+        # Reject the whole malformed response before applying any claim or header field.
+        header_ok=adopted=False
+        for row in rows:
+            if row['adopted']:
+                row.update(adopted=False,error_code=response_error)
     codes = sorted({r['error_code'] for r in rows if r['error_code']})
     if response_error and response_error not in codes:
         codes.append(response_error)

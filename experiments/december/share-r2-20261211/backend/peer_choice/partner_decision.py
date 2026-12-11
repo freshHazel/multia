@@ -15,7 +15,10 @@ def decide(db, transport, student, request):
     key=digest(request)
     old=db.execute('select response from conversations where request_hash=?',(key,)).fetchone()
     if old:
-        return json.loads(old[0])
+        answer = json.loads(old[0])
+        if not matches(request['schema'], answer):
+            raise ValueError(('cached response outside schema', key))
+        return answer
     for _ in range(2):
         response,usage,_=transport(request)
         if matches(request['schema'],response):

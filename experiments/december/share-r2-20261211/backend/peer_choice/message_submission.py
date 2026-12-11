@@ -26,7 +26,10 @@ def ask_model(db, transport, req):
     key=digest(req)
     old=db.execute('select answer from calls where hash=?',(key,)).fetchone()
     if old:
-        return json.loads(old[0]),key
+        answer = json.loads(old[0])
+        if not matches(req['schema'], answer):
+            raise ValueError(('cached response outside schema', key))
+        return answer,key
     for attempt in range(2):
         answer,usage,_=transport(req)
         if getattr(transport,'cfg',{}).get('temperature',0)>0:

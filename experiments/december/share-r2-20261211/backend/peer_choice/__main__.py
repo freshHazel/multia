@@ -142,6 +142,7 @@ def main():
     if args.appraisal_v2:
         if not args.require_deadline_choice:parser.error('v2 requires the mandatory deadline condition')
         cfg['appraisal_protocol']='v2'
+        cfg['appraisal_validation_revision']=4
         cfg['source_first_appraisal']=True
         cfg['pair_id']+='-appraisal-v2'
         cfg['appraisal_code_commit']=os.getenv('FMP_CODE_COMMIT')

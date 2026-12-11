@@ -290,8 +290,12 @@ def prepare(cards, state, event, cfg):
             schema['properties']['retire_peer_reasons']=dict(type='array',maxItems=len(active),items=enum(active))
             schema['required'].append('retire_peer_reasons')
             prompt+=' List previously retained peer factors you now set aside; use an empty list if all still apply.'
-    return dict(messages=[dict(role='system',content=prompt),dict(role='user',content=json.dumps(context,ensure_ascii=False))],
-                schema=schema,seed=cfg['seed'])
+    request = dict(messages=[dict(role='system',content=prompt),dict(role='user',content=json.dumps(context,ensure_ascii=False))],
+                   schema=schema,seed=cfg['seed'])
+    # Evaluation metadata stays outside the model-visible prompt and transport body.
+    if context.get('appraisal_protocol') == 'v2' and 'appraisal_validation_revision' in cfg:
+        request['appraisal_validation_revision'] = cfg['appraisal_validation_revision']
+    return request
 
 
 def matches(rule, obj):
