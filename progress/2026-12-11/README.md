@@ -30,3 +30,5 @@
 [13:48 新版 v4e 六人试跑：完整条件已结束，经验消息 1/14，未通过验收](3322295-pilot/README.md)
 
 [12 月 11 日最终结果归档，含第二轮分享试跑和质量报告](final-results/README.md)
+
+[第三轮引用修复试跑：V3e 最终结果与 V4e 运行快照](share-r3-ba0bfa1/README.md)
