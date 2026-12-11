@@ -1,0 +1,11 @@
+{
+  "attempts": 429,
+  "passed": 386,
+  "retries": 28,
+  "pass_rate": 0.8997668997668997,
+  "errors": {
+    "COMPARISON_CITATION": 15,
+    "DUPLICATE_ALTERNATIVE": 23,
+    "RESPONSE_FORMAT": 5
+  }
+}
