@@ -1,0 +1,7 @@
+2026-12-11T23:54:11+08:00
+JobID|JobName|Partition|State|Elapsed|Start|End
+3326316|share2-pilot3|sat3090|RUNNING|00:13:05|2026-12-11T23:41:06|Unknown
+3326317|share2-pilot4|sat3090|RUNNING|00:11:36|2026-12-11T23:42:35|Unknown
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+           3326317   sat3090 share2-p zhiruifa  R      11:36      1 gpu3090n9
+           3326316   sat3090 share2-p zhiruifa  R      13:05      1 gpu3090n7
