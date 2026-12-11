@@ -1,0 +1,4 @@
+artifacts/fmp-peer-choice-3/v4e-pilot-y2-s42 complete 158 {'passed': True, 'errors': []}
+{"events": 300, "calls": 158, "fully_reproduced": true}
+{'claim_pass_rate': 1.0, 'experience_messages': 1, 'invalid_updates': 0, 'completed_course_choices': 0, 'updates': 18, 'updates_before_submission': 17, 'cited_at_submission': 6, 'changed_from_opening': 1, 'student_messages': 14, 'private_reviews': 6, 'wait_actions': 8}
+Pilot quality gate failed
