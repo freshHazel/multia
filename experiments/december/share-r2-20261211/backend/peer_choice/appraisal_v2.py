@@ -48,6 +48,8 @@ def contract(ctx, dimensions):
             props = dict(stance=enum([stance]), action=enum([action]),
                          evidence_ids=dict(type='array', minItems=1, maxItems=4, items=enum(evidence)),
                          confidence=enum(LEVELS))
+            if gated and not writing:
+                props['evidence_ids']['maxItems'] = min(4, len(evidence))
             if 'sender_context' in ctx:
                 props['reported_basis'] = enum(BASIS)
             if writing:

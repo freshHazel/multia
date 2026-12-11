@@ -40,7 +40,7 @@ def writing_branches(props, ctx, dimensions):
             ids = [i for i,t in ctx['sentence_types'].items() if t in allowed and course in ctx['sentence_courses'][i]]
             if dims and ids:
                 result.append(fields(**dict(props, course=enum([course]),dimension=enum(dims),
-                    evidence_ids=dict(props['evidence_ids'],items=enum(ids)))))
+                    evidence_ids=dict(props['evidence_ids'],items=enum(ids), maxItems=min(4, len(ids))))))
     return result
 
 def error(claim,ctx):
