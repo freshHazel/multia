@@ -1,0 +1,19 @@
+2026-12-11T13:04:40+08:00
+JobID             State    Elapsed                 End ExitCode 
+------------ ---------- ---------- ------------------- -------- 
+3321777_2     COMPLETED   04:50:16 2026-12-11T06:06:50      0:0 
+3321777_3     COMPLETED   07:28:05 2026-12-11T08:52:09      0:0 
+3321885         RUNNING   11:32:34             Unknown      0:0 
+3321886       COMPLETED   11:00:36 2026-12-11T12:59:46      0:0 
+JOBID PARTITION STATE TIME NAME DEPENDENCY
+3321731 gpu3090 PENDING 0:00 pair-gpa-main (null)
+3322294_2 gpu3090 PENDING 0:00 v3e-ab-year afterok:3322293(unfulfilled)
+3322294_3 gpu3090 PENDING 0:00 v3e-ab-year afterok:3322293(unfulfilled)
+3322293 gpu3090 PENDING 0:00 v3e-ab-pilot after:3321731(unfulfilled)
+3322392 gpu3090 PENDING 0:00 T2-v4e-pairs afterok:3322390(unfulfilled),afterok:3322391(unfulfilled)
+3322391 gpu3090 PENDING 0:00 T1-v4e-y3 afterok:3322296_3(unfulfilled)
+3322390 gpu3090 PENDING 0:00 T1-v4e-y2 afterok:3322296_2(unfulfilled)
+3322296_2 sat3090 PENDING 0:00 v4e-ab-year afterok:3322295(unfulfilled)
+3322296_3 sat3090 PENDING 0:00 v4e-ab-year afterok:3322295(unfulfilled)
+3322295 sat3090 PENDING 0:00 v4e-ab-pilot after:3321731(unfulfilled)
+3321885 sat3090 RUNNING 11:32:34 v2-fixed-natural-y2 (null)
