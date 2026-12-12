@@ -2,6 +2,8 @@
 
 [口头答辩原件（PDF）](2036848_OralPresentation.pdf) · [完整实验归档](FMP-experiments-20261210.tar.zst)
 
+[12 月 12 日第四轮结果与过程](progress/2026-12-12/share-r4/latest/README.md) · [下载最新 v4e 分年级可视化，保存后直接打开](https://raw.githubusercontent.com/freshHazel/multia/main/experiments/oral/frontend/public/sharing.html)
+
 ## 在 GitHub 运行
 
 打开 [Actions 工作流](https://github.com/freshHazel/multia/actions/workflows/reproduce.yml)，选择 **Run workflow → main → Run workflow**。任务会校验输入文件，使用原始事件调度器和保存的模型回答重放两组实验，从原始记录重新生成报告，与论文的逐人结果比较，再验证十二个回复名额实验的八组数据库。从运行页面的 **Artifacts → course-choice-report** 下载重新生成的 JSON 和 CSV。
