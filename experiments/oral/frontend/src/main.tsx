@@ -128,6 +128,7 @@ function App() {
   }
   return <main>
     <header><h1>Student decisions</h1><label>Open a saved run <input type="file" accept=".json" onChange={e=>openRun(e.target.files?.[0])}/></label></header>
+    <p><a href="./sharing.html">第四轮经验分享实验 · 结果与运行记录</a></p>
     {error&&<p role="alert">{error}</p>}
     {data&&now&&<>
       <nav aria-label="Research views">{[['overview','Overview'],['profiles','Student profiles'],['evolution','Decision evolution'],['inspector','Evidence inspector'],['encounters','Conversations'],['channels','Channels'],['silence','Silence'],['flow','Information flow'],['control','Control comparison']].map(([id,name])=><a key={id} href={'#'+id}>{name}</a>)}</nav>
