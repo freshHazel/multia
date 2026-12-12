@@ -1,0 +1,1224 @@
+{
+ "params": {
+  "seed": 2026,
+  "n": 30,
+  "gpa_first": {
+   "2": 18,
+   "3": 21
+  },
+  "interest_led": 6,
+  "mark_base": {
+   "C01": 69,
+   "C02": 78,
+   "C03": 67,
+   "C04": 70
+  },
+  "mark_jitter": 4,
+  "true_load": {
+   "C01": 0.55,
+   "C02": 0.85,
+   "C03": 0.6,
+   "C04": 0.4
+  },
+  "true_pred": {
+   "C01": 0.55,
+   "C02": 0.45,
+   "C03": 0.65,
+   "C04": 0.7
+  },
+  "prior_load": 0.5,
+  "prior_pred": {
+   "C01": 0.55,
+   "C02": 0.65,
+   "C03": 0.6,
+   "C04": 0.55
+  },
+  "noise": 0.035,
+  "holders": 12,
+  "reply_slots": 12,
+  "encounter_rate": 0.25,
+  "accept_gain": 0.6,
+  "excerpt_gain": 0.25,
+  "advice_gain": 0.9,
+  "advice_load_boost": 0.35,
+  "submit_margin": 0.045,
+  "review_prob": 0.55,
+  "read_prob": 0.12,
+  "y3_question_factor": 1.6,
+  "y3_gpa_margin_factor": 1.8
+ },
+ "2": {
+  "natural": {
+   "opening": [
+    4,
+    18,
+    2,
+    6
+   ],
+   "final": [
+    5,
+    16,
+    2,
+    7
+   ],
+   "dev": [
+    [
+     "S12",
+     "C02",
+     "C04",
+     "gpa"
+    ],
+    [
+     "S18",
+     "C02",
+     "C01",
+     "gpa"
+    ]
+   ],
+   "paired": [],
+   "mcnemar": 1.0,
+   "days": [
+    28,
+    0,
+    1,
+    1
+   ],
+   "late": [
+    "S12",
+    "S18"
+   ],
+   "late_gpa": 2,
+   "events": {
+    "handbook": 33,
+    "appraise": 178,
+    "sent": 28,
+    "read": 145,
+    "experience": 12,
+    "relayed_update": 98
+   },
+   "event_students": {
+    "handbook": 30,
+    "appraise": 30,
+    "sent": 22,
+    "read": 30
+   },
+   "stance": {
+    "partly": 46,
+    "uncertain": 57,
+    "accept": 71,
+    "reject": 4
+   },
+   "reviews": 3,
+   "review_students": 2,
+   "updates": 117,
+   "update_students": 30,
+   "group": 12,
+   "gpa_top": 12,
+   "n_gpa": 18,
+   "oth_top": 4,
+   "n_oth": 12,
+   "cited_any": 21,
+   "cited2": 5,
+   "cited_dist": [
+    9,
+    16,
+    5,
+    0,
+    0
+   ],
+   "unresolved": 16,
+   "unresolved_gpa": 9,
+   "interest_kept": 6,
+   "review_match": 2,
+   "review_n": 2,
+   "moves": {
+    "C02\u2192C04": 1,
+    "C02\u2192C01": 1
+   }
+  },
+  "independent": {
+   "opening": [
+    4,
+    18,
+    2,
+    6
+   ],
+   "final": [
+    5,
+    17,
+    2,
+    6
+   ],
+   "dev": [
+    [
+     "S18",
+     "C02",
+     "C01",
+     "gpa"
+    ]
+   ],
+   "paired": [
+    [
+     "S12",
+     "C04",
+     "C02"
+    ]
+   ],
+   "mcnemar": 1,
+   "days": [
+    27,
+    1,
+    0,
+    2
+   ],
+   "late": [
+    "S10",
+    "S12",
+    "S18"
+   ],
+   "late_gpa": 3,
+   "events": {
+    "handbook": 34,
+    "appraise": 34
+   },
+   "event_students": {
+    "handbook": 30,
+    "appraise": 30
+   },
+   "stance": {
+    "accept": 16,
+    "partly": 11,
+    "uncertain": 7
+   },
+   "reviews": 4,
+   "review_students": 3,
+   "updates": 27,
+   "update_students": 25,
+   "group": 0,
+   "gpa_top": 13,
+   "n_gpa": 18,
+   "oth_top": 4,
+   "n_oth": 12,
+   "cited_any": 13,
+   "cited2": 0,
+   "cited_dist": [
+    17,
+    13,
+    0,
+    0,
+    0
+   ],
+   "unresolved": 30,
+   "unresolved_gpa": 18,
+   "interest_kept": 6,
+   "review_match": 3,
+   "review_n": 3,
+   "moves": {
+    "C02\u2192C01": 1
+   }
+  },
+  "A1": {
+   "opening": [
+    4,
+    18,
+    2,
+    6
+   ],
+   "final": [
+    5,
+    16,
+    2,
+    7
+   ],
+   "dev": [
+    [
+     "S12",
+     "C02",
+     "C04",
+     "gpa"
+    ],
+    [
+     "S18",
+     "C02",
+     "C01",
+     "gpa"
+    ]
+   ],
+   "paired": [],
+   "mcnemar": 1.0,
+   "days": [
+    30,
+    0,
+    0,
+    0
+   ],
+   "late": [],
+   "late_gpa": 0,
+   "events": {
+    "handbook": 33,
+    "appraise": 176,
+    "sent": 28,
+    "read": 143,
+    "experience": 12,
+    "relayed_update": 97
+   },
+   "event_students": {
+    "handbook": 30,
+    "appraise": 30,
+    "sent": 22,
+    "read": 30
+   },
+   "stance": {
+    "partly": 46,
+    "uncertain": 56,
+    "accept": 70,
+    "reject": 4
+   },
+   "reviews": 0,
+   "review_students": 0,
+   "updates": 116,
+   "update_students": 30,
+   "group": 12,
+   "gpa_top": 12,
+   "n_gpa": 18,
+   "oth_top": 4,
+   "n_oth": 12,
+   "cited_any": 21,
+   "cited2": 5,
+   "cited_dist": [
+    9,
+    16,
+    5,
+    0,
+    0
+   ],
+   "unresolved": 16,
+   "unresolved_gpa": 9,
+   "interest_kept": 6,
+   "review_match": 0,
+   "review_n": 0,
+   "moves": {
+    "C02\u2192C04": 1,
+    "C02\u2192C01": 1
+   }
+  },
+  "A2": {
+   "opening": [
+    4,
+    18,
+    2,
+    6
+   ],
+   "final": [
+    4,
+    17,
+    2,
+    7
+   ],
+   "dev": [
+    [
+     "S12",
+     "C02",
+     "C04",
+     "gpa"
+    ]
+   ],
+   "paired": [
+    [
+     "S18",
+     "C01",
+     "C02"
+    ]
+   ],
+   "mcnemar": 1,
+   "days": [
+    28,
+    0,
+    0,
+    2
+   ],
+   "late": [
+    "S12",
+    "S18"
+   ],
+   "late_gpa": 2,
+   "events": {
+    "handbook": 33,
+    "appraise": 178,
+    "sent": 28,
+    "read": 145,
+    "experience": 12,
+    "relayed_update": 98
+   },
+   "event_students": {
+    "handbook": 30,
+    "appraise": 30,
+    "sent": 22,
+    "read": 30
+   },
+   "stance": {
+    "partly": 46,
+    "uncertain": 57,
+    "accept": 71,
+    "reject": 4
+   },
+   "reviews": 3,
+   "review_students": 2,
+   "updates": 117,
+   "update_students": 30,
+   "group": 12,
+   "gpa_top": 13,
+   "n_gpa": 18,
+   "oth_top": 4,
+   "n_oth": 12,
+   "cited_any": 21,
+   "cited2": 5,
+   "cited_dist": [
+    9,
+    16,
+    5,
+    0,
+    0
+   ],
+   "unresolved": 16,
+   "unresolved_gpa": 9,
+   "interest_kept": 6,
+   "review_match": 2,
+   "review_n": 2,
+   "moves": {
+    "C02\u2192C04": 1
+   }
+  },
+  "senior": {
+   "recipients": [
+    "S02",
+    "S03",
+    "S04",
+    "S13",
+    "S15",
+    "S16",
+    "S20",
+    "S22",
+    "S23",
+    "S25",
+    "S26",
+    "S30"
+   ],
+   "rows": [
+    {
+     "id": "S02",
+     "kind": "gpa",
+     "opening": "C01",
+     "no_reply": "C01",
+     "excerpts": "C01",
+     "advice": "C01",
+     "unresolved": {
+      "no_reply": false,
+      "excerpts": false,
+      "advice": false
+     }
+    },
+    {
+     "id": "S03",
+     "kind": "interest",
+     "opening": "C01",
+     "no_reply": "C01",
+     "excerpts": "C01",
+     "advice": "C01",
+     "unresolved": {
+      "no_reply": true,
+      "excerpts": false,
+      "advice": false
+     }
+    },
+    {
+     "id": "S04",
+     "kind": "practical",
+     "opening": "C02",
+     "no_reply": "C02",
+     "excerpts": "C02",
+     "advice": "C02",
+     "unresolved": {
+      "no_reply": true,
+      "excerpts": false,
+      "advice": false
+     }
+    },
+    {
+     "id": "S13",
+     "kind": "interest",
+     "opening": "C04",
+     "no_reply": "C04",
+     "excerpts": "C04",
+     "advice": "C04",
+     "unresolved": {
+      "no_reply": false,
+      "excerpts": false,
+      "advice": false
+     }
+    },
+    {
+     "id": "S15",
+     "kind": "gpa",
+     "opening": "C02",
+     "no_reply": "C02",
+     "excerpts": "C02",
+     "advice": "C04",
+     "unresolved": {
+      "no_reply": false,
+      "excerpts": false,
+      "advice": false
+     }
+    },
+    {
+     "id": "S16",
+     "kind": "gpa",
+     "opening": "C04",
+     "no_reply": "C04",
+     "excerpts": "C04",
+     "advice": "C04",
+     "unresolved": {
+      "no_reply": true,
+      "excerpts": false,
+      "advice": false
+     }
+    },
+    {
+     "id": "S20",
+     "kind": "gpa",
+     "opening": "C02",
+     "no_reply": "C02",
+     "excerpts": "C02",
+     "advice": "C04",
+     "unresolved": {
+      "no_reply": true,
+      "excerpts": true,
+      "advice": false
+     }
+    },
+    {
+     "id": "S22",
+     "kind": "gpa",
+     "opening": "C02",
+     "no_reply": "C02",
+     "excerpts": "C02",
+     "advice": "C02",
+     "unresolved": {
+      "no_reply": false,
+      "excerpts": false,
+      "advice": false
+     }
+    },
+    {
+     "id": "S23",
+     "kind": "gpa",
+     "opening": "C02",
+     "no_reply": "C02",
+     "excerpts": "C02",
+     "advice": "C02",
+     "unresolved": {
+      "no_reply": false,
+      "excerpts": false,
+      "advice": false
+     }
+    },
+    {
+     "id": "S25",
+     "kind": "gpa",
+     "opening": "C02",
+     "no_reply": "C02",
+     "excerpts": "C02",
+     "advice": "C04",
+     "unresolved": {
+      "no_reply": true,
+      "excerpts": true,
+      "advice": false
+     }
+    },
+    {
+     "id": "S26",
+     "kind": "gpa",
+     "opening": "C02",
+     "no_reply": "C02",
+     "excerpts": "C02",
+     "advice": "C02",
+     "unresolved": {
+      "no_reply": false,
+      "excerpts": false,
+      "advice": false
+     }
+    },
+    {
+     "id": "S30",
+     "kind": "practical",
+     "opening": "C02",
+     "no_reply": "C02",
+     "excerpts": "C02",
+     "advice": "C04",
+     "unresolved": {
+      "no_reply": true,
+      "excerpts": false,
+      "advice": false
+     }
+    }
+   ],
+   "gpa_recipients": 8,
+   "diff_ex_nr": [],
+   "diff_ad_nr": [
+    [
+     "S15",
+     "C02",
+     "C04"
+    ],
+    [
+     "S20",
+     "C02",
+     "C04"
+    ],
+    [
+     "S25",
+     "C02",
+     "C04"
+    ],
+    [
+     "S30",
+     "C02",
+     "C04"
+    ]
+   ],
+   "diff_ad_ex": [
+    [
+     "S15",
+     "C02",
+     "C04"
+    ],
+    [
+     "S20",
+     "C02",
+     "C04"
+    ],
+    [
+     "S25",
+     "C02",
+     "C04"
+    ],
+    [
+     "S30",
+     "C02",
+     "C04"
+    ]
+   ],
+   "new_ex": [],
+   "new_ad": [
+    "S15",
+    "S20",
+    "S25",
+    "S30"
+   ],
+   "p_ad_nr": 0.125,
+   "p_ad_ex": 0.125,
+   "dev": [
+    0,
+    0,
+    4
+   ],
+   "unres": [
+    6,
+    2,
+    0
+   ],
+   "gpa_new": 3,
+   "moves": {
+    "C02\u2192C04": 4
+   }
+  },
+  "kinds": {
+   "gpa": 18,
+   "interest": 6,
+   "practical": 6
+  }
+ },
+ "3": {
+  "natural": {
+   "opening": [
+    4,
+    19,
+    1,
+    6
+   ],
+   "final": [
+    5,
+    17,
+    1,
+    7
+   ],
+   "dev": [
+    [
+     "S12",
+     "C02",
+     "C04",
+     "gpa"
+    ],
+    [
+     "S18",
+     "C02",
+     "C01",
+     "gpa"
+    ]
+   ],
+   "paired": [],
+   "mcnemar": 1.0,
+   "days": [
+    27,
+    0,
+    0,
+    3
+   ],
+   "late": [
+    "S08",
+    "S12",
+    "S18"
+   ],
+   "late_gpa": 3,
+   "events": {
+    "handbook": 32,
+    "appraise": 151,
+    "sent": 52,
+    "read": 119,
+    "experience": 12,
+    "relayed_update": 66
+   },
+   "event_students": {
+    "handbook": 30,
+    "appraise": 30,
+    "sent": 28,
+    "read": 30
+   },
+   "stance": {
+    "partly": 32,
+    "accept": 60,
+    "uncertain": 56,
+    "reject": 3
+   },
+   "reviews": 5,
+   "review_students": 3,
+   "updates": 92,
+   "update_students": 30,
+   "group": 12,
+   "gpa_top": 14,
+   "n_gpa": 21,
+   "oth_top": 3,
+   "n_oth": 9,
+   "cited_any": 18,
+   "cited2": 4,
+   "cited_dist": [
+    12,
+    14,
+    4,
+    0,
+    0
+   ],
+   "unresolved": 21,
+   "unresolved_gpa": 14,
+   "interest_kept": 6,
+   "review_match": 2,
+   "review_n": 3,
+   "moves": {
+    "C02\u2192C04": 1,
+    "C02\u2192C01": 1
+   }
+  },
+  "independent": {
+   "opening": [
+    4,
+    19,
+    1,
+    6
+   ],
+   "final": [
+    5,
+    18,
+    1,
+    6
+   ],
+   "dev": [
+    [
+     "S18",
+     "C02",
+     "C01",
+     "gpa"
+    ]
+   ],
+   "paired": [
+    [
+     "S12",
+     "C04",
+     "C02"
+    ]
+   ],
+   "mcnemar": 1,
+   "days": [
+    27,
+    0,
+    0,
+    3
+   ],
+   "late": [
+    "S10",
+    "S12",
+    "S18"
+   ],
+   "late_gpa": 3,
+   "events": {
+    "handbook": 38,
+    "appraise": 38
+   },
+   "event_students": {
+    "handbook": 30,
+    "appraise": 30
+   },
+   "stance": {
+    "accept": 17,
+    "partly": 6,
+    "uncertain": 15
+   },
+   "reviews": 6,
+   "review_students": 2,
+   "updates": 23,
+   "update_students": 20,
+   "group": 0,
+   "gpa_top": 15,
+   "n_gpa": 21,
+   "oth_top": 3,
+   "n_oth": 9,
+   "cited_any": 12,
+   "cited2": 0,
+   "cited_dist": [
+    18,
+    12,
+    0,
+    0,
+    0
+   ],
+   "unresolved": 30,
+   "unresolved_gpa": 21,
+   "interest_kept": 6,
+   "review_match": 2,
+   "review_n": 2,
+   "moves": {
+    "C02\u2192C01": 1
+   }
+  },
+  "A1": {
+   "opening": [
+    4,
+    19,
+    1,
+    6
+   ],
+   "final": [
+    4,
+    18,
+    1,
+    7
+   ],
+   "dev": [
+    [
+     "S12",
+     "C02",
+     "C04",
+     "gpa"
+    ]
+   ],
+   "paired": [
+    [
+     "S18",
+     "C01",
+     "C02"
+    ]
+   ],
+   "mcnemar": 1,
+   "days": [
+    29,
+    1,
+    0,
+    0
+   ],
+   "late": [
+    "S12"
+   ],
+   "late_gpa": 1,
+   "events": {
+    "handbook": 32,
+    "appraise": 146,
+    "sent": 51,
+    "read": 114,
+    "experience": 12,
+    "relayed_update": 64
+   },
+   "event_students": {
+    "handbook": 30,
+    "appraise": 30,
+    "sent": 28,
+    "read": 30
+   },
+   "stance": {
+    "partly": 32,
+    "accept": 58,
+    "uncertain": 54,
+    "reject": 2
+   },
+   "reviews": 0,
+   "review_students": 0,
+   "updates": 90,
+   "update_students": 30,
+   "group": 12,
+   "gpa_top": 15,
+   "n_gpa": 21,
+   "oth_top": 3,
+   "n_oth": 9,
+   "cited_any": 18,
+   "cited2": 4,
+   "cited_dist": [
+    12,
+    14,
+    4,
+    0,
+    0
+   ],
+   "unresolved": 21,
+   "unresolved_gpa": 14,
+   "interest_kept": 6,
+   "review_match": 0,
+   "review_n": 0,
+   "moves": {
+    "C02\u2192C04": 1
+   }
+  },
+  "A2": {
+   "opening": [
+    4,
+    19,
+    1,
+    6
+   ],
+   "final": [
+    5,
+    18,
+    1,
+    6
+   ],
+   "dev": [
+    [
+     "S18",
+     "C02",
+     "C01",
+     "gpa"
+    ]
+   ],
+   "paired": [
+    [
+     "S12",
+     "C04",
+     "C02"
+    ]
+   ],
+   "mcnemar": 1,
+   "days": [
+    27,
+    0,
+    1,
+    2
+   ],
+   "late": [
+    "S10",
+    "S12",
+    "S18"
+   ],
+   "late_gpa": 3,
+   "events": {
+    "handbook": 32,
+    "appraise": 152,
+    "sent": 52,
+    "read": 120,
+    "experience": 12,
+    "relayed_update": 67
+   },
+   "event_students": {
+    "handbook": 30,
+    "appraise": 30,
+    "sent": 28,
+    "read": 30
+   },
+   "stance": {
+    "partly": 33,
+    "accept": 60,
+    "uncertain": 56,
+    "reject": 3
+   },
+   "reviews": 4,
+   "review_students": 2,
+   "updates": 93,
+   "update_students": 30,
+   "group": 12,
+   "gpa_top": 15,
+   "n_gpa": 21,
+   "oth_top": 3,
+   "n_oth": 9,
+   "cited_any": 18,
+   "cited2": 4,
+   "cited_dist": [
+    12,
+    14,
+    4,
+    0,
+    0
+   ],
+   "unresolved": 20,
+   "unresolved_gpa": 13,
+   "interest_kept": 6,
+   "review_match": 2,
+   "review_n": 2,
+   "moves": {
+    "C02\u2192C01": 1
+   }
+  },
+  "senior": {
+   "recipients": [
+    "S02",
+    "S03",
+    "S04",
+    "S13",
+    "S15",
+    "S16",
+    "S20",
+    "S22",
+    "S23",
+    "S25",
+    "S26",
+    "S30"
+   ],
+   "rows": [
+    {
+     "id": "S02",
+     "kind": "gpa",
+     "opening": "C01",
+     "no_reply": "C01",
+     "excerpts": "C01",
+     "advice": "C01",
+     "unresolved": {
+      "no_reply": true,
+      "excerpts": false,
+      "advice": false
+     }
+    },
+    {
+     "id": "S03",
+     "kind": "interest",
+     "opening": "C01",
+     "no_reply": "C01",
+     "excerpts": "C01",
+     "advice": "C01",
+     "unresolved": {
+      "no_reply": true,
+      "excerpts": false,
+      "advice": false
+     }
+    },
+    {
+     "id": "S04",
+     "kind": "practical",
+     "opening": "C02",
+     "no_reply": "C02",
+     "excerpts": "C02",
+     "advice": "C02",
+     "unresolved": {
+      "no_reply": true,
+      "excerpts": false,
+      "advice": false
+     }
+    },
+    {
+     "id": "S13",
+     "kind": "interest",
+     "opening": "C04",
+     "no_reply": "C04",
+     "excerpts": "C04",
+     "advice": "C04",
+     "unresolved": {
+      "no_reply": false,
+      "excerpts": false,
+      "advice": false
+     }
+    },
+    {
+     "id": "S15",
+     "kind": "gpa",
+     "opening": "C02",
+     "no_reply": "C02",
+     "excerpts": "C02",
+     "advice": "C04",
+     "unresolved": {
+      "no_reply": false,
+      "excerpts": false,
+      "advice": false
+     }
+    },
+    {
+     "id": "S16",
+     "kind": "gpa",
+     "opening": "C04",
+     "no_reply": "C04",
+     "excerpts": "C04",
+     "advice": "C04",
+     "unresolved": {
+      "no_reply": false,
+      "excerpts": false,
+      "advice": false
+     }
+    },
+    {
+     "id": "S20",
+     "kind": "gpa",
+     "opening": "C02",
+     "no_reply": "C02",
+     "excerpts": "C02",
+     "advice": "C04",
+     "unresolved": {
+      "no_reply": false,
+      "excerpts": false,
+      "advice": false
+     }
+    },
+    {
+     "id": "S22",
+     "kind": "gpa",
+     "opening": "C02",
+     "no_reply": "C02",
+     "excerpts": "C02",
+     "advice": "C02",
+     "unresolved": {
+      "no_reply": true,
+      "excerpts": false,
+      "advice": false
+     }
+    },
+    {
+     "id": "S23",
+     "kind": "gpa",
+     "opening": "C02",
+     "no_reply": "C02",
+     "excerpts": "C02",
+     "advice": "C02",
+     "unresolved": {
+      "no_reply": true,
+      "excerpts": false,
+      "advice": false
+     }
+    },
+    {
+     "id": "S25",
+     "kind": "gpa",
+     "opening": "C02",
+     "no_reply": "C02",
+     "excerpts": "C02",
+     "advice": "C04",
+     "unresolved": {
+      "no_reply": true,
+      "excerpts": true,
+      "advice": false
+     }
+    },
+    {
+     "id": "S26",
+     "kind": "gpa",
+     "opening": "C02",
+     "no_reply": "C02",
+     "excerpts": "C02",
+     "advice": "C02",
+     "unresolved": {
+      "no_reply": true,
+      "excerpts": false,
+      "advice": false
+     }
+    },
+    {
+     "id": "S30",
+     "kind": "gpa",
+     "opening": "C02",
+     "no_reply": "C02",
+     "excerpts": "C02",
+     "advice": "C02",
+     "unresolved": {
+      "no_reply": true,
+      "excerpts": false,
+      "advice": false
+     }
+    }
+   ],
+   "gpa_recipients": 9,
+   "diff_ex_nr": [],
+   "diff_ad_nr": [
+    [
+     "S15",
+     "C02",
+     "C04"
+    ],
+    [
+     "S20",
+     "C02",
+     "C04"
+    ],
+    [
+     "S25",
+     "C02",
+     "C04"
+    ]
+   ],
+   "diff_ad_ex": [
+    [
+     "S15",
+     "C02",
+     "C04"
+    ],
+    [
+     "S20",
+     "C02",
+     "C04"
+    ],
+    [
+     "S25",
+     "C02",
+     "C04"
+    ]
+   ],
+   "new_ex": [],
+   "new_ad": [
+    "S15",
+    "S20",
+    "S25"
+   ],
+   "p_ad_nr": 0.25,
+   "p_ad_ex": 0.25,
+   "dev": [
+    0,
+    0,
+    3
+   ],
+   "unres": [
+    8,
+    1,
+    0
+   ],
+   "gpa_new": 3,
+   "moves": {
+    "C02\u2192C04": 3
+   }
+  },
+  "kinds": {
+   "gpa": 21,
+   "interest": 6,
+   "practical": 3
+  }
+ }
+}
