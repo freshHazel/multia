@@ -2,7 +2,7 @@
 
 [口头答辩原件（PDF）](2036848_OralPresentation.pdf) · [完整实验归档](FMP-experiments-20261210.tar.zst)
 
-[12 月 12 日第四轮结果与过程](progress/2026-12-12/share-r4/latest/README.md) · [下载可视化页面，保存后直接打开](https://raw.githubusercontent.com/freshHazel/multia/main/experiments/oral/frontend/public/sharing.html)
+[12 月 12 日第四轮结果与过程](progress/2026-12-12/share-r4/latest/README.md) · [下载最新 v4e 分年级可视化，保存后直接打开](https://raw.githubusercontent.com/freshHazel/multia/main/experiments/oral/frontend/public/sharing.html)
 
 ## 在 GitHub 运行
 

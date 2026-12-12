@@ -2,7 +2,7 @@
 
 [下载完整归档](experiment.tar.zst) · [校验码](SHA256SUMS) · [全部作业及退出码](jobs.psv) · [当时的队列](queue.psv) · [消融合并记录](merged-ablation-receipts.log)
 
-打开 [可视化页面](../../../../experiments/oral/frontend/public/sharing.html)（在 GitHub 文件页点 Download raw file，下载后用浏览器打开）。页面包含正式结果、六人试跑、学长答复和全部 19 个作业的历史状态。
+打开 [可视化页面](report.html)（在 GitHub 文件页点 Download raw file，下载后用浏览器打开）。页面包含正式结果、六人试跑、学长答复和全部 19 个作业的历史状态。
 
 v4e 大二、大三自然组分别产生 24、26 条经验消息，各有 1 人偏离开场首选。v3e 大二自然组产生 17 条经验消息，0 人偏离开场首选。v3e 大三自然组的 S13、S19 缺少截止提交，作业验收失败，证据保存在归档内。
 
