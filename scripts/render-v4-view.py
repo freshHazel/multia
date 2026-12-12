@@ -59,4 +59,4 @@ html=f"""<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="vie
 <header><h1>v4e 选课实验</h1><p>正式实验 · 每个年级 30 人 · 数据截至北京时间 {escape(data['at'])}</p></header>
 <div class="tabs"><input type="radio" name="year" id="year2" aria-label="大二" checked><label for="year2">大二</label>
 <input type="radio" name="year" id="year3" aria-label="大三"><label for="year3">大三</label>{grade(2)}{grade(3)}</div></main></html>"""
-(repo/'experiments/oral/frontend/public/sharing.html').write_text(html)
+(repo/'experiments/oral/frontend/public/v4-summary.html').write_text(html)
