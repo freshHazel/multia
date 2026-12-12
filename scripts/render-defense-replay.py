@@ -16,6 +16,7 @@ template = args.template.read_text()
 head = template.split('</head>', 1)[0]
 module = re.search(r'<script type="module">(.*?)</script>', head, re.S)
 head = head[:module.start()] + head[module.end():]
+head += "<style>" + Path(__file__).with_name("defense-replay.css").read_text() + "</style>"
 options, payloads, pairs = [], [], {}
 labels = {'':'自然交流', '-independent':'独立组', '-noreview':'关闭私人反思', '-norecall':'关闭记忆回顾'}
 for path in args.runs:

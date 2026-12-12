@@ -1,0 +1,72 @@
+nav[aria-label="Research views"],
+.snapshot-ref,
+.app-kicker,
+.thread-detail header small,
+.turn > small,
+.turn-heading span,
+.panel-heading > span {
+  display: none;
+}
+
+.thread-detail .turn-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .75rem;
+  padding: 1rem;
+  background: #efeae2;
+  border-radius: .75rem;
+}
+
+.turn-list .turn {
+  --bubble: #fff;
+  flex: none;
+  position: relative;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: min(85%, 65ch);
+  min-width: 0;
+  margin: 0 .45rem;
+  padding: .55rem .8rem;
+  border: 0;
+  border-radius: 0 .8rem .8rem .8rem;
+  background: var(--bubble);
+  box-shadow: 0 1px 2px #16352a26;
+  overflow-wrap: anywhere;
+}
+
+.turn-list .turn-reply {
+  --bubble: #dcf8c6;
+  align-self: flex-end;
+  border-radius: .8rem 0 .8rem .8rem;
+}
+
+.turn-list .turn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 100%;
+  border-top: .55rem solid var(--bubble);
+  border-left: .45rem solid transparent;
+}
+
+.turn-list .turn-reply::before {
+  right: auto;
+  left: 100%;
+  border-left: 0;
+  border-right: .45rem solid transparent;
+}
+
+.turn-list .turn > p {
+  margin: .2rem 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #182926;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.turn-heading strong {color: #206251}
+.turn details summary {font-size: .9rem}
+.turn details .table-scroll {overflow-x: auto}
