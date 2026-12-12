@@ -96,6 +96,672 @@
     "experience": 12,
     "relayed_update": 98
    },
+   "byday": {
+    "handbook": [
+     30,
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    "sent": [
+     23,
+     5,
+     0,
+     0,
+     0,
+     0
+    ],
+    "read": [
+     46,
+     49,
+     39,
+     0,
+     2,
+     0
+    ],
+    "review": [
+     0,
+     0,
+     1,
+     2,
+     0,
+     0
+    ]
+   },
+   "students": [
+    {
+     "id": "S01",
+     "kind": "gpa",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 74,
+      "C03": 63,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S02",
+     "kind": "gpa",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 65,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S03",
+     "kind": "interest",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 81,
+      "C03": 68,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S04",
+     "kind": "practical",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 82,
+      "C03": 67,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S05",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 77,
+      "C03": 65,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S06",
+     "kind": "interest",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 79,
+      "C03": 69,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S07",
+     "kind": "interest",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 6,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": true,
+     "nread": 8,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 78,
+      "C03": 64,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S08",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 4,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 65,
+      "C02": 81,
+      "C03": 71,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S09",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 78,
+      "C03": 66,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S10",
+     "kind": "gpa",
+     "opening": "C03",
+     "final": "C03",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 4,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 68,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S11",
+     "kind": "practical",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 3,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 80,
+      "C03": 65,
+      "C04": 66
+     }
+    },
+    {
+     "id": "S12",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C04",
+     "day": 4,
+     "updates": 6,
+     "reviews": 2,
+     "review_lean": "C04",
+     "cited": 1,
+     "unresolved": false,
+     "nread": 8,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 80,
+      "C03": 68,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S13",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 6,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 8,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 74,
+      "C03": 69,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S14",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 80,
+      "C03": 71,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S15",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 79,
+      "C03": 66,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S16",
+     "kind": "gpa",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 6,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 65,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S17",
+     "kind": "practical",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": false,
+     "nread": 4,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 75,
+      "C03": 65,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S18",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C01",
+     "day": 5,
+     "updates": 5,
+     "reviews": 1,
+     "review_lean": "C01",
+     "cited": 1,
+     "unresolved": false,
+     "nread": 11,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 76,
+      "C03": 68,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S19",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 6,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 6,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 72,
+      "C02": 76,
+      "C03": 69,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S20",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 5,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 6,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 74,
+      "C03": 65,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S21",
+     "kind": "practical",
+     "opening": "C03",
+     "final": "C03",
+     "day": 2,
+     "updates": 6,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": false,
+     "nread": 7,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 66,
+      "C02": 75,
+      "C03": 66,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S22",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 5,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 82,
+      "C03": 70,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S23",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 5,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": false,
+     "nread": 8,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 78,
+      "C03": 63,
+      "C04": 66
+     }
+    },
+    {
+     "id": "S24",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 5,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 6,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 82,
+      "C03": 70,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S25",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 5,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 7,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 77,
+      "C03": 65,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S26",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 7,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 8,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 80,
+      "C03": 65,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S27",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 6,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 80,
+      "C03": 69,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S28",
+     "kind": "practical",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 75,
+      "C03": 64,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S29",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 82,
+      "C03": 69,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S30",
+     "kind": "practical",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 3,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 81,
+      "C03": 66,
+      "C04": 69
+     }
+    }
+   ],
    "event_students": {
     "handbook": 30,
     "appraise": 30,
@@ -181,6 +847,656 @@
     "handbook": 34,
     "appraise": 34
    },
+   "byday": {
+    "handbook": [
+     30,
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "review": [
+     0,
+     0,
+     3,
+     1,
+     0,
+     0
+    ]
+   },
+   "students": [
+    {
+     "id": "S01",
+     "kind": "gpa",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 74,
+      "C03": 63,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S02",
+     "kind": "gpa",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 65,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S03",
+     "kind": "interest",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 81,
+      "C03": 68,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S04",
+     "kind": "practical",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 0,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 82,
+      "C03": 67,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S05",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 77,
+      "C03": 65,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S06",
+     "kind": "interest",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 79,
+      "C03": 69,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S07",
+     "kind": "interest",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 78,
+      "C03": 64,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S08",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 65,
+      "C02": 81,
+      "C03": 71,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S09",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 78,
+      "C03": 66,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S10",
+     "kind": "gpa",
+     "opening": "C03",
+     "final": "C03",
+     "day": 5,
+     "updates": 1,
+     "reviews": 2,
+     "review_lean": "C03",
+     "cited": 1,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 68,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S11",
+     "kind": "practical",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 80,
+      "C03": 65,
+      "C04": 66
+     }
+    },
+    {
+     "id": "S12",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 5,
+     "updates": 1,
+     "reviews": 1,
+     "review_lean": "C02",
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 80,
+      "C03": 68,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S13",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 74,
+      "C03": 69,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S14",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 80,
+      "C03": 71,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S15",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 79,
+      "C03": 66,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S16",
+     "kind": "gpa",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 65,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S17",
+     "kind": "practical",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 75,
+      "C03": 65,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S18",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C01",
+     "day": 3,
+     "updates": 2,
+     "reviews": 1,
+     "review_lean": "C01",
+     "cited": 0,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 76,
+      "C03": 68,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S19",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 72,
+      "C02": 76,
+      "C03": 69,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S20",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 74,
+      "C03": 65,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S21",
+     "kind": "practical",
+     "opening": "C03",
+     "final": "C03",
+     "day": 2,
+     "updates": 0,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 66,
+      "C02": 75,
+      "C03": 66,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S22",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 82,
+      "C03": 70,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S23",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 0,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 78,
+      "C03": 63,
+      "C04": 66
+     }
+    },
+    {
+     "id": "S24",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 0,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 82,
+      "C03": 70,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S25",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 77,
+      "C03": 65,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S26",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 80,
+      "C03": 65,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S27",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 80,
+      "C03": 69,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S28",
+     "kind": "practical",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 75,
+      "C03": 64,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S29",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 0,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 82,
+      "C03": 69,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S30",
+     "kind": "practical",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 81,
+      "C03": 66,
+      "C04": 69
+     }
+    }
+   ],
    "event_students": {
     "handbook": 30,
     "appraise": 30
@@ -262,6 +1578,664 @@
     "experience": 12,
     "relayed_update": 97
    },
+   "byday": {
+    "handbook": [
+     30,
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    "sent": [
+     23,
+     5,
+     0,
+     0,
+     0,
+     0
+    ],
+    "read": [
+     46,
+     49,
+     39,
+     0,
+     0,
+     0
+    ]
+   },
+   "students": [
+    {
+     "id": "S01",
+     "kind": "gpa",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 74,
+      "C03": 63,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S02",
+     "kind": "gpa",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 65,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S03",
+     "kind": "interest",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 81,
+      "C03": 68,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S04",
+     "kind": "practical",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 82,
+      "C03": 67,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S05",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 77,
+      "C03": 65,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S06",
+     "kind": "interest",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 79,
+      "C03": 69,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S07",
+     "kind": "interest",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 6,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": true,
+     "nread": 8,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 78,
+      "C03": 64,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S08",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 4,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 65,
+      "C02": 81,
+      "C03": 71,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S09",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 78,
+      "C03": 66,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S10",
+     "kind": "gpa",
+     "opening": "C03",
+     "final": "C03",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 4,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 68,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S11",
+     "kind": "practical",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 3,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 80,
+      "C03": 65,
+      "C04": 66
+     }
+    },
+    {
+     "id": "S12",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C04",
+     "day": 2,
+     "updates": 6,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 8,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 80,
+      "C03": 68,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S13",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 6,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 8,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 74,
+      "C03": 69,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S14",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 80,
+      "C03": 71,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S15",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 79,
+      "C03": 66,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S16",
+     "kind": "gpa",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 6,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 65,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S17",
+     "kind": "practical",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": false,
+     "nread": 4,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 75,
+      "C03": 65,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S18",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C01",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 9,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 76,
+      "C03": 68,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S19",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 6,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 6,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 72,
+      "C02": 76,
+      "C03": 69,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S20",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 5,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 6,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 74,
+      "C03": 65,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S21",
+     "kind": "practical",
+     "opening": "C03",
+     "final": "C03",
+     "day": 2,
+     "updates": 6,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": false,
+     "nread": 7,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 66,
+      "C02": 75,
+      "C03": 66,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S22",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 5,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 82,
+      "C03": 70,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S23",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 5,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": false,
+     "nread": 8,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 78,
+      "C03": 63,
+      "C04": 66
+     }
+    },
+    {
+     "id": "S24",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 5,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 6,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 82,
+      "C03": 70,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S25",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 5,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 7,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 77,
+      "C03": 65,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S26",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 7,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 8,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 80,
+      "C03": 65,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S27",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 6,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 80,
+      "C03": 69,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S28",
+     "kind": "practical",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 75,
+      "C03": 64,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S29",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 82,
+      "C03": 69,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S30",
+     "kind": "practical",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 3,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 81,
+      "C03": 66,
+      "C04": 69
+     }
+    }
+   ],
    "event_students": {
     "handbook": 30,
     "appraise": 30,
@@ -350,6 +2324,672 @@
     "experience": 12,
     "relayed_update": 98
    },
+   "byday": {
+    "handbook": [
+     30,
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    "sent": [
+     23,
+     5,
+     0,
+     0,
+     0,
+     0
+    ],
+    "read": [
+     46,
+     49,
+     39,
+     0,
+     2,
+     0
+    ],
+    "review": [
+     0,
+     0,
+     1,
+     2,
+     0,
+     0
+    ]
+   },
+   "students": [
+    {
+     "id": "S01",
+     "kind": "gpa",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 74,
+      "C03": 63,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S02",
+     "kind": "gpa",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 65,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S03",
+     "kind": "interest",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 81,
+      "C03": 68,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S04",
+     "kind": "practical",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 82,
+      "C03": 67,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S05",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 77,
+      "C03": 65,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S06",
+     "kind": "interest",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 79,
+      "C03": 69,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S07",
+     "kind": "interest",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 6,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": true,
+     "nread": 8,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 78,
+      "C03": 64,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S08",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 4,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 65,
+      "C02": 81,
+      "C03": 71,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S09",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 78,
+      "C03": 66,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S10",
+     "kind": "gpa",
+     "opening": "C03",
+     "final": "C03",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 4,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 68,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S11",
+     "kind": "practical",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 3,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 80,
+      "C03": 65,
+      "C04": 66
+     }
+    },
+    {
+     "id": "S12",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C04",
+     "day": 5,
+     "updates": 6,
+     "reviews": 2,
+     "review_lean": "C04",
+     "cited": 1,
+     "unresolved": false,
+     "nread": 8,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 80,
+      "C03": 68,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S13",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 6,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 8,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 74,
+      "C03": 69,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S14",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 80,
+      "C03": 71,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S15",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 79,
+      "C03": 66,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S16",
+     "kind": "gpa",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 6,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 65,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S17",
+     "kind": "practical",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": false,
+     "nread": 4,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 75,
+      "C03": 65,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S18",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 5,
+     "updates": 5,
+     "reviews": 1,
+     "review_lean": "C02",
+     "cited": 1,
+     "unresolved": false,
+     "nread": 11,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 76,
+      "C03": 68,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S19",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 6,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 6,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 72,
+      "C02": 76,
+      "C03": 69,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S20",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 5,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 6,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 74,
+      "C03": 65,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S21",
+     "kind": "practical",
+     "opening": "C03",
+     "final": "C03",
+     "day": 2,
+     "updates": 6,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": false,
+     "nread": 7,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 66,
+      "C02": 75,
+      "C03": 66,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S22",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 5,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 82,
+      "C03": 70,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S23",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 5,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": false,
+     "nread": 8,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 78,
+      "C03": 63,
+      "C04": 66
+     }
+    },
+    {
+     "id": "S24",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 5,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 6,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 82,
+      "C03": 70,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S25",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 5,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 7,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 77,
+      "C03": 65,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S26",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 7,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 8,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 80,
+      "C03": 65,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S27",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 6,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 80,
+      "C03": 69,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S28",
+     "kind": "practical",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 75,
+      "C03": 64,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S29",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 82,
+      "C03": 69,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S30",
+     "kind": "practical",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 3,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 81,
+      "C03": 66,
+      "C04": 69
+     }
+    }
+   ],
    "event_students": {
     "handbook": 30,
     "appraise": 30,
@@ -636,7 +3276,190 @@
    "gpa": 18,
    "interest": 6,
    "practical": 6
-  }
+  },
+  "friends": {
+   "S01": [
+    "S11",
+    "S30",
+    "S03"
+   ],
+   "S02": [
+    "S24",
+    "S26",
+    "S06",
+    "S14"
+   ],
+   "S03": [
+    "S26",
+    "S08",
+    "S07",
+    "S05"
+   ],
+   "S04": [
+    "S26",
+    "S21",
+    "S03",
+    "S07",
+    "S06"
+   ],
+   "S05": [
+    "S09",
+    "S27",
+    "S16",
+    "S17"
+   ],
+   "S06": [
+    "S25",
+    "S07",
+    "S03",
+    "S13"
+   ],
+   "S07": [
+    "S27",
+    "S12"
+   ],
+   "S08": [
+    "S26",
+    "S22"
+   ],
+   "S09": [
+    "S11",
+    "S16",
+    "S23"
+   ],
+   "S10": [
+    "S06",
+    "S27",
+    "S25",
+    "S28"
+   ],
+   "S11": [
+    "S10",
+    "S12"
+   ],
+   "S12": [
+    "S15"
+   ],
+   "S13": [
+    "S17",
+    "S08",
+    "S24"
+   ],
+   "S14": [
+    "S12",
+    "S11",
+    "S05"
+   ],
+   "S15": [
+    "S20",
+    "S04",
+    "S06",
+    "S28",
+    "S13"
+   ],
+   "S16": [],
+   "S17": [
+    "S20",
+    "S05",
+    "S15",
+    "S13"
+   ],
+   "S18": [
+    "S20"
+   ],
+   "S19": [],
+   "S20": [
+    "S19",
+    "S14",
+    "S04"
+   ],
+   "S21": [
+    "S28",
+    "S17",
+    "S12",
+    "S26"
+   ],
+   "S22": [
+    "S30",
+    "S16"
+   ],
+   "S23": [
+    "S25",
+    "S21"
+   ],
+   "S24": [
+    "S15",
+    "S05"
+   ],
+   "S25": [
+    "S20",
+    "S03",
+    "S19",
+    "S15"
+   ],
+   "S26": [],
+   "S27": [
+    "S18",
+    "S03"
+   ],
+   "S28": [
+    "S30",
+    "S17",
+    "S09"
+   ],
+   "S29": [
+    "S20",
+    "S08",
+    "S16"
+   ],
+   "S30": []
+  },
+  "kindmap": {
+   "S01": "gpa",
+   "S02": "gpa",
+   "S03": "interest",
+   "S04": "practical",
+   "S05": "gpa",
+   "S06": "interest",
+   "S07": "interest",
+   "S08": "gpa",
+   "S09": "interest",
+   "S10": "gpa",
+   "S11": "practical",
+   "S12": "gpa",
+   "S13": "interest",
+   "S14": "gpa",
+   "S15": "gpa",
+   "S16": "gpa",
+   "S17": "practical",
+   "S18": "gpa",
+   "S19": "gpa",
+   "S20": "gpa",
+   "S21": "practical",
+   "S22": "gpa",
+   "S23": "gpa",
+   "S24": "gpa",
+   "S25": "gpa",
+   "S26": "gpa",
+   "S27": "interest",
+   "S28": "practical",
+   "S29": "gpa",
+   "S30": "practical"
+  },
+  "holders": [
+   "S04",
+   "S05",
+   "S07",
+   "S08",
+   "S12",
+   "S13",
+   "S14",
+   "S18",
+   "S19",
+   "S23",
+   "S27",
+   "S30"
+  ]
  },
  "3": {
   "natural": {
@@ -688,6 +3511,672 @@
     "experience": 12,
     "relayed_update": 66
    },
+   "byday": {
+    "handbook": [
+     30,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "sent": [
+     36,
+     12,
+     3,
+     0,
+     1,
+     0
+    ],
+    "read": [
+     36,
+     26,
+     28,
+     4,
+     1,
+     2
+    ],
+    "review": [
+     0,
+     0,
+     1,
+     1,
+     3,
+     0
+    ]
+   },
+   "students": [
+    {
+     "id": "S01",
+     "kind": "gpa",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 74,
+      "C03": 63,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S02",
+     "kind": "gpa",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": true,
+     "nread": 3,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 65,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S03",
+     "kind": "interest",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 81,
+      "C03": 68,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S04",
+     "kind": "practical",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 82,
+      "C03": 67,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S05",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 77,
+      "C03": 65,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S06",
+     "kind": "interest",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 79,
+      "C03": 69,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S07",
+     "kind": "interest",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 78,
+      "C03": 64,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S08",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 5,
+     "updates": 9,
+     "reviews": 1,
+     "review_lean": "C02",
+     "cited": 2,
+     "unresolved": false,
+     "nread": 10,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 65,
+      "C02": 81,
+      "C03": 71,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S09",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 78,
+      "C03": 66,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S10",
+     "kind": "gpa",
+     "opening": "C03",
+     "final": "C03",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 68,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S11",
+     "kind": "practical",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": false,
+     "nread": 3,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 80,
+      "C03": 65,
+      "C04": 66
+     }
+    },
+    {
+     "id": "S12",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C04",
+     "day": 5,
+     "updates": 5,
+     "reviews": 1,
+     "review_lean": "C04",
+     "cited": 1,
+     "unresolved": false,
+     "nread": 8,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 80,
+      "C03": 68,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S13",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 74,
+      "C03": 69,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S14",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 80,
+      "C03": 71,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S15",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 79,
+      "C03": 66,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S16",
+     "kind": "gpa",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 3,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 65,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S17",
+     "kind": "practical",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 75,
+      "C03": 65,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S18",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C01",
+     "day": 5,
+     "updates": 2,
+     "reviews": 3,
+     "review_lean": "C02",
+     "cited": 0,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 76,
+      "C03": 68,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S19",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 3,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 72,
+      "C02": 76,
+      "C03": 69,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S20",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 6,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 74,
+      "C03": 65,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S21",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 6,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 66,
+      "C02": 75,
+      "C03": 66,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S22",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 82,
+      "C03": 70,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S23",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 78,
+      "C03": 63,
+      "C04": 66
+     }
+    },
+    {
+     "id": "S24",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 82,
+      "C03": 70,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S25",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 77,
+      "C03": 65,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S26",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 5,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 80,
+      "C03": 65,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S27",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 3,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 80,
+      "C03": 69,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S28",
+     "kind": "gpa",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 6,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 75,
+      "C03": 64,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S29",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 3,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 82,
+      "C03": 69,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S30",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 3,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 81,
+      "C03": 66,
+      "C04": 69
+     }
+    }
+   ],
    "event_students": {
     "handbook": 30,
     "appraise": 30,
@@ -773,6 +4262,656 @@
     "handbook": 38,
     "appraise": 38
    },
+   "byday": {
+    "handbook": [
+     30,
+     5,
+     3,
+     0,
+     0,
+     0
+    ],
+    "review": [
+     0,
+     0,
+     2,
+     2,
+     2,
+     0
+    ]
+   },
+   "students": [
+    {
+     "id": "S01",
+     "kind": "gpa",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 74,
+      "C03": 63,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S02",
+     "kind": "gpa",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 65,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S03",
+     "kind": "interest",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 0,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 81,
+      "C03": 68,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S04",
+     "kind": "practical",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 82,
+      "C03": 67,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S05",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 77,
+      "C03": 65,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S06",
+     "kind": "interest",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 0,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 79,
+      "C03": 69,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S07",
+     "kind": "interest",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 78,
+      "C03": 64,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S08",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 65,
+      "C02": 81,
+      "C03": 71,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S09",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 78,
+      "C03": 66,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S10",
+     "kind": "gpa",
+     "opening": "C03",
+     "final": "C03",
+     "day": 5,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 68,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S11",
+     "kind": "practical",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 0,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 80,
+      "C03": 65,
+      "C04": 66
+     }
+    },
+    {
+     "id": "S12",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 5,
+     "updates": 1,
+     "reviews": 3,
+     "review_lean": "C02",
+     "cited": 1,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 80,
+      "C03": 68,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S13",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 74,
+      "C03": 69,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S14",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 80,
+      "C03": 71,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S15",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 79,
+      "C03": 66,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S16",
+     "kind": "gpa",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 65,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S17",
+     "kind": "practical",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 0,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 75,
+      "C03": 65,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S18",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C01",
+     "day": 5,
+     "updates": 1,
+     "reviews": 3,
+     "review_lean": "C01",
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 76,
+      "C03": 68,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S19",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 72,
+      "C02": 76,
+      "C03": 69,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S20",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 0,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 74,
+      "C03": 65,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S21",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 0,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 66,
+      "C02": 75,
+      "C03": 66,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S22",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 82,
+      "C03": 70,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S23",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 78,
+      "C03": 63,
+      "C04": 66
+     }
+    },
+    {
+     "id": "S24",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 0,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 82,
+      "C03": 70,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S25",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 77,
+      "C03": 65,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S26",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 0,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 80,
+      "C03": 65,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S27",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 80,
+      "C03": 69,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S28",
+     "kind": "gpa",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 0,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 75,
+      "C03": 64,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S29",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 0,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 1,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 82,
+      "C03": 69,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S30",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 81,
+      "C03": 66,
+      "C04": 69
+     }
+    }
+   ],
    "event_students": {
     "handbook": 30,
     "appraise": 30
@@ -856,6 +4995,664 @@
     "experience": 12,
     "relayed_update": 64
    },
+   "byday": {
+    "handbook": [
+     30,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "sent": [
+     36,
+     12,
+     3,
+     0,
+     0,
+     0
+    ],
+    "read": [
+     36,
+     26,
+     28,
+     3,
+     0,
+     0
+    ]
+   },
+   "students": [
+    {
+     "id": "S01",
+     "kind": "gpa",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 74,
+      "C03": 63,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S02",
+     "kind": "gpa",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": true,
+     "nread": 3,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 65,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S03",
+     "kind": "interest",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 81,
+      "C03": 68,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S04",
+     "kind": "practical",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 82,
+      "C03": 67,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S05",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 77,
+      "C03": 65,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S06",
+     "kind": "interest",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 79,
+      "C03": 69,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S07",
+     "kind": "interest",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 78,
+      "C03": 64,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S08",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 6,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": false,
+     "nread": 7,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 65,
+      "C02": 81,
+      "C03": 71,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S09",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 78,
+      "C03": 66,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S10",
+     "kind": "gpa",
+     "opening": "C03",
+     "final": "C03",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 68,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S11",
+     "kind": "practical",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": false,
+     "nread": 3,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 80,
+      "C03": 65,
+      "C04": 66
+     }
+    },
+    {
+     "id": "S12",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C04",
+     "day": 3,
+     "updates": 7,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 8,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 80,
+      "C03": 68,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S13",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 74,
+      "C03": 69,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S14",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 80,
+      "C03": 71,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S15",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 79,
+      "C03": 66,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S16",
+     "kind": "gpa",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 3,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 65,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S17",
+     "kind": "practical",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 75,
+      "C03": 65,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S18",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 3,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 76,
+      "C03": 68,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S19",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 3,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 72,
+      "C02": 76,
+      "C03": 69,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S20",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 6,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 74,
+      "C03": 65,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S21",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 6,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 66,
+      "C02": 75,
+      "C03": 66,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S22",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 82,
+      "C03": 70,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S23",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 78,
+      "C03": 63,
+      "C04": 66
+     }
+    },
+    {
+     "id": "S24",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 82,
+      "C03": 70,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S25",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 77,
+      "C03": 65,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S26",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 5,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 80,
+      "C03": 65,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S27",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 3,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 80,
+      "C03": 69,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S28",
+     "kind": "gpa",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 6,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 75,
+      "C03": 64,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S29",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 3,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 82,
+      "C03": 69,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S30",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 3,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 81,
+      "C03": 66,
+      "C04": 69
+     }
+    }
+   ],
    "event_students": {
     "handbook": 30,
     "appraise": 30,
@@ -944,6 +5741,672 @@
     "experience": 12,
     "relayed_update": 67
    },
+   "byday": {
+    "handbook": [
+     30,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "sent": [
+     36,
+     12,
+     3,
+     0,
+     1,
+     0
+    ],
+    "read": [
+     36,
+     26,
+     28,
+     4,
+     2,
+     2
+    ],
+    "review": [
+     0,
+     0,
+     1,
+     2,
+     1,
+     0
+    ]
+   },
+   "students": [
+    {
+     "id": "S01",
+     "kind": "gpa",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 74,
+      "C03": 63,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S02",
+     "kind": "gpa",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": true,
+     "nread": 3,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 65,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S03",
+     "kind": "interest",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 81,
+      "C03": 68,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S04",
+     "kind": "practical",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 82,
+      "C03": 67,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S05",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 77,
+      "C03": 65,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S06",
+     "kind": "interest",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 79,
+      "C03": 69,
+      "C04": 68
+     }
+    },
+    {
+     "id": "S07",
+     "kind": "interest",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 78,
+      "C03": 64,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S08",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 6,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": false,
+     "nread": 7,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 65,
+      "C02": 81,
+      "C03": 71,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S09",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 78,
+      "C03": 66,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S10",
+     "kind": "gpa",
+     "opening": "C03",
+     "final": "C03",
+     "day": 4,
+     "updates": 7,
+     "reviews": 1,
+     "review_lean": "C03",
+     "cited": 2,
+     "unresolved": false,
+     "nread": 8,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 68,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S11",
+     "kind": "practical",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 2,
+     "unresolved": false,
+     "nread": 3,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 80,
+      "C03": 65,
+      "C04": 66
+     }
+    },
+    {
+     "id": "S12",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 5,
+     "updates": 5,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 7,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 80,
+      "C03": 68,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S13",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 74,
+      "C03": 69,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S14",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 80,
+      "C03": 71,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S15",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 5,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 79,
+      "C03": 66,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S16",
+     "kind": "gpa",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 3,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 74,
+      "C03": 65,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S17",
+     "kind": "practical",
+     "opening": "C01",
+     "final": "C01",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 75,
+      "C03": 65,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S18",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C01",
+     "day": 5,
+     "updates": 3,
+     "reviews": 3,
+     "review_lean": "C01",
+     "cited": 0,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 76,
+      "C03": 68,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S19",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 3,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 72,
+      "C02": 76,
+      "C03": 69,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S20",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 6,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 74,
+      "C03": 65,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S21",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 4,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 6,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 66,
+      "C02": 75,
+      "C03": 66,
+      "C04": 69
+     }
+    },
+    {
+     "id": "S22",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 2,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C01",
+     "top_mark": "C02",
+     "est": {
+      "C01": 68,
+      "C02": 82,
+      "C03": 70,
+      "C04": 71
+     }
+    },
+    {
+     "id": "S23",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 69,
+      "C02": 78,
+      "C03": 63,
+      "C04": 66
+     }
+    },
+    {
+     "id": "S24",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 4,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 71,
+      "C02": 82,
+      "C03": 70,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S25",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 1,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 2,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 77,
+      "C03": 65,
+      "C04": 74
+     }
+    },
+    {
+     "id": "S26",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 5,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 5,
+     "topic": "C03",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 80,
+      "C03": 65,
+      "C04": 70
+     }
+    },
+    {
+     "id": "S27",
+     "kind": "interest",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": true,
+     "nread": 3,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 80,
+      "C03": 69,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S28",
+     "kind": "gpa",
+     "opening": "C04",
+     "final": "C04",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 1,
+     "unresolved": false,
+     "nread": 6,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 67,
+      "C02": 75,
+      "C03": 64,
+      "C04": 72
+     }
+    },
+    {
+     "id": "S29",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 3,
+     "topic": "C04",
+     "top_mark": "C02",
+     "est": {
+      "C01": 70,
+      "C02": 82,
+      "C03": 69,
+      "C04": 73
+     }
+    },
+    {
+     "id": "S30",
+     "kind": "gpa",
+     "opening": "C02",
+     "final": "C02",
+     "day": 2,
+     "updates": 3,
+     "reviews": 0,
+     "review_lean": null,
+     "cited": 0,
+     "unresolved": true,
+     "nread": 3,
+     "topic": "C02",
+     "top_mark": "C02",
+     "est": {
+      "C01": 73,
+      "C02": 81,
+      "C03": 66,
+      "C04": 69
+     }
+    }
+   ],
    "event_students": {
     "handbook": 30,
     "appraise": 30,
@@ -1219,6 +6682,191 @@
    "gpa": 21,
    "interest": 6,
    "practical": 3
-  }
+  },
+  "friends": {
+   "S01": [
+    "S11",
+    "S30",
+    "S03"
+   ],
+   "S02": [
+    "S24",
+    "S26",
+    "S06",
+    "S14"
+   ],
+   "S03": [
+    "S26",
+    "S08",
+    "S07",
+    "S05"
+   ],
+   "S04": [
+    "S26",
+    "S21",
+    "S03",
+    "S07",
+    "S06"
+   ],
+   "S05": [
+    "S09",
+    "S27",
+    "S16",
+    "S17"
+   ],
+   "S06": [
+    "S25",
+    "S07",
+    "S03",
+    "S13"
+   ],
+   "S07": [
+    "S27",
+    "S12"
+   ],
+   "S08": [
+    "S26",
+    "S22"
+   ],
+   "S09": [
+    "S11",
+    "S16",
+    "S23"
+   ],
+   "S10": [
+    "S06",
+    "S27",
+    "S25",
+    "S28"
+   ],
+   "S11": [
+    "S10",
+    "S12"
+   ],
+   "S12": [
+    "S15"
+   ],
+   "S13": [
+    "S17",
+    "S08",
+    "S24"
+   ],
+   "S14": [
+    "S12",
+    "S11",
+    "S05"
+   ],
+   "S15": [
+    "S20",
+    "S04",
+    "S06",
+    "S28",
+    "S13"
+   ],
+   "S16": [],
+   "S17": [
+    "S20",
+    "S05",
+    "S15",
+    "S13"
+   ],
+   "S18": [
+    "S20"
+   ],
+   "S19": [],
+   "S20": [
+    "S19",
+    "S14",
+    "S04"
+   ],
+   "S21": [
+    "S12",
+    "S26",
+    "S15",
+    "S28"
+   ],
+   "S22": [
+    "S30",
+    "S16"
+   ],
+   "S23": [
+    "S25",
+    "S21"
+   ],
+   "S24": [
+    "S15",
+    "S05"
+   ],
+   "S25": [
+    "S20",
+    "S03",
+    "S19",
+    "S15"
+   ],
+   "S26": [],
+   "S27": [
+    "S18",
+    "S03"
+   ],
+   "S28": [
+    "S30",
+    "S17",
+    "S09"
+   ],
+   "S29": [
+    "S20",
+    "S08",
+    "S16"
+   ],
+   "S30": [
+    "S18"
+   ]
+  },
+  "kindmap": {
+   "S01": "gpa",
+   "S02": "gpa",
+   "S03": "interest",
+   "S04": "practical",
+   "S05": "gpa",
+   "S06": "interest",
+   "S07": "interest",
+   "S08": "gpa",
+   "S09": "interest",
+   "S10": "gpa",
+   "S11": "practical",
+   "S12": "gpa",
+   "S13": "interest",
+   "S14": "gpa",
+   "S15": "gpa",
+   "S16": "gpa",
+   "S17": "practical",
+   "S18": "gpa",
+   "S19": "gpa",
+   "S20": "gpa",
+   "S21": "gpa",
+   "S22": "gpa",
+   "S23": "gpa",
+   "S24": "gpa",
+   "S25": "gpa",
+   "S26": "gpa",
+   "S27": "interest",
+   "S28": "gpa",
+   "S29": "gpa",
+   "S30": "gpa"
+  },
+  "holders": [
+   "S04",
+   "S05",
+   "S07",
+   "S08",
+   "S12",
+   "S13",
+   "S14",
+   "S18",
+   "S19",
+   "S23",
+   "S27",
+   "S30"
+  ]
  }
 }

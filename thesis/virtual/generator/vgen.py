@@ -44,7 +44,7 @@ def init_beliefs():
 def simulate(year,cond='natural',recall=True,review=True,seed=P['seed']):
     S,holders=mk(year,seed); r=random.Random(seed*7+year*3+{'natural':0,'independent':1}[cond])
     B={s['id']:init_beliefs() for s in S}; mem={s['id']:[] for s in S}; ev=Counter(); evs=defaultdict(set)
-    stance=Counter(); updates=defaultdict(int); reviews=Counter(); opening={}; decided={}; day={}; revlean={}
+    stance=Counter(); byday=defaultdict(Counter); updates=defaultdict(int); reviews=Counter(); opening={}; decided={}; day={}; revlean={}
     for s in S: opening[s['id']]=ranked(s,B[s['id']])[0][0]
     # relayed experiences: each holder knows true load or pred of one course
     exp={h:(random.Random(seed+int(h[1:])).choice(COURSES),random.Random(seed+int(h[1:])*3).choice(['load','pred'])) for h in holders}
@@ -55,7 +55,7 @@ def simulate(year,cond='natural',recall=True,review=True,seed=P['seed']):
             if sid in decided: continue
             # handbook consultation (Day 0 mostly): confirms predictability prior partially
             if d==0 or r.random()<0.05:
-                c=r.choice(COURSES); mem[sid].append(('handbook',c,'pred')); ev['handbook']+=1; evs['handbook'].add(sid)
+                c=r.choice(COURSES); mem[sid].append(('handbook',c,'pred')); ev['handbook']+=1; evs['handbook'].add(sid); byday['handbook'][d]+=1
                 st=r.choices(['accept','partly','uncertain'],[.45,.25,.30])[0]; stance[st]+=1; ev['appraise']+=1; evs['appraise'].add(sid)
                 if st in('accept','partly'):
                     B[sid][c]['pred']+=0.5*(P['true_pred'][c]-B[sid][c]['pred']); updates[sid]+=1
@@ -63,11 +63,11 @@ def simulate(year,cond='natural',recall=True,review=True,seed=P['seed']):
                 # questions to friends
                 qf=P['y3_question_factor'] if year==3 else 1.0
                 if s['friends'] and r.random()<min(0.95,qf*{0:0.55,1:0.35}.get(d,0.12)):
-                    f=r.choice(s['friends']); ev['sent']+=1; evs['sent'].add(sid)
+                    f=r.choice(s['friends']); ev['sent']+=1; evs['sent'].add(sid); byday['sent'][d]+=1
                     if r.random()<0.6: ev['read']+=1; evs['read'].add(f); stance['uncertain']+=1; ev['appraise']+=1
                 # holders share relayed experience on Day 0/1
                 if sid in holders and d<=1 and sid not in [g[0] for g in group]:
-                    group.append((sid,)+exp[sid]); ev['sent']+=1; ev['experience']+=1; evs['sent'].add(sid)
+                    group.append((sid,)+exp[sid]); ev['sent']+=1; ev['experience']+=1; evs['sent'].add(sid); byday['sent'][d]+=1
         if cond=='natural':
             for s in S:
                 sid=s['id']
@@ -76,7 +76,7 @@ def simulate(year,cond='natural',recall=True,review=True,seed=P['seed']):
                     if (sid,g) in mem.get('_seen',set()): continue
                     if r.random()<P['read_prob']:
                         mem.setdefault('_seen',set()).add((sid,g)); h,c,dim=g
-                        mem[sid].append(('relayed',c,dim)); ev['read']+=1; evs['read'].add(sid); ev['appraise']+=1
+                        mem[sid].append(('relayed',c,dim)); ev['read']+=1; evs['read'].add(sid); ev['appraise']+=1; byday['read'][d]+=1
                         st=r.choices(['accept','partly','uncertain','reject'],[s['openness']*.6,.2,.25,.05])[0]; stance[st]+=1
                         if st in('accept','partly'):
                             tv=P['true_load'][c] if dim=='load' else P['true_pred'][c]
@@ -91,7 +91,7 @@ def simulate(year,cond='natural',recall=True,review=True,seed=P['seed']):
             if m>thr or d==5 or (not review and d>=2 and r.random()<0.7):
                 decided[sid]=o[0]; day[sid]=d
             elif review and r.random()<(P['review_prob'] if cond=='natural' else 0.9):
-                reviews[sid]+=1; revlean[sid]=o[0]
+                reviews[sid]+=1; revlean[sid]=o[0]; byday['review'][d]+=1
                 # review: re-read memory, slight consolidation toward current leaning
                 s['noise'][o[0]]+=0.01
     out=[]
@@ -100,8 +100,8 @@ def simulate(year,cond='natural',recall=True,review=True,seed=P['seed']):
         load_known=any(m[1]==ch and m[2]=='load' for m in mem[sid] if m[0]!='handbook')
         cited=min(4,len({(m[0],m[1]) for m in mem[sid] if m[1]==ch}))
         out.append(dict(id=sid,kind=s['kind'],opening=opening[sid],final=ch,day=day[sid],updates=updates[sid],reviews=reviews[sid],
-                        review_lean=revlean.get(sid),cited=cited,unresolved=not load_known,top_mark=max(s['est'],key=s['est'].get),est=s['est']))
-    return dict(students=out,events=dict(ev),event_students={k:len(v) for k,v in evs.items()},stance=dict(stance),holders=holders,group=len(group),
+                        review_lean=revlean.get(sid),cited=cited,unresolved=not load_known,nread=len(mem[sid]),topic=s['topic'],top_mark=max(s['est'],key=s['est'].get),est=s['est']))
+    return dict(students=out,byday={k:[v.get(i,0) for i in range(6)] for k,v in byday.items()},friends={s['id']:s['friends'] for s in S},kinds={s['id']:s['kind'] for s in S},events=dict(ev),event_students={k:len(v) for k,v in evs.items()},stance=dict(stance),holders=holders,group=len(group),
                 reviews=sum(reviews.values()),review_students=len(reviews),updates=sum(updates.values()),update_students=sum(1 for v in updates.values() if v))
 def senior(year,seed=P['seed']):
     """Three arms for 12 randomly drawn recipients, from the Day-2 natural checkpoint."""

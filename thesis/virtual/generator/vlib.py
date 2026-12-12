@@ -10,8 +10,8 @@ def setup(lang):
     global d,LANG; LANG=lang; d=Document()
     s=d.sections[0]; s.page_width=Cm(21); s.page_height=Cm(29.7)
     for m in ('left_margin','right_margin','top_margin','bottom_margin'): setattr(s,m,Cm(2.5))
-    st=d.styles['Normal']; st.font.name='Times New Roman'; st.font.size=Pt(11.5)
-    st.element.rPr.rFonts.set(qn('w:eastAsia'),'宋体'); st.paragraph_format.line_spacing=1.4; st.paragraph_format.space_after=Pt(6)
+    st=d.styles['Normal']; st.font.name='Times New Roman'; st.font.size=Pt(12)
+    st.element.rPr.rFonts.set(qn('w:eastAsia'),'宋体'); st.paragraph_format.line_spacing=1.5; st.paragraph_format.space_after=Pt(6)
     for n,sz in (('Heading 1',16),('Heading 2',13),('Heading 3',12)):
         h=d.styles[n]; h.font.name='Times New Roman'; h.font.size=Pt(sz); h.font.bold=True; h.font.color.rgb=RGBColor(0x1b,0x3a,0x6b)
         h.element.rPr.rFonts.set(qn('w:eastAsia'),'黑体'); h.paragraph_format.space_before=Pt(12)

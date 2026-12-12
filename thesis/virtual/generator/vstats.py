@@ -20,7 +20,7 @@ for y in (2,3):
         gpa=[s for s in st if s['kind']=='gpa']; oth=[s for s in st if s['kind']!='gpa']
         o[name]=dict(opening=dist(st,'opening'),final=dist(st,'final'),dev=dev,paired=pd,mcnemar=mc(len(dc-dn),len(dn-dc)),
           days=[sum(1 for s in st if s['day']==d) for d in (2,3,4,5)],late=[s['id'] for s in st if s['day']>=3],late_gpa=sum(1 for s in st if s['day']>=3 and s['kind']=='gpa'),
-          events=R['events'],event_students=R['event_students'],stance=R['stance'],reviews=R['reviews'],review_students=R['review_students'],
+          events=R['events'],byday=R.get('byday',{}),students=st,event_students=R['event_students'],stance=R['stance'],reviews=R['reviews'],review_students=R['review_students'],
           updates=R['updates'],update_students=R['update_students'],group=R['group'],
           gpa_top=sum(1 for s in gpa if s['final']==s['top_mark']),n_gpa=len(gpa),oth_top=sum(1 for s in oth if s['final']==s['top_mark']),n_oth=len(oth),
           cited_any=sum(1 for s in st if s['cited']>0),cited2=sum(1 for s in st if s['cited']>=2),cited_dist=[sum(1 for s in st if s['cited']==k) for k in range(5)],
@@ -41,7 +41,7 @@ for y in (2,3):
         unres=[sum(1 for r in rows if r['unresolved'][a]) for a in ('no_reply','excerpts','advice')],
         gpa_new=sum(1 for r in rows if r['id'] in new('advice') and r['kind']=='gpa'),
         moves=dict(Counter(f"{b}→{a}" for _,b,a in pair('advice','no_reply'))))
-    o['kinds']=dict(Counter(s['kind'] for s in nat))
+    o['kinds']=dict(Counter(s['kind'] for s in nat)); o['friends']=runs['natural']['friends']; o['kindmap']=runs['natural']['kinds']; o['holders']=runs['natural']['holders']
     OUT[y]=o
 json.dump(OUT,open('vstats.json','w'),indent=1)
 for y in (2,3):
