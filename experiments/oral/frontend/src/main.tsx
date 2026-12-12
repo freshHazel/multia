@@ -129,7 +129,7 @@ function App() {
   return <main>
     <header><h1>Student decisions</h1><label>Open a saved run <input type="file" accept=".json" onChange={e=>openRun(e.target.files?.[0])}/></label></header>
     {data ? <p><a href="./sharing.html">查看 v4e 正式实验结果</a></p> :
-      <iframe title="v4e 分年级选课结果" src="./sharing.html" style={{width:'100%',height:'85vh',border:0}}/>}
+      <iframe title="v4e 答辩版逐人回放" src="./sharing.html" style={{width:'100%',height:'85vh',border:0}}/>}
     {error&&<p role="alert">{error}</p>}
     {data&&now&&<>
       <nav aria-label="Research views">{[['overview','Overview'],['profiles','Student profiles'],['evolution','Decision evolution'],['inspector','Evidence inspector'],['encounters','Conversations'],['channels','Channels'],['silence','Silence'],['flow','Information flow'],['control','Control comparison']].map(([id,name])=><a key={id} href={'#'+id}>{name}</a>)}</nav>
