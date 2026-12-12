@@ -76,7 +76,7 @@ arr(ax,2.6,2.48,2.6,2.07)
 for x,t in ((1.15,'No reply'),(2.6,'Past-student\nexcerpts'),(4.05,'Excerpts +\npersonalised advice')):
     box(ax,x,0.6,1.35,0.75,t,'white','#00b894',7.8); arr(ax,2.6,1.43,x,0.99)
 ax.text(2.6,0.05,'12 reply slots drawn at random (RQ3)',ha='center',fontsize=7.8,color='#555555')
-box(ax,7.4,1.3,3.2,1.2,'Component analysis (RQ4)\nA1: scheduled review → ordinary opportunity\nA2: appraisal recall disabled at decision\nRobustness: temperature-0.7 repeats','white','#f2a600',7.8)
+box(ax,7.4,1.3,3.2,1.2,'Component analysis (RQ4)\nA1: scheduled review → ordinary opportunity\nA2: appraisal recall disabled at decision','white','#f2a600',7.8)
 arr(ax,4.2,2.6,5.8,1.7,ls='--')
 ax.text(9.0,4.2,'RQ2: Year 2 vs Year 3\nacross all arms',ha='center',fontsize=7.8,color='#555555')
 save(f,'flow_experiment.png')
