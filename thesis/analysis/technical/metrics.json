@@ -1,0 +1,387 @@
+{
+ "Y2 natural": {
+  "run": "v4e-y2-s42",
+  "events": 1638,
+  "calls": 660,
+  "snapshots": 1662,
+  "validation_failed": 0,
+  "tokens_total": 1438055,
+  "tokens_mean": 2179,
+  "tokens_p95": 2887,
+  "latency_mean": 12.31,
+  "latency_p50": 5.46,
+  "latency_p95": 48.3,
+  "finish": {
+   "stop": 660
+  },
+  "calls_by_kind": {
+   "opportunity": 208,
+   "inbox_window": 175,
+   "appraise": 161,
+   "reply_opportunity": 38,
+   "encounter": 33,
+   "private_opening": 30,
+   "share_opportunity": 12,
+   "private_reconsideration": 3
+  },
+  "tok_by_kind": {
+   "private_opening": 1475,
+   "opportunity": 2240,
+   "inbox_window": 2509,
+   "reply_opportunity": 2364,
+   "appraise": 1770,
+   "private_reconsideration": 1722
+  },
+  "mem_mean": 5.8,
+  "mem_max": 21,
+  "appraisal": {
+   "attempts": 161,
+   "parse": 1.0,
+   "claims": 191,
+   "passed": 191,
+   "retries": 0,
+   "length": 0.0
+  },
+  "quality": {
+   "acceptance": true,
+   "claim_pass_rate": 1.0,
+   "invalid_updates": 0,
+   "completed_course_choices": 0,
+   "student_messages": 38,
+   "cited_at_submission": 29
+  },
+  "wall": "01:52:01",
+  "vf_reasons": {},
+  "vf_tasks": {}
+ },
+ "Y3 natural": {
+  "run": "v4e-y3-s42",
+  "events": 1737,
+  "calls": 733,
+  "snapshots": 1761,
+  "validation_failed": 16,
+  "tokens_total": 1637205,
+  "tokens_mean": 2234,
+  "tokens_p95": 3106,
+  "latency_mean": 12.72,
+  "latency_p50": 5.47,
+  "latency_p95": 48.08,
+  "finish": {
+   "stop": 733
+  },
+  "calls_by_kind": {
+   "opportunity": 222,
+   "inbox_window": 188,
+   "appraise": 184,
+   "reply_opportunity": 58,
+   "encounter": 33,
+   "private_opening": 30,
+   "share_opportunity": 12,
+   "deadline_final": 3
+  },
+  "tok_by_kind": {
+   "private_opening": 1474,
+   "opportunity": 2259,
+   "inbox_window": 2543,
+   "deadline_final": 2913,
+   "reply_opportunity": 2538,
+   "appraise": 1872,
+   "private_reconsideration": 1575
+  },
+  "mem_mean": 6.6,
+  "mem_max": 25,
+  "appraisal": {
+   "attempts": 184,
+   "parse": 1.0,
+   "claims": 220,
+   "passed": 220,
+   "retries": 0,
+   "length": 0.0
+  },
+  "quality": {
+   "acceptance": true,
+   "claim_pass_rate": 1.0,
+   "invalid_updates": 0,
+   "completed_course_choices": 0,
+   "student_messages": 59,
+   "cited_at_submission": 28
+  },
+  "wall": "02:09:11",
+  "vf_reasons": {
+   "response outside available options or re": 16
+  },
+  "vf_tasks": {
+   "opportunity": 8,
+   "inbox_window": 8
+  }
+ },
+ "Y2 independent": {
+  "run": "v4e-y2-s42-independent",
+  "events": 739,
+  "calls": 289,
+  "snapshots": 765,
+  "validation_failed": 0,
+  "tokens_total": 526096,
+  "tokens_mean": 1820,
+  "tokens_p95": 2244,
+  "latency_mean": 11.73,
+  "latency_p50": 4.61,
+  "latency_p95": 47.38,
+  "finish": {
+   "stop": 289
+  },
+  "calls_by_kind": {
+   "opportunity": 188,
+   "appraise": 73,
+   "private_reconsideration": 21,
+   "deadline_final": 7
+  },
+  "tok_by_kind": {
+   "opportunity": 1916,
+   "deadline_final": 2187,
+   "private_reconsideration": 1594,
+   "appraise": 1605
+  },
+  "mem_mean": 2.9,
+  "mem_max": 5,
+  "appraisal": {
+   "attempts": 73,
+   "parse": 1.0,
+   "claims": 73,
+   "passed": 73,
+   "retries": 0,
+   "length": 0.0
+  },
+  "quality": {
+   "acceptance": true,
+   "claim_pass_rate": 1.0,
+   "invalid_updates": 0,
+   "completed_course_choices": 0,
+   "student_messages": 0,
+   "cited_at_submission": 27
+  },
+  "wall": null,
+  "vf_reasons": {},
+  "vf_tasks": {}
+ },
+ "Y3 independent": {
+  "run": "v4e-y3-s42-independent",
+  "events": 716,
+  "calls": 273,
+  "snapshots": 742,
+  "validation_failed": 0,
+  "tokens_total": 494702,
+  "tokens_mean": 1812,
+  "tokens_p95": 2234,
+  "latency_mean": 12.08,
+  "latency_p50": 4.65,
+  "latency_p95": 48.55,
+  "finish": {
+   "stop": 273
+  },
+  "calls_by_kind": {
+   "opportunity": 181,
+   "appraise": 69,
+   "private_reconsideration": 18,
+   "deadline_final": 5
+  },
+  "tok_by_kind": {
+   "opportunity": 1901,
+   "deadline_final": 2170,
+   "private_reconsideration": 1581,
+   "appraise": 1612
+  },
+  "mem_mean": 2.7,
+  "mem_max": 5,
+  "appraisal": {
+   "attempts": 69,
+   "parse": 1.0,
+   "claims": 71,
+   "passed": 71,
+   "retries": 0,
+   "length": 0.0
+  },
+  "quality": {
+   "acceptance": true,
+   "claim_pass_rate": 1.0,
+   "invalid_updates": 0,
+   "completed_course_choices": 0,
+   "student_messages": 0,
+   "cited_at_submission": 26
+  },
+  "wall": null,
+  "vf_reasons": {},
+  "vf_tasks": {}
+ },
+ "Y2 A1": {
+  "run": "v4e-y2-s42-noreview",
+  "events": 1573,
+  "calls": 598,
+  "snapshots": 1597,
+  "validation_failed": 0,
+  "tokens_total": 1300471,
+  "tokens_mean": 2175,
+  "tokens_p95": 2826,
+  "latency_mean": 11.75,
+  "latency_p50": 4.98,
+  "latency_p95": 47.21,
+  "finish": {
+   "stop": 598
+  },
+  "calls_by_kind": {
+   "opportunity": 203,
+   "inbox_window": 169,
+   "appraise": 148,
+   "encounter": 33,
+   "reply_opportunity": 32,
+   "share_opportunity": 12,
+   "deadline_final": 1
+  },
+  "tok_by_kind": {
+   "opportunity": 2235,
+   "inbox_window": 2431,
+   "deadline_final": 3530,
+   "reply_opportunity": 2252,
+   "appraise": 1708
+  },
+  "mem_mean": 5.4,
+  "mem_max": 13,
+  "appraisal": {
+   "attempts": 148,
+   "parse": 1.0,
+   "claims": 166,
+   "passed": 166,
+   "retries": 0,
+   "length": 0.0
+  },
+  "quality": {
+   "acceptance": true,
+   "claim_pass_rate": 1.0,
+   "invalid_updates": 0,
+   "completed_course_choices": 0,
+   "student_messages": 32,
+   "cited_at_submission": 29
+  },
+  "wall": null,
+  "vf_reasons": {},
+  "vf_tasks": {}
+ },
+ "Y3 A1": {
+  "run": "v4e-y3-s42-noreview",
+  "events": 1582,
+  "calls": 642,
+  "snapshots": 1606,
+  "validation_failed": 16,
+  "tokens_total": 1400633,
+  "tokens_mean": 2182,
+  "tokens_p95": 2809,
+  "latency_mean": 12.8,
+  "latency_p50": 5.31,
+  "latency_p95": 51.69,
+  "finish": {
+   "stop": 642
+  },
+  "calls_by_kind": {
+   "opportunity": 217,
+   "inbox_window": 182,
+   "appraise": 153,
+   "reply_opportunity": 44,
+   "encounter": 33,
+   "share_opportunity": 12,
+   "deadline_final": 1
+  },
+  "tok_by_kind": {
+   "opportunity": 2236,
+   "inbox_window": 2409,
+   "deadline_final": 2174,
+   "reply_opportunity": 2308,
+   "appraise": 1744
+  },
+  "mem_mean": 5.5,
+  "mem_max": 14,
+  "appraisal": {
+   "attempts": 153,
+   "parse": 1.0,
+   "claims": 176,
+   "passed": 176,
+   "retries": 0,
+   "length": 0.0
+  },
+  "quality": {
+   "acceptance": true,
+   "claim_pass_rate": 1.0,
+   "invalid_updates": 0,
+   "completed_course_choices": 0,
+   "student_messages": 42,
+   "cited_at_submission": 28
+  },
+  "wall": null,
+  "vf_reasons": {
+   "response outside available options or re": 16
+  },
+  "vf_tasks": {
+   "opportunity": 8,
+   "inbox_window": 8
+  }
+ },
+ "Y3 A2": {
+  "run": "v4e-y3-s42-norecall",
+  "events": 1699,
+  "calls": 680,
+  "snapshots": 1723,
+  "validation_failed": 8,
+  "tokens_total": 1510030,
+  "tokens_mean": 2221,
+  "tokens_p95": 3061,
+  "latency_mean": 12.19,
+  "latency_p50": 5.19,
+  "latency_p95": 46.7,
+  "finish": {
+   "stop": 680
+  },
+  "calls_by_kind": {
+   "opportunity": 210,
+   "inbox_window": 187,
+   "appraise": 173,
+   "reply_opportunity": 59,
+   "encounter": 33,
+   "share_opportunity": 12,
+   "private_reconsideration": 4,
+   "deadline_final": 2
+  },
+  "tok_by_kind": {
+   "opportunity": 2183,
+   "inbox_window": 2464,
+   "deadline_final": 3490,
+   "reply_opportunity": 2527,
+   "appraise": 1842,
+   "private_reconsideration": 1790
+  },
+  "mem_mean": 6.2,
+  "mem_max": 18,
+  "appraisal": {
+   "attempts": 173,
+   "parse": 1.0,
+   "claims": 200,
+   "passed": 200,
+   "retries": 0,
+   "length": 0.0
+  },
+  "quality": {
+   "acceptance": true,
+   "claim_pass_rate": 1.0,
+   "invalid_updates": 0,
+   "completed_course_choices": 0,
+   "student_messages": 57,
+   "cited_at_submission": 28
+  },
+  "wall": null,
+  "vf_reasons": {
+   "response outside available options or re": 8
+  },
+  "vf_tasks": {
+   "opportunity": 4,
+   "inbox_window": 4
+  }
+ }
+}
