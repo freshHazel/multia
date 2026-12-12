@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-12 20:03",
+  "at": "2026-12-12 23:19",
   "jobs": [
     "3326629|COMPLETED",
     "3326630|COMPLETED",
-    "3326631|PENDING",
+    "3326631|COMPLETED",
     "3326632|COMPLETED",
-    "3328277|RUNNING",
-    "3328278|RUNNING"
+    "3328277|FAILED",
+    "3328278|COMPLETED"
   ],
   "runs": {
     "v4e-y2-s42": {
@@ -106,7 +106,41 @@
         "S30": "C02"
       }
     },
-    "v4e-y2-s42-noreview": {},
+    "v4e-y2-s42-noreview": {
+      "quality": {
+        "acceptance": true,
+        "acceptance_reasons": [],
+        "changed_from_opening": 1,
+        "cited_at_submission": 29,
+        "claim_pass_rate": 1.0,
+        "completed_course_choices": 0,
+        "deduplicated_claims": 7,
+        "deduplicated_ids": 7,
+        "different_final_choices": [],
+        "experience_messages": 24,
+        "experience_messages_by_course": {
+          "C01": 7,
+          "C02": 9,
+          "C03": 5,
+          "C04": 4,
+          "unassigned": 0
+        },
+        "holders": 12,
+        "holders_shared": 12,
+        "invalid_updates": 0,
+        "one_per_holder": true,
+        "opening_hash": "b89b02d6e7c1bb5ce67298b33523a5f424641202a361bda6f1b449643d0d70db",
+        "private_reviews": 0,
+        "share_contact": 0,
+        "share_group": 12,
+        "share_none": 0,
+        "share_opportunities": 12,
+        "student_messages": 32,
+        "updates": 74,
+        "updates_before_submission": 70,
+        "wait_actions": 3
+      }
+    },
     "v4e-y3-s42": {
       "quality": {
         "acceptance": true,
@@ -299,7 +333,41 @@
         "wait_actions": 18
       }
     },
-    "v4e-y3-s42-norecall": {},
+    "v4e-y3-s42-norecall": {
+      "quality": {
+        "acceptance": true,
+        "acceptance_reasons": [],
+        "changed_from_opening": 1,
+        "cited_at_submission": 28,
+        "claim_pass_rate": 1.0,
+        "completed_course_choices": 0,
+        "deduplicated_claims": 10,
+        "deduplicated_ids": 10,
+        "different_final_choices": [],
+        "experience_messages": 26,
+        "experience_messages_by_course": {
+          "C01": 9,
+          "C02": 12,
+          "C03": 3,
+          "C04": 4,
+          "unassigned": 0
+        },
+        "holders": 12,
+        "holders_shared": 12,
+        "invalid_updates": 0,
+        "one_per_holder": true,
+        "opening_hash": "64c242e75cae3ac43be99b2f46eb324ab05c324bc82aade30cf7018fc5e2167a",
+        "private_reviews": 4,
+        "share_contact": 0,
+        "share_group": 12,
+        "share_none": 0,
+        "share_opportunities": 12,
+        "student_messages": 57,
+        "updates": 78,
+        "updates_before_submission": 71,
+        "wait_actions": 7
+      }
+    },
     "v4e-y3-s42-noreview": {
       "quality": {
         "acceptance": true,
@@ -333,6 +401,94 @@
         "updates": 80,
         "updates_before_submission": 73,
         "wait_actions": 5
+      }
+    },
+    "v4e-y2-s42-norecall": {
+      "failure": "S13 缺少截止提交，验收失败"
+    },
+    "v4e-y2-s42-advice-limit12": {
+      "arms": {
+        "no_reply": {
+          "from_opening": [
+            "S03",
+            "S18",
+            "S28"
+          ],
+          "paired_difference": [],
+          "new_switches": []
+        },
+        "excerpts": {
+          "from_opening": [
+            "S03",
+            "S18",
+            "S28"
+          ],
+          "paired_difference": [],
+          "new_switches": []
+        },
+        "advice": {
+          "from_opening": [
+            "S03",
+            "S04",
+            "S06",
+            "S11",
+            "S13",
+            "S20",
+            "S25",
+            "S28"
+          ],
+          "paired_difference": [
+            "S04",
+            "S06",
+            "S11",
+            "S13",
+            "S18",
+            "S20",
+            "S25",
+            "S28"
+          ],
+          "new_switches": [
+            "S04",
+            "S06",
+            "S11",
+            "S13",
+            "S20",
+            "S25"
+          ]
+        }
+      }
+    },
+    "v4e-y2-s42-independent": {
+      "quality": {
+        "acceptance": true,
+        "acceptance_reasons": [],
+        "changed_from_opening": 0,
+        "cited_at_submission": 27,
+        "claim_pass_rate": 1.0,
+        "completed_course_choices": 0,
+        "deduplicated_claims": 0,
+        "deduplicated_ids": 0,
+        "experience_messages": 0,
+        "experience_messages_by_course": {
+          "C01": 0,
+          "C02": 0,
+          "C03": 0,
+          "C04": 0,
+          "unassigned": 0
+        },
+        "holders": 12,
+        "holders_shared": 0,
+        "invalid_updates": 0,
+        "one_per_holder": false,
+        "private_reviews": 21,
+        "share_contact": 0,
+        "share_group": 0,
+        "share_none": 0,
+        "share_opportunities": 0,
+        "student_messages": 0,
+        "updates": 59,
+        "updates_before_submission": 59,
+        "wait_actions": 22
       }
     }
   },

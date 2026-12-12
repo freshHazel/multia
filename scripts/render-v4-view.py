@@ -29,6 +29,9 @@ def grade(year):
     panels=[]
     for suffix,label in labels.items():
         run=runs.get(prefix+suffix,{})
+        if run.get('failure'):
+            panels.append(f'<tr><th>{label}</th><td colspan="4">{escape(run["failure"])}</td></tr>')
+            continue
         if not run.get('quality',{}).get('acceptance'):
             jid=paired if suffix=='-independent' else ablation
             panels.append(f'<tr><th>{label}</th><td colspan="4">作业 {jid} · {status.get(states[jid],states[jid])}，本条件尚无验收结果</td></tr>')
