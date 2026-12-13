@@ -5,7 +5,7 @@ from html import escape
 from pathlib import Path
 
 repo = Path(__file__).resolve().parents[1]
-data = json.loads((repo / 'progress/2026-12-12/share-r4/v4-view.json').read_text())
+data = json.loads((repo / 'progress/2026-12-13/v4-view.json').read_text())
 runs = data['runs']
 states = dict(row.split('|') for row in data['jobs'])
 status = {'PENDING':'排队中','RUNNING':'运行中','COMPLETED':'已完成','FAILED':'失败','CANCELLED':'已取消'}
@@ -23,6 +23,8 @@ def bars(choices):
 def grade(year):
     prefix=f'v4e-y{year}-s42'
     labels={'':'自然交流','-independent':'独立组','-noreview':'关闭私人反思','-norecall':'关闭记忆回顾'}
+    if prefix+'-norecall-citationfix' in runs:
+        labels['-norecall-citationfix']='关闭记忆回顾（引用修复）'
     paired,ablation=('3326631','3328277') if year==2 else ('3326632','3328278')
     natural=runs[prefix]
     q=natural['quality']

@@ -1,0 +1,319 @@
+{
+  "protocol": "fmp-peer-choice-3",
+  "stage": "network",
+  "students": 30,
+  "participation_definition": "Students who sent or read a course-related student utterance. Environment messages excluded.",
+  "participants": 22,
+  "survey_reference": [
+    69,
+    74
+  ],
+  "strata": {
+    "contacts_without_course_background": {
+      "students": 28,
+      "participated": 20,
+      "read": 54,
+      "sent": 31,
+      "document_read": 85,
+      "none": 31,
+      "send": 2
+    },
+    "no_contacts": {
+      "students": 2,
+      "participated": 2,
+      "read": 10,
+      "sent": 2,
+      "document_read": 7
+    }
+  },
+  "messages_by_channel": {
+    "group": 18,
+    "direct": 14,
+    "handbook": 92,
+    "encounter": 2
+  },
+  "handbook_reads": 92,
+  "failures": [],
+  "mechanism_errors": [],
+  "silence": [
+    {
+      "event": 430,
+      "t": 593,
+      "actor": "S15",
+      "partner": "S21",
+      "outcome": "none",
+      "reason": "I need more information about the practical experience in Interaction Research and how it aligns with my career goals in AI before making a decision.",
+      "turns": []
+    },
+    {
+      "event": 431,
+      "t": 689,
+      "actor": "S07",
+      "partner": "S26",
+      "outcome": "none",
+      "reason": "I need more information about the workload and grading for C01 before making a decision. The current information is insufficient to determine if it aligns with my interests and capacity.",
+      "turns": []
+    },
+    {
+      "event": 432,
+      "t": 708,
+      "actor": "S02",
+      "partner": "S07",
+      "outcome": "none",
+      "reason": "The assessment clarity in C02, as described by a Year 4 student, could help me perform better and protect my GPA. This aligns with my goal of prioritizing marks.",
+      "turns": []
+    },
+    {
+      "event": 434,
+      "t": 731,
+      "actor": "S09",
+      "partner": "S02",
+      "outcome": "none",
+      "reason": "I need to focus on comparing the courses based on estimated marks and career relevance. C02 has higher estimated marks (78) and aligns with my career goals in product design. C04 has lower estimated marks (67) and involves presentation, which may be a concern. I will continue to evaluate the workload and other factors before making a final decision.",
+      "turns": []
+    },
+    {
+      "event": 435,
+      "t": 738,
+      "actor": "S17",
+      "partner": "S14",
+      "outcome": "none",
+      "reason": "I have considered the estimated marks, course alignment with career goals, and workload. C02 offers the highest estimated marks (76) and includes individual design exercises with written feedback, which aligns with my interest in software development. I will proceed with C02 as my course choice.",
+      "turns": []
+    },
+    {
+      "event": 436,
+      "t": 739,
+      "actor": "S16",
+      "partner": "S18",
+      "outcome": "none",
+      "reason": "I need more time to consider the practical experience in Data Practice (C01) and how it aligns with my career goals in product design. I also want to ensure I make a decision that avoids group work and aligns with my interest in software development.",
+      "turns": []
+    },
+    {
+      "event": 437,
+      "t": 747,
+      "actor": "S19",
+      "partner": "S02",
+      "outcome": "none",
+      "reason": "I need to confirm if C02's workload is manageable with my current free hours. I will not take action until I have more information.",
+      "turns": []
+    },
+    {
+      "event": 438,
+      "t": 2162,
+      "actor": "S11",
+      "partner": "S03",
+      "outcome": "none",
+      "reason": "I have considered the structured assessment format of C04, which may be more predictable, and its estimated mark of 75. Given my grade priority and the need to protect my GPA, I will proceed with C04 as my course choice.",
+      "turns": []
+    },
+    {
+      "event": 439,
+      "t": 2274,
+      "actor": "S12",
+      "partner": "S02",
+      "outcome": "none",
+      "reason": "I need more information about the exam format for Software Design (C02) and what previous students found difficult about Interaction Research (C04) before making a final decision.",
+      "turns": []
+    },
+    {
+      "event": 440,
+      "t": 3507,
+      "actor": "S29",
+      "partner": "S15",
+      "outcome": "none",
+      "reason": "I have already submitted my course choice (C02) and the submission period is not yet open. I will keep my current selection and use the remaining time to consider any remaining questions about the course.",
+      "turns": []
+    },
+    {
+      "event": 441,
+      "t": 3569,
+      "actor": "S21",
+      "partner": "S15",
+      "outcome": "none",
+      "reason": "I have already submitted course C02, which aligns with my goal of protecting my GPA. The estimated marks for C02 are higher than other eligible courses, and I have limited time before the deadline. I will not change my submission at this time.",
+      "turns": []
+    },
+    {
+      "event": 442,
+      "t": 3589,
+      "actor": "S07",
+      "partner": "S26",
+      "outcome": "none",
+      "reason": "I have submitted my course preference as C01, which aligns with my interest in software development. I will use the remaining time to consider any remaining questions and decide whether to look for more information.",
+      "turns": []
+    },
+    {
+      "event": 443,
+      "t": 3589,
+      "actor": "S24",
+      "partner": "S19",
+      "outcome": "none",
+      "reason": "I have already submitted C02, and the deadline has not passed. I am focused on protecting my GPA, and my estimated marks for C02 are higher than for the other courses. I do not see a need to change my selection at this time.",
+      "turns": []
+    },
+    {
+      "event": 444,
+      "t": 3598,
+      "actor": "S04",
+      "partner": "S09",
+      "outcome": "none",
+      "reason": "I have already submitted my preferred course, C04, and there is sufficient time before the deadline to maintain my GPA focus without further changes.",
+      "turns": []
+    },
+    {
+      "event": 445,
+      "t": 3610,
+      "actor": "S16",
+      "partner": "S14",
+      "outcome": "none",
+      "reason": "I have already submitted my course choice (C02) and the submission period is not yet open. I will wait until the submission window opens to finalize my choice.",
+      "turns": []
+    },
+    {
+      "event": 446,
+      "t": 3635,
+      "actor": "S28",
+      "partner": "S12",
+      "outcome": "none",
+      "reason": "I have already submitted my provisional course choice of C02. I am prioritizing predictable grading and clear assessment requirements, and C02 has higher estimated marks and aligns with my interest in product design. The assessment structure includes design exercises with written feedback, which is preferable for clarity.",
+      "turns": []
+    },
+    {
+      "event": 447,
+      "t": 4983,
+      "actor": "S03",
+      "partner": "S12",
+      "outcome": "none",
+      "reason": "I have no immediate need to act on this occasion. I will continue to review the course options and consider the information available before making a final decision.",
+      "turns": []
+    },
+    {
+      "event": 448,
+      "t": 4988,
+      "actor": "S25",
+      "partner": "S15",
+      "outcome": "none",
+      "reason": "I need to weigh the expected marks and career relevance of C02 and C04. C02 has higher estimated marks (75) compared to C04 (70), which aligns with my goal of protecting my GPA. However, I need to consider how much weight to give to GPA protection versus career relevance. I have not yet resolved whether C04 is more relevant to my career goals in product design.",
+      "turns": []
+    },
+    {
+      "event": 449,
+      "t": 4996,
+      "actor": "S24",
+      "partner": "S07",
+      "outcome": "none",
+      "reason": "I have submitted my course choice (C02) and the submission is now final. I do not need to take any further action at this time.",
+      "turns": []
+    },
+    {
+      "event": 450,
+      "t": 5006,
+      "actor": "S20",
+      "partner": "S18",
+      "outcome": "none",
+      "reason": "I have already submitted course C02, which aligns with my interest in product design and has the highest estimated mark (74). I am confident in this choice and do not need to take any further action at this time.",
+      "turns": []
+    },
+    {
+      "event": 451,
+      "t": 5126,
+      "actor": "S27",
+      "partner": "S01",
+      "outcome": "none",
+      "reason": "I have already submitted my provisional course choice of C03, which aligns with my interest in artificial intelligence. I will continue to review information about the course and consider any new insights before the deadline.",
+      "turns": []
+    },
+    {
+      "event": 452,
+      "t": 6351,
+      "actor": "S30",
+      "partner": "S21",
+      "outcome": "none",
+      "reason": "I have already submitted my course choice (C02) and the submission is final. I will focus on preparing for the course and seeking feedback as needed.",
+      "turns": []
+    },
+    {
+      "event": 453,
+      "t": 6445,
+      "actor": "S29",
+      "partner": "S26",
+      "outcome": "none",
+      "reason": "I have already submitted my course choice (C02) and the submission window is closed. I will maintain my current selection to protect my GPA, as my grade priority is high.",
+      "turns": []
+    },
+    {
+      "event": 454,
+      "t": 6460,
+      "actor": "S09",
+      "partner": "S02",
+      "outcome": "none",
+      "reason": "I have already submitted my course choice (C02) and the submission window is closed. I will maintain this choice as it aligns with my career goals in product design and has higher estimated marks (78).",
+      "turns": []
+    },
+    {
+      "event": 456,
+      "t": 6474,
+      "actor": "S01",
+      "partner": "S29",
+      "outcome": "none",
+      "reason": "I have submitted course C01 and the submission is final. I need to focus on protecting my GPA by ensuring I can manage the workload and meet expectations for this course.",
+      "turns": []
+    },
+    {
+      "event": 457,
+      "t": 6484,
+      "actor": "S05",
+      "partner": "S06",
+      "outcome": "none",
+      "reason": "I have already submitted course C02, which aligns with my goal of avoiding group scheduling. The course has individual submissions, and I have limited time before the deadline. I will maintain my current choice unless new information arises.",
+      "turns": []
+    },
+    {
+      "event": 458,
+      "t": 6488,
+      "actor": "S17",
+      "partner": "S18",
+      "outcome": "none",
+      "reason": "I have already submitted my course choice (C02) and the submission window is closed. I will maintain my current selection to protect my GPA, as my grade priority is high.",
+      "turns": []
+    },
+    {
+      "event": 459,
+      "t": 6500,
+      "actor": "S11",
+      "partner": "S03",
+      "outcome": "none",
+      "reason": "I have decided to keep my current course preference of C04. The structured assessment format and higher estimated mark of 75 align with my goal of protecting my GPA. I will use the remaining time to consider any remaining questions and finalize my decision before the deadline.",
+      "turns": []
+    },
+    {
+      "event": 460,
+      "t": 7833,
+      "actor": "S30",
+      "partner": "S08",
+      "outcome": "none",
+      "reason": "I have already submitted my course choice (C02) and the submission is final. I do not need to take any further action at this time.",
+      "turns": []
+    },
+    {
+      "event": 461,
+      "t": 7912,
+      "actor": "S01",
+      "partner": "S29",
+      "outcome": "none",
+      "reason": "I have limited time before the deadline and need to focus on making a final decision. I will consider my estimated marks and course confidence to choose the best option for protecting my GPA.",
+      "turns": []
+    },
+    {
+      "event": 462,
+      "t": 7933,
+      "actor": "S19",
+      "partner": "S04",
+      "outcome": "none",
+      "reason": "I have already submitted my course choice (C02) and the submission window is closed. I will maintain my current selection to protect my GPA, as my estimated marks for C02 are higher than other options, and I have limited free hours this week.",
+      "turns": []
+    }
+  ]
+}

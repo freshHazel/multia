@@ -2,6 +2,12 @@
 
 [口头答辩原件（PDF）](2036848_OralPresentation.pdf) · [完整实验归档](FMP-experiments-20261210.tar.zst)
 
+## 12 月 13 日更新
+
+[新增结果与当前作业状态](progress/2026-12-13/README.md)：大二关闭记忆回顾的提交引用修复重跑已完成，30 人全部提交，主张通过率 100%，1547 个事件、616 次调用的离线回放全部一致。原始数据、数据库、源码和日志已归档。逐人回放新增“大二 · 关闭记忆回顾（引用修复）”，共八个验收通过的正式条件。温度重复及软件设计 71 / 智能系统 68 分实验已部署，快照时仍在排队。
+
+[下载逐人回放](https://raw.githubusercontent.com/freshHazel/multia/main/experiments/oral/frontend/public/sharing.html) · [下载分年级汇总](https://raw.githubusercontent.com/freshHazel/multia/main/experiments/oral/frontend/public/v4-summary.html)。将两份 HTML 保存在同一目录后用浏览器打开。
+
 [12 月 12 日第四轮结果与过程](progress/2026-12-12/share-r4/final/README.md) · [下载 v4e 答辩版逐人回放，保存后直接打开](https://raw.githubusercontent.com/freshHazel/multia/main/experiments/oral/frontend/public/sharing.html)
 
 ## 在 GitHub 运行

@@ -1,0 +1,147 @@
+% Main content. Chapter and section numbers are generated automatically; add,
+% delete or reorder chapters freely and the numbering and contents list will
+% update on the next build.
+
+\chapter{Introduction}
+Replace this text with the content of the introduction chapter.
+
+\section{Scope}
+Introduce the domain and the specific problem. Say why it matters.
+
+\section{Problem statement}
+State the problem precisely, in one or two sentences.
+
+\section{Research question and objectives}
+State the research question and the objectives that follow from it.
+
+\section{Approach}
+Summarise the approach taken and why it is appropriate.
+
+\section{Contribution and outcomes}
+State what the project contributes. Be precise and do not overclaim.
+
+\section{Outline of the \thesistype}
+One short paragraph describing each remaining chapter.
+
+\chapter{Literature Review}
+
+\section{Related work}
+Synthesise the literature thematically. Do not list papers one by one --- group
+them by idea, compare them and evaluate them. Every claim taken from a source
+must be cited, for example \citep{ref2024example}.
+
+\section{Critical analysis and research gap}
+Identify the unresolved challenge and the gap that your project addresses. This
+section must lead directly to your research question.
+
+\chapter{Research Methodology}
+
+\section{Research design}
+Describe the overall design of the study.
+
+\section{Methods and justification}
+Describe each method and justify why it was chosen over the alternatives.
+
+\section{Ethical, legal and risk considerations}
+Report the ethical approval obtained, and how legal, professional and risk
+issues were handled.
+
+\section{Feasibility and limitations}
+Assess the feasibility of the approach within the time and resources available,
+and state the limitations of the method.
+
+\chapter{Design and Implementation}
+% Rename this chapter where the research output is not an implemented artefact
+% --- for example "Model Development", "Study Design and Execution" or
+% "Review Protocol and Method".
+
+\section{Requirements and design goals}
+State the user requirements and the design goals against which the work will be
+evaluated.
+
+\section{Design}
+Present and justify the design. Use diagrams, for example as shown in
+Figure~\ref{fig:example}.
+
+\section{Implementation}
+Describe what was built, or how the study was carried out. Include enough
+detail for the work to be reproducible.
+
+\section{Project management and adaptation}
+Describe how the project was managed, what changed during the project, and why.
+
+\chapter{Evaluation and Results}
+
+\section{Evaluation approach and baselines}
+State how the work was evaluated, and against which baselines, benchmarks or
+comparison points.
+
+\section{Results}
+Present the results. Table~\ref{tab:example} shows an example of the required
+table formatting; refer to every table and figure in the text.
+
+\begin{table}[htbp]
+  \centering
+  \caption{An example table caption, placed above the table.}
+  \label{tab:example}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Condition & Value & Notes \\
+    \midrule
+    Baseline  & 0.71  & Default configuration \\
+    Proposed  & 0.89  & Statistically significant ($p < 0.01$) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  % \includegraphics[width=0.8\textwidth]{your-figure}
+  \fbox{\parbox[c][4cm][c]{0.8\textwidth}{\centering Insert your figure here}}
+  \caption{An example figure caption, placed below the figure.}
+  \label{fig:example}
+\end{figure}
+
+\section{Analysis}
+Analyse what the results show and, importantly, why. Explain unexpected,
+negative or null results rather than omitting them.
+
+\section{Limitations of the evaluation}
+State honestly what the evaluation does and does not establish.
+
+\chapter{Discussion}
+
+\section{Interpretation}
+Interpret the findings in relation to the research question and the literature.
+
+\section{Contribution and significance}
+State the contribution precisely, and what it means for theory or practice.
+
+\section{Ethical, social and environmental implications}
+Discuss the wider implications of the work and of deploying it.
+
+\section{Threats to validity}
+Discuss what could weaken your conclusions.
+
+\chapter{Conclusions and Future Work}
+
+\section{Conclusions}
+Answer the research question explicitly. Do not introduce new material here.
+
+\section{Reflection on the research process}
+Reflect critically on the process, the decisions taken and what you would do
+differently.
+
+\section{Future work}
+Give specific, justified next steps --- not generic suggestions.
+
+\section*{Example code listing}
+\addcontentsline{toc}{section}{Example code listing}
+Code is set with the \texttt{lstlisting} environment, as shown below. Delete
+this section and the listing if you do not need it.
+
+\begin{lstlisting}[language=Python,caption={An example code listing.},label={lst:example}]
+def evaluate(model, data):
+    # Return the evaluation score for the model on the given data.
+    return model.score(data)
+\end{lstlisting}
