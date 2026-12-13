@@ -29,7 +29,7 @@ t=t.replace("% --- Document metadata used by title.tex and frontmatter.tex -----
 t=t.replace(r"\newcommand{\thesistitle}{The Title of Your Work}",r"\newcommand{\thesistitle}{A Multi-Agent Simulation of University Students' Course Selection Decision-Making Processes}")
 t=t.replace(r"\newcommand{\authorname}{<Your name>}",r"\newcommand{\authorname}{Zhirui Fan}")
 t=t.replace(r"\newcommand{\studentid}{<Your student ID>}",r"\newcommand{\studentid}{2036848}")
-t=t.replace(r"\newcommand{\supervisorname}{<Your supervisor's name>}",r"\newcommand{\supervisorname}{\placeholder{Supervisor's name}}")
+t=t.replace(r"\newcommand{\supervisorname}{<Your supervisor's name>}",r"\newcommand{\supervisorname}{Bo Zhao}")
 t=t.replace(r"\newcommand{\submissiondate}{<Month Year>}",r"\newcommand{\submissiondate}{\placeholder{Month Year}}")
 t=t.replace("pdftitle={Thesis - <Your name>},","pdftitle={A Multi-Agent Simulation of University Students' Course Selection Decision-Making Processes},")
 t=t.replace("pdfauthor={<Your name>},","pdfauthor={Zhirui Fan},")

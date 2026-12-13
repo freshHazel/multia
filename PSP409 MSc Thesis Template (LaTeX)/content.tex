@@ -31,6 +31,8 @@ Building a simulation that can answer these questions raises five technical prob
   \item \textbf{Reproducibility and efficiency.} LLM outputs vary with sampling, version and prompt, long runs are expensive, and unstored results cannot be verified \cite{grimm}.
 \end{itemize}
 
+The problem addressed is therefore twofold: to build an LLM-based multi-agent simulation in which agents interact in natural language under controlled exposure, keep individual memories and make traceable, reproducible decisions; and to use it to establish how peer communication, senior-student advice and year of study shape the way students reach an elective choice.
+
 \section{Research question and objectives}
 
 The overarching research question is: \textbf{How do peer communication, senior-student advice and year of study shape the process by which undergraduates form, revise and commit to an elective course choice?} It is divided into four application sub-questions (RQ1–RQ4) and three technical sub-questions (TQ1–TQ3) about the framework that makes them answerable:
@@ -58,7 +60,7 @@ The approach combines a questionnaire with a paired simulation design (Figure 1)
   \label{fig:1}
 \end{figure}
 
-Each cohort runs in a natural condition and, from the same opening snapshot, in an independent condition without peer exchange. From the natural pre-submission state, twelve randomly drawn students receive three senior-reply arms—no reply, excerpts, excerpts with personalised advice—and component analyses remove one process element at a time. Every comparison is therefore paired.
+Each cohort runs in a natural condition and, from the same opening snapshot, in an independent condition without peer exchange. From the natural pre-submission state, twelve randomly drawn students receive three senior-reply arms—no reply, excerpts, excerpts with personalised advice—and component analyses remove one process element at a time. Every comparison is therefore paired. This design suits the question because it combines what neither source offers alone: the questionnaire grounds the cohorts in real students’ priorities, while the paired simulation observes the same students under controlled information conditions and records the decision process that field data cannot capture (Section 3.2.4).
 
 \section{Contribution and outcomes}
 
@@ -209,7 +211,13 @@ All comparisons are paired by student. Binary outcomes are tested with the exact
 
 \section{Ethical, legal and risk considerations}
 
-\textbf{Human participants.} Only the questionnaire involved human participants. Responses were anonymous and are used in aggregate form only. Because each profile field is allocated independently from marginal distributions, no synthetic student corresponds to a real respondent. \placeholder{Author to confirm: ethics approval status and reference number, consent wording, recruitment channel, and data storage and retention arrangements.}
+\textbf{Ethical review.} The questionnaire was submitted through XJTLU’s research ethics application for research involving human participants (project ``Multi-agent simulation of student module selection'', supervised by Bo Zhao) \placeholder{approval reference number and date}. The risk-assessment checklist identified no vulnerable participants, deception, covert data collection, sensitive topics, intrusive procedures or risks to participants or the researcher, and no external permission was required. The study was designed with reference to national requirements, XJTLU’s Policy on Ethical Conduct in Research and UK guidance (UKRIO, UKRI, ESRC).
+
+\textbf{Participants and consent.} Current XJTLU undergraduates aged 18 or over with experience of course selection were invited by voluntary convenience sampling through personal contacts and student groups, using a link or QR code to a questionnaire on the Wenjuanxing platform (data collection window 4 November–20 December 2026). The participant information sheet appeared on the first page; participants confirmed electronically that they were 18 or over, had understood the information and agreed to take part, and could stop at any time before submitting. Participation took about 5–8 minutes and was unpaid.
+
+\textbf{Data protection.} No identifying information was collected. Responses were exported from Wenjuanxing (servers in mainland China) to a password-protected computer accessible only to the researcher and supervisor, are not transferred outside mainland China and will be deleted three years after the project ends. Because responses are anonymous, they cannot be withdrawn once submitted. Results are reported only in aggregate, and no synthetic student corresponds to a real respondent.
+
+\textbf{Use of AI.} Only aggregated findings—response distributions and summary statistics—informed the simulation; no individual response was entered into the language model, which is open-source and runs locally on university computing resources. Participants did not interact with any AI system.
 
 \textbf{Synthetic agents.} Students, courses, relayed experiences and senior replies are synthetic, and results are reported as properties of the simulated population.
 
@@ -837,6 +845,8 @@ Across the comparisons, the study shows that what changes a decision is not the 
 \section{Reflection on the research process}
 
 Grounding the simulation in a questionnaire supplied defensible proportions for network size, sharing and GPA priority and made the year comparison meaningful. Designing for control and traceability from the start—separating delivery, reading, appraisal and submission, and hash-checking every pairing—made it possible to answer ``did the student actually use this?'' in every case.
+
+The design also changed during the project. Feedback at the oral presentation identified the comparison between year groups and the importance of predictable grades as the most valuable directions, so the design was extended with separate Year 2 and Year 3 cohorts whose GPA-first shares come from the questionnaire, personal estimated marks, shareable relayed experiences, citation of evidence at submission and a senior-reply stage.
 
 An open-weights model on university GPUs kept every run reproducible at the cost of working with a mid-sized model. If the project were repeated, I would collect survey data that supports joint distributions of traits, build cost logging and replay checks into the first prototype, and plan several seeds and sampling settings from the outset.
 
