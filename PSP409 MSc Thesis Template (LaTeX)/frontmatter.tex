@@ -5,7 +5,7 @@
 \addcontentsline{toc}{chapter}{Abstract}
 An enrolment record shows only the course a student submitted, not how the decision was reached. This dissertation designs, implements and evaluates an LLM-based multi-agent simulation that records this process for synthetic undergraduates choosing among four electives. Seventy-four questionnaire responses, mostly from XJTLU students, set the profiles of a Year 2 and a Year 3 cohort of 30 students, with 18 and 21 GPA-first students. Each student, played by Qwen3-14B-AWQ, remembers only what it has read, appraises claims against cited evidence, recalls its own assessments, can review its reasoning privately and cites its sources when it submits. A discrete-event scheduler controls information exposure, model outputs are schema-constrained and validated, and every run can be replayed from its call log. Paired comparisons contrast natural communication with independent decision-making, Year 2 with Year 3, and no reply with past-student excerpts and with excerpts plus personalised senior advice.
 
-Across seven full runs (3,875 model calls, 8.3 million tokens), every response was structurally valid, every appraised claim passed the evidence checks, every run replayed exactly, and a 30-agent run took about two hours on one GPU. Peer communication changed the process far more than the outcome: with and without peers, 29 of 30 students per cohort submitted the same course. Memory and reflection consolidated rather than overturned preferences, and Year 3 students deliberated longer. Past-student excerpts alone produced no new switch, whereas the same excerpts with personalised advice changed the course of eight (Year 2) and ten (Year 3) of twelve recipients, mostly GPA-first students leaving the highest-mark course. Advice worked by reinterpreting shared facts, which points to the course information and guidance students need before they choose.
+Across seven full runs (3,875 model calls, 8.3 million tokens), every response was structurally valid, every appraised claim passed the evidence checks and every run replayed exactly. Peers rarely changed the course finally submitted, one student per cohort, but they changed what students read, believed and asked: before submitting, 28 students per cohort revised at least one course judgement. Memory and reflection consolidated rather than overturned preferences, and Year 3 students deliberated longer. Past-student excerpts alone produced no new switch, whereas the same excerpts with personalised advice changed the course of eight (Year 2) and ten (Year 3) of twelve recipients, mostly GPA-first students leaving the highest-mark course. Advice worked by reinterpreting shared facts, which points to the course information and guidance students need before they choose.
 
 \chapter*{Declaration}
 \addcontentsline{toc}{chapter}{Declaration}
@@ -29,10 +29,10 @@ Policy, and that I have complied with it in preparing this work.
 \toprule
 \textbf{Item} & \textbf{Complete here} \\
 \midrule
-Tool(s) and version(s) used & Claude (Anthropic), used through Claude Code; \placeholder{author to add any other tools used, with versions} \\
-Date(s) of use & \placeholder{Dates of use — author to confirm} \\
-Purpose of use & Drafting and editing thesis text from my own experimental results; writing analysis and plotting scripts; support in developing and debugging the simulation code \\
-How the output was used & \placeholder{Author to describe where the output was used and how it was checked, e.g. all chapters drafted with AI support and then revised and verified against the experimental records} \\
+Tool(s) and version(s) used & Qwen3-14B-AWQ (Qwen team; open weights, fixed revision), served locally with vLLM 0.8.5 on university RTX 3090 GPUs; Claude (Anthropic), used through Claude Code \\
+Date(s) of use & November to December 2026 \\
+Purpose of use & Qwen3 played the simulated students: it generated their actions, appraisals, private reviews and course submissions from synthetic profiles built on aggregated questionnaire findings. Claude supported drafting and editing the thesis text from my own results, writing analysis and plotting scripts, and debugging the simulation code. \\
+How the output was used & Qwen3 outputs are the simulation data analysed in Chapter 5; every output was schema-constrained, validated and stored for replay, and no individual questionnaire response was given to the model. Claude output was revised and checked against the experimental records before use. \\
 \bottomrule
 \end{tabular}
 \end{center}
