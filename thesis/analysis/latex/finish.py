@@ -30,7 +30,7 @@ t=t.replace(r"\newcommand{\thesistitle}{The Title of Your Work}",r"\newcommand{\
 t=t.replace(r"\newcommand{\authorname}{<Your name>}",r"\newcommand{\authorname}{Zhirui Fan}")
 t=t.replace(r"\newcommand{\studentid}{<Your student ID>}",r"\newcommand{\studentid}{2036848}")
 t=t.replace(r"\newcommand{\supervisorname}{<Your supervisor's name>}",r"\newcommand{\supervisorname}{Bo Zhao}")
-t=t.replace(r"\newcommand{\submissiondate}{<Month Year>}",r"\newcommand{\submissiondate}{\placeholder{Month Year}}")
+t=t.replace(r"\newcommand{\submissiondate}{<Month Year>}",r"\newcommand{\submissiondate}{December 2026}")
 t=t.replace("pdftitle={Thesis - <Your name>},","pdftitle={A Multi-Agent Simulation of University Students' Course Selection Decision-Making Processes},")
 t=t.replace("pdfauthor={<Your name>},","pdfauthor={Zhirui Fan},")
 t=t.replace("\\listoffigures\n","\\listoffigures\n\\include{abbreviations}\n")
@@ -82,12 +82,12 @@ acknowledged.
 \vspace{10mm}
 Signed: \rule{5cm}{0.4pt} \hfill Date: \rule{4cm}{0.4pt}
 
-\chapter*{Acknowledgements}
-\addcontentsline{toc}{chapter}{Acknowledgements}
-"""+F['ack']+"\n"
+"""
 open(OUT+'/frontmatter.tex','w').write(fm)
 ab="\\chapter*{List of Abbreviations}\n\\addcontentsline{toc}{chapter}{List of Abbreviations}\n\\begin{tabular}{@{}p{3cm}p{11.5cm}@{}}\n\\toprule\n\\textbf{Abbreviation} & \\textbf{Meaning} \\\\\n\\midrule\n"+"\n".join(f"{a} & {m} \\\\" for a,m in sorted(F['abbr'],key=lambda x:x[0].lower()))+"\n\\bottomrule\n\\end{tabular}\n"
 open(OUT+'/abbreviations.tex','w').write(ab)
+ti=open(OUT+'/title.tex').read().replace(r'\vspace{1.6cm}',r'\vspace{1.1cm}').replace(r'\vspace{1.4cm}',r'\vspace{1.0cm}').replace(r'\vspace{1.0cm}',r'\vspace{0.8cm}')
+open(OUT+'/title.tex','w').write(ti)
 mk=open(OUT+'/Makefile').read().replace("content.tex appendices.tex","content.tex abbreviations.tex appendices.tex")
 open(OUT+'/Makefile','w').write(mk)
 print('ok')

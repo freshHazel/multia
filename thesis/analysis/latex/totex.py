@@ -79,6 +79,7 @@ class Dummy:
     def __getattr__(self,k): return Dummy()
     def __call__(self,*a,**k): return Dummy()
 class Doc:
+    paragraphs=[]
     def add_paragraph(self,text='',style=None):
         if style=='Code': code.append(text)
         elif style=='Sub Heading': emit('\n\\chapter{'+tex(re.sub(r'^Appendix [A-Z]\s+','',text))+'}')

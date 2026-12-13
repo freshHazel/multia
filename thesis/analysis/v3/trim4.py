@@ -98,4 +98,16 @@ else:
     para_for_block("**跨网络和种子的重复。**",[
      "本研究的局限指出了几个延伸方向。最直接的是稳健性：在多个独立生成的网络和种子上、用其他开源权重模型并在非零采样温度下重复配对设计，可以显示观察到的模式重复出现的一致程度，并确定哪些发现依赖于特定模型和解码设置。在技术上，比较结构化回顾与基于相关性的记忆流提取、批量处理评价并把常规决策交给更小的模型，可以支持更大的群体和更长的时间跨度。",
      "另一个方向涉及效度和实际应用。用 XJTLU 真实的课程大纲和选课日程配置课程，并把模拟选择与匿名选课模式比较，可以检验群体设定的外部效度。随后可以用同样的群体比较不同版本的课程介绍——有无每周学时估计、评分标准或范例作业——直接检验第 6.2.1 节提出的建议。最后，把模拟延伸到开课后的头几周，可以把决策过程与之后的满意度以及问卷中报告的重新考虑触发因素联系起来。"])
+DROP_ACK="""for _p in list(d.paragraphs):
+    if _p.style.name=='Front Heading' and _p.text.strip() in ('ACKNOWLEDGEMENTS','致谢'):
+        _n=_p._p.getnext()
+        _p._p.getparent().remove(_p._p)
+        if _n is not None and _n.tag.endswith('}p'): _n.getparent().remove(_n)
+"""
+if EN:
+    S("replace_para(ps[13],'[[Month Year]]')","replace_para(ps[13],'December 2026')")
+    S("# ================= CHAPTER 1",DROP_ACK+"# ================= CHAPTER 1")
+else:
+    S("13:'[[年月]]'","13:'2026 年 12 月'")
+    S("# ================= 第1章",DROP_ACK+"# ================= 第1章")
 open(S0+('tbuild3t4.py' if EN else 'tbuild3t4_zh.py'),'w',encoding='utf-8').write('\n'.join(x for x in L if x is not None)); print('ok',lang)
