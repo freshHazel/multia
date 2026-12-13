@@ -1,12 +1,11 @@
 % Front matter: abstract, declaration (including the generative AI statement)
-% and acknowledgements. Delete any section you do not need.
+% and acknowledgements.
 
 \chapter*{Abstract}
 \addcontentsline{toc}{chapter}{Abstract}
-Write your abstract here --- normally 200 to 300 words. State the problem, the
-method, the principal results and the conclusions. Do not include figures,
-tables or citations, and do not include material that does not appear in the
-\thesistype.
+An enrolment record shows only the course a student submitted. The same entry may come from a student who decided at once, or from one who waited, asked classmates, read a senior student’s account and then kept or changed the original preference. This dissertation builds an event-driven multi-agent simulation that records this process for synthetic undergraduates choosing among four electives. Seventy-four questionnaire responses, mostly from XJTLU students, set the profiles of a Year 2 and a Year 3 cohort of 30 students, with 18 and 21 GPA-first students respectively. Each student, played by Qwen3-14B-AWQ, follows a profile–memory–reflection–communication–decision architecture: it remembers only what it has read, appraises each item, recalls its own assessments and can review its reasoning privately before citing its sources at submission. The framework is built so that information exposure is controlled by a discrete-event scheduler, model outputs are schema-constrained and validated, belief updates must cite evidence, and every run can be replayed from its call log. Three paired comparisons are run on the same students: natural communication versus independent decision-making, Year 2 versus Year 3, and no reply versus past-student excerpts versus excerpts with personalised senior advice.
+
+Technically, across seven full runs (3,875 model calls, 8.3 million tokens) every response was structurally valid, every appraised claim passed the evidence checks, every run replayed exactly, and a 30-agent run took about two hours on one RTX 3090. Peer communication changed the process far more than the outcome: with and without peers, 29 of 30 students in each cohort submitted the same course, but students deciding alone relied on private review instead of reading and appraising others’ claims. Memory and reflection consolidated preferences rather than overturning them. Year 3 students asked more questions, cited more sources and deliberated longer. Among twelve students who asked senior students, past-student excerpts alone produced no new switch, whereas the same excerpts with personalised advice changed the course of eight (Year 2) and ten (Year 3) of twelve recipients, including six and eight new switches mostly among GPA-first students moving away from the highest-mark course. Advice changed choices by reinterpreting shared facts, not by adding new ones, which points to the course information and guidance students need before they choose.
 
 \chapter*{Declaration}
 \addcontentsline{toc}{chapter}{Declaration}
@@ -24,23 +23,16 @@ Policy, and that I have complied with it in preparing this work.
 \vspace{6mm}
 \textbf{Use of Generative AI}
 
-Delete this section if you did not use generative AI. If you did use it,
-complete the statement below and keep it in the submitted document. The
-permitted scope of use is set out in the module guide and in the marking
-guidelines for each assessment component.
-
 \vspace{4mm}
 \begin{center}
 \begin{tabular}{@{}p{4.6cm}p{10.4cm}@{}}
 \toprule
 \textbf{Item} & \textbf{Complete here} \\
 \midrule
-Tool(s) and version(s) used & [e.g.\ tool name and version] \\
-Date(s) of use & [dates] \\
-Purpose of use & [e.g.\ language and editorial support for my own text;
-debugging my own code; layout suggestions for my slides] \\
-How the output was used & [a brief description, including where in this
-submission the output was used] \\
+Tool(s) and version(s) used & Claude (Anthropic), used through Claude Code; \placeholder{author to add any other tools used, with versions} \\
+Date(s) of use & \placeholder{Dates of use — author to confirm} \\
+Purpose of use & Drafting and editing thesis text from my own experimental results; writing analysis and plotting scripts; support in developing and debugging the simulation code \\
+How the output was used & \placeholder{Author to describe where the output was used and how it was checked, e.g. all chapters drafted with AI support and then revised and verified against the experimental records} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -56,7 +48,4 @@ Signed: \rule{5cm}{0.4pt} \hfill Date: \rule{4cm}{0.4pt}
 
 \chapter*{Acknowledgements}
 \addcontentsline{toc}{chapter}{Acknowledgements}
-Optional. Acknowledge the people and organisations who helped you --- your
-supervisor, technical and laboratory staff, your industrial partner, funders,
-and family or friends. Keep it brief and professional. Delete this section if
-you do not need it.
+I would like to thank my supervisor, \placeholder{supervisor’s name}, for guidance throughout this project, and the students who completed the questionnaire. I am grateful to the university’s high-performance computing service for the GPU resources used in the simulations. \placeholder{Author to personalise.}

@@ -85,8 +85,8 @@
 \hypersetup{
   colorlinks=true, linkcolor=darkblue, citecolor=darkblue, urlcolor=darkblue,
   bookmarksnumbered=true,
-  pdftitle={Thesis - <Your name>},
-  pdfauthor={<Your name>},
+  pdftitle={A Multi-Agent Simulation of University Students' Course Selection Decision-Making Processes},
+  pdfauthor={Zhirui Fan},
 }
 
 % --- Bibliography: IEEE numeric by default ----------------------------------
@@ -104,12 +104,33 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
 
+% --- Additions for this thesis ----------------------------------------------
+\usepackage{chngcntr}
+\counterwithout{figure}{chapter}   % figures and tables numbered 1, 2, 3 ...
+\counterwithout{table}{chapter}    % throughout, as cited in the text
+\newcommand{\placeholder}[1]{\textcolor{orange}{[#1]}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2190}{\ensuremath{\leftarrow}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2209}{\ensuremath{\notin}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2284}{\ensuremath{\not\subset}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\lstset{literate={←}{{$\leftarrow$}}1 {→}{{$\rightarrow$}}1 {∉}{{$\notin$}}1 {⊄}{{$\not\subset$}}1
+  {⊆}{{$\subseteq$}}1 {≤}{{$\leq$}}1 {≥}{{$\geq$}}1 {—}{{---}}1 {–}{{--}}1 {’}{{'}}1 {…}{{...}}1
+  {“}{{``}}1 {”}{{''}}1, numbers=none, columns=fullflexible, keepspaces=true}
+\renewcommand{\ttdefault}{lmtt}  % Latin Modern typewriter for code listings
+\setcounter{tocdepth}{2}
+
 % --- Document metadata used by title.tex and frontmatter.tex ----------------
-\newcommand{\thesistitle}{The Title of Your Work}
-\newcommand{\authorname}{<Your name>}
-\newcommand{\studentid}{<Your student ID>}
-\newcommand{\supervisorname}{<Your supervisor's name>}
-\newcommand{\submissiondate}{<Month Year>}
+\newcommand{\thesistitle}{A Multi-Agent Simulation of University Students' Course Selection Decision-Making Processes}
+\newcommand{\authorname}{Zhirui Fan}
+\newcommand{\studentid}{2036848}
+\newcommand{\supervisorname}{\placeholder{Supervisor's name}}
+\newcommand{\submissiondate}{\placeholder{Month Year}}
 \newcommand{\thesistype}{Thesis}
 \newcommand{\degreetext}{MASTER OF SCIENCE}
 
@@ -125,6 +146,7 @@
 \tableofcontents
 \listoftables
 \listoffigures
+\include{abbreviations}
 \setlength{\parskip}{6pt}
 
 \mainmatter

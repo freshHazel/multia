@@ -1,9 +1,64 @@
-% Appendices. Each appendix is an unnumbered chapter.
+% Generated from the thesis source; edit freely.
 
-\chapter{Title of the first appendix}
-Supporting material that is not essential to the argument --- for example code
-listings, questionnaires, extended data tables or derivations. Appendices are
-not marked as part of the substantive assessment, and must not contain material
-that is necessary to understand the argument.
+\chapter{Questionnaire items}
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Questionnaire structure}
+  \label{tab:31}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.115\linewidth}>{\raggedright\arraybackslash}p{0.545\linewidth}>{\raggedright\arraybackslash}p{0.230\linewidth}@{}}
+    \toprule
+    \textbf{Items} & \textbf{Content} & \textbf{Format} \\
+    \midrule
+    Q1–Q2 & Year of study; major & Single choice; open text \\
+    Q3 & Main academic or career goals & Up to two choices \\
+    Q4 & Past experience of choosing between electives & Single choice \\
+    Q5 & Four most important factors in elective choice & Up to four of ten \\
+    Q6 & Six trade-off statements (interest, career, assessment, teaching, GPA, friends) & Five-point agreement \\
+    Q7 & Information channels used & Multiple choice \\
+    Q8 & Trust in seven information sources & Five-point scale \\
+    Q9 & Number of peers consulted & Single choice \\
+    Q10 & Sharing of useful course information & Single choice \\
+    Q11 & Source most likely to prompt reconsideration & Single choice \\
+    Q12 & First-week triggers for changing course & Two choices \\
+    Q13–Q16 & Rank three electives, read six peer comments, rank again with reasons & Ranking; open text \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
-\chapter{Title of the second appendix}
+\chapter{Example of a schema-constrained submission}
+
+The response below is S01’s submission in the Year 2 natural condition (Section 5.4.3). The schema restricts the course to the eligible options, requires a reason and allows up to four read sources to be cited.
+\begin{lstlisting}[numbers=none]
+{
+  "action": "submit",
+  "course": "C04",
+  "evidence_used": ["handbook-C04", "handbook-C01", "handbook-C03"],
+  "reason": "C04 has a more defined assessment structure with a case report and presentation, which aligns with my interests in data analysis and interaction research. While C01 has higher estimated marks, the structured assessment in C04 provides a clearer path to success, which is crucial for protecting my GPA."
+}
+\end{lstlisting}
+
+\chapter{Run configuration}
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Configuration shared by all runs}
+  \label{tab:32}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.237\linewidth}>{\raggedright\arraybackslash}p{0.683\linewidth}@{}}
+    \toprule
+    \textbf{Setting} & \textbf{Value} \\
+    \midrule
+    Model & Qwen3-14B-AWQ, fixed revision 31c69efc…, served by vLLM \\
+    Sampling & Temperature 0; context 8,192 tokens; appraisal output limit 4,096 tokens \\
+    Seed & 42 (profiles, network, schedules, reply-slot draw) \\
+    Students per cohort & 30; Year 2 cohort 18 GPA-first; Year 3 cohort 21 GPA-first \\
+    Window & Day 0 09:00 – Day 5 17:00; submission opens Day 2 09:00 \\
+    Action budget & 10 regular autonomous actions per student \\
+    Encounters & Baseline 0.25 per student-day; time-overlap required \\
+    Appraisal & Up to 3 claims per item; 1–4 sentence IDs per claim; evidence gate on \\
+    Relayed experiences & 12 holders per cohort; one sharing opportunity each \\
+    Senior replies & 12 recipients drawn at random per cohort; three arms \\
+    Hardware & One NVIDIA RTX 3090 (24 GiB) per job; Slurm scheduling \\
+    \bottomrule
+  \end{tabular}
+\end{table}

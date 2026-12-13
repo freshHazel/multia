@@ -1,3 +1,5 @@
+> **This folder now holds the thesis** *A Multi-Agent Simulation of University Students' Course Selection Decision-Making Processes* (English v3, condensed), typeset with this template. `thesis.pdf` is a compiled copy (pdfLaTeX + BibTeX, 79 pages). Text in orange square brackets marks details the author still has to fill in. Build with `make` or `latexmk -pdf thesis`.
+
 # PSP409 MSc Dissertation Project --- Thesis template (LaTeX)
 
 Xi'an Jiaotong-Liverpool University | Academy of Artificial Intelligence and

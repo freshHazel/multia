@@ -1,147 +1,1316 @@
-% Main content. Chapter and section numbers are generated automatically; add,
-% delete or reorder chapters freely and the numbering and contents list will
-% update on the next build.
+% Generated from the thesis source; edit freely.
 
 \chapter{Introduction}
-Replace this text with the content of the introduction chapter.
+
+Every term, undergraduates decide which elective courses to take. A registration system records the decision as a single course code, but the process behind it varies: one student reads the module description, asks a friend and hears that the workload is heavy, yet keeps the original choice for new reasons; another changes course after one conversation. Identical enrolment records can therefore hide very different decision paths, and what matters most to teachers and universities—what students wanted to know, whom they trusted and what tipped the balance—leaves no trace.
+
+Students weigh interest, career relevance, difficulty and expected grades, and course information shifts their expectations and choices \cite{ting,babad,wiswall,zafar}; peer effects are well documented but hard to identify, because students who talk to each other are rarely comparable with those who do not \cite{manski,sacerdote,degiorgi}. Multi-agent systems let collective patterns emerge from autonomous agents with private state \cite{wooldridge,macal}, and agents built on large language models (LLMs) can now read and write natural language, remember, reflect and plan \cite{park2023,park2022,sumers,wang,argyle}. This dissertation uses that capability to build a controlled and fully traceable environment in which the same synthetic students are observed under different information conditions.
+
+LLM agents, however, raise computational problems that the model itself does not solve: agents must interact without leaking information, keep individual memories within a bounded context, be exposed to exactly the information the researcher intends, make decisions traceable to evidence, and remain reproducible and affordable \cite{dillion,santurkar,zhangmem}. The simulation is therefore treated as a technical artefact to be designed and evaluated, not only as a tool.
 
 \section{Scope}
-Introduce the domain and the specific problem. Say why it matters.
+
+The study concerns the \textbf{decision process} of undergraduates choosing one elective from four courses within a fixed registration window: forming a private preference, seeking and interpreting information from the handbook, peers and senior students, and committing to a course. Two synthetic cohorts of 30 students—Year 2 and Year 3—are derived from 74 questionnaire responses, mostly from Xi’an Jiaotong-Liverpool University (XJTLU) students. The courses are synthetic but reproduce realistic trade-offs between assessment, workload, collaboration, feedback and expected grades.
+
+Technically, the scope covers the \textbf{design and evaluation of the framework} that produces these observations: a discrete-event scheduler, the agent architecture, a locally served LLM (Qwen3-14B-AWQ via vLLM) with guided JSON decoding, a validation layer, a replayable event database and a trace viewer.
+
+The study does not predict real enrolment, rank real modules or measure learning outcomes; the simulated actions, readings, appraisals and submissions are analysed as evidence about how information conditions shape the decision process.
 
 \section{Problem statement}
-State the problem precisely, in one or two sentences.
+
+Enrolment data record \textbf{what} students choose but not \textbf{how}, and the same student can rarely be observed under different information conditions. It is therefore unclear how much peer communication and senior advice change elective choices, how this differs by stage of study, and which course information enters the final decision.
+
+A simulation approach is motivated by three features of the problem: \textbf{outcome records hide process}, since a comment that changes a student’s reasoning but not the course leaves no trace; \textbf{peer and advice effects are confounded in the field}, since the same student without the conversation is unobservable; and \textbf{priorities differ by stage of study}—agreement that a secure grade should come first when GPA matters for postgraduate applications was higher in Year 3 (15 of 21) than in Year 2 (9 of 15).
+
+Building a simulation that can answer these questions raises five technical problems that existing approaches leave open:
+\begin{itemize}
+  \item \textbf{Natural-language interaction.} LLM simulations exchange text but rarely separate sending, delivery, reading and interpretation, so it is unclear whether an agent processed a message \cite{park2023,gao}.
+  \item \textbf{Individual memory.} Each agent needs a private, growing memory recalled selectively within an 8,192-token context, without leakage across agents \cite{zhangmem}.
+  \item \textbf{Controlled exposure.} Paired conditions must differ only in what agents can see, so the scheduler, not the model, must govern access.
+  \item \textbf{Traceable decisions.} Free-text outputs make it hard to link a decision to its evidence \cite{santurkar}.
+  \item \textbf{Reproducibility and efficiency.} LLM outputs vary with sampling, version and prompt, long runs are expensive, and unstored results cannot be verified \cite{grimm}.
+\end{itemize}
 
 \section{Research question and objectives}
-State the research question and the objectives that follow from it.
+
+The overarching research question is: \textbf{How do peer communication, senior-student advice and year of study shape the process by which undergraduates form, revise and commit to an elective course choice?} It is divided into four application sub-questions (RQ1–RQ4) and three technical sub-questions (TQ1–TQ3) about the framework that makes them answerable:
+\begin{itemize}
+  \item \textbf{RQ1 (natural vs independent).} Starting from the same private preference, how do information seeking, timing and final choice differ when the same students can communicate with peers and when they decide independently?
+  \item \textbf{RQ2 (Year 2 vs Year 3).} How do a Year 2 cohort and a Year 3 cohort with survey-based GPA priorities differ in initial preferences, communication behaviour, timing and final choices?
+  \item \textbf{RQ3 (senior advice).} For students who obtain a reply from senior students, how do no reply, past-student experience excerpts, and excerpts accompanied by personalised advice change the course submitted?
+  \item \textbf{RQ4 (memory and reflection).} How do memory and reflection—recalling earlier assessments at the point of decision and scheduled private review—together with relayed first-hand experiences shape the way information enters the final decision?
+\end{itemize}
+\begin{itemize}
+  \item \textbf{TQ1 (architecture).} How can a multi-agent architecture combine event scheduling, individual memory, reflection and LLM inference so that information exposure is controlled and every decision is traceable to its evidence?
+  \item \textbf{TQ2 (validity and grounding of LLM decisions).} How reliably do LLM agents produce valid, evidence-grounded actions and belief updates under schema-constrained decoding, response validation and an evidence gate?
+  \item \textbf{TQ3 (reproducibility and performance).} Is the simulation reproducible and consistent across cohorts and conditions, and what does it cost in model calls, tokens, latency and run time?
+\end{itemize}
+
+Six objectives follow: \textbf{(O1)} derive two cohorts from questionnaire data; \textbf{(O2)} design and implement an event-driven multi-agent environment that records what each agent sees, reads, believes, cites and submits; \textbf{(O3)} run the paired experiments and component analyses; \textbf{(O4)} analyse outcomes and processes at the level of individual students; \textbf{(O5)} derive guidance on course information and advising for teaching staff and XJTLU; and \textbf{(O6)} evaluate the framework against requirements with measurable criteria, using ablations and offline replay as baselines.
 
 \section{Approach}
-Summarise the approach taken and why it is appropriate.
+
+The approach combines a questionnaire with a paired simulation design (Figure 1). Questionnaire aggregates on priorities, sources, trust, sharing and GPA concerns were converted into the profiles of two cohorts by largest-remainder allocation with a fixed seed. Each student is an LLM agent (Qwen3-14B-AWQ served by vLLM \cite{qwen,kwon}) with a \textbf{profile–memory–reflection–communication–decision} architecture (Section 4.2.3) that sees only its own context. A discrete-event scheduler advances time from Day 0 to Day 5, offers legal actions and stores every event, model call and state snapshot; students appraise what they read claim by claim and cite the sources behind their choice.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{flow_framework}
+  \caption{Research framework: from questionnaire to paired simulation experiments and analysis.}
+  \label{fig:1}
+\end{figure}
+
+Each cohort runs in a natural condition and, from the same opening snapshot, in an independent condition without peer exchange. From the natural pre-submission state, twelve randomly drawn students receive three senior-reply arms—no reply, excerpts, excerpts with personalised advice—and component analyses remove one process element at a time. Every comparison is therefore paired.
 
 \section{Contribution and outcomes}
-State what the project contributes. Be precise and do not overclaim.
 
-\section{Outline of the \thesistype}
-One short paragraph describing each remaining chapter.
+The dissertation makes five contributions:
+\begin{itemize}
+  \item \textbf{A traceable simulation framework} that separates delivery, reading, appraisal, private review, submission and cited evidence, so that ``arrived'', ``read'', ``revised a judgement'' and ``chose differently'' are distinct, timestamped observations.
+  \item \textbf{A survey-grounded cohort design} in which Year 2 and Year 3 differ in their share of GPA-first students (18 and 21 of 30) while courses, network and model are held constant.
+  \item \textbf{A technical design and evaluation}: a scheduler-controlled architecture with structured memory, evidence-gated belief updating and schema-validated decisions, specified through data structures and algorithms and evaluated on seven full runs (3,875 model calls, 8.3 million tokens).
+  \item \textbf{Process evidence} on which sources students consult, how they appraise claims, what they cite and which questions remain open when they commit.
+  \item \textbf{Practical guidance for teaching staff and XJTLU} on the information students seek—workload, its timing and the predictability of marking—and on the timing and reach of advising.
+\end{itemize}
+
+The outcomes are the simulation software and stored runs, result tables and figures for both cohorts, and a trace viewer for inspecting any student’s decision path.
+
+\section{Outline of the thesis}
+
+Chapter 2 reviews the literature and identifies the research gap. Chapter 3 presents the methodology, Chapter 4 the requirements, architecture, data structures, algorithms and implementation, and Chapter 5 the technical evaluation and the results for both cohorts. Chapter 6 discusses the findings and their implications, and Chapter 7 answers the research questions and proposes future work.
 
 \chapter{Literature Review}
 
+This chapter reviews research on course choice, information and expectations, peer influence, advice, and agent-based and LLM-based simulation, followed by the technical foundations of LLM agents, and then identifies the research gap.
+
 \section{Related work}
-Synthesise the literature thematically. Do not list papers one by one --- group
-them by idea, compare them and evaluate them. Every claim taken from a source
-must be cited, for example \citep{ref2024example}.
+
+\subsection{How students choose courses}
+
+Elective choice has been studied mainly through surveys and choice experiments. Ting and Lee found that students weigh the perceived usefulness of an elective for their career, their interest in the subject, the expected difficulty and the lecturer, and that these considerations are combined differently by different students \cite{ting}. Babad and Tayeb showed experimentally that students attend selectively to the course information made available to them and give considerable weight to expected grades and workload \cite{babad}. Economic studies of major choice reach a complementary conclusion: expected earnings matter, but tastes and beliefs about one’s own ability and grades explain much of the variation \cite{arcidiacono,wiswall}. Across these studies, choice is a trade-off among several attributes rather than the maximisation of a single one, and the weights placed on grades and workload differ between students. This is consistent with the questionnaire conducted for this project, in which difficulty, career relevance, interest and expected grades were the most frequently selected factors.
+
+\subsection{Information, uncertainty and expectations}
+
+Course choices are made under uncertainty: workload, teaching quality and grading practices are only partly known in advance. Classic work on bounded rationality and decision heuristics describes how decision-makers simplify such problems by satisficing, relying on salient cues and adapting their strategy to the effort required \cite{simon,payne,tversky}. Information experiments show that students update their beliefs about majors when given new information, and that these updates in turn change intended choices \cite{wiswall,zafar}. Two implications follow. First, what a student knows at the moment of choice matters, so the timing of information relative to commitment must be measured. Second, belief revision and choice change are distinct: a student may revise a belief about one attribute without changing the ranking of options.
+
+\subsection{Peer influence and social networks}
+
+Students rarely decide alone. The peer-effects literature documents that classmates and roommates influence academic outcomes and choices \cite{sacerdote,degiorgi}, but identification is difficult because of selection into peer groups and the ``reflection problem''—the difficulty of separating the influence of a group on an individual from shared characteristics and environment \cite{manski}. Network research adds that information often travels through weak ties, which connect otherwise separate groups \cite{granovetter}. For course choice, the questionnaire indicates that most students consult between one and five peers, share course information mainly with close friends, and regard senior students’ first-hand examples as the source most likely to make them reconsider. Field data, however, rarely reveal which messages a student actually read or how they interpreted them.
+
+\subsection{Advice, feedback and source credibility}
+
+Whether information changes a decision depends on its source and form as well as its content. The elaboration likelihood model distinguishes persuasion that follows careful processing of arguments from persuasion based on peripheral cues such as source credibility \cite{petty}. In education, feedback is most effective when it is specific and linked to the learner’s goals \cite{hattie}. Course recommender systems have been proposed to match students with courses using past enrolment and performance data \cite{omahony}, but they typically optimise a prediction rather than explain how a student weighs competing considerations. This literature suggests that personalised, goal-linked advice may influence choices more than generic information—a hypothesis that is difficult to test with observational data.
+
+\subsection{Agent-based and LLM-based simulation of human behaviour}
+
+Agent-based modelling simulates individuals following explicit rules and observes the aggregate patterns that emerge \cite{epstein,bonabeau}. Its strength is control and transparency; its weakness, for decisions that depend on interpreting natural-language information, is that behaviour must be reduced to hand-written rules. LLM-based agents relax this constraint. Generative agents that store experiences in a memory stream, retrieve them by relevance and periodically synthesise them into higher-level reflections produce believable individual and social behaviour \cite{park2023}, and verbal self-reflection kept in memory improves agents’ subsequent decisions \cite{shinn}; LLMs conditioned on demographic backstories reproduce response distributions of human sub-populations \cite{argyle}; and LLM ``subjects'' replicate classic experiments in economics and psychology \cite{aher,horton}. Networks of LLM agents have been used to simulate information diffusion and opinion dynamics \cite{gao,chuang}, and surveys map the rapidly growing design space of LLM agents \cite{wang}. At the same time, LLM simulations may reflect particular viewpoints and should complement rather than replace human data \cite{dillion,santurkar}; the ODD protocol was proposed to make agent-based models describable and reproducible \cite{grimm}, an aim this work adopts for an LLM-based model.
+
+\subsection{Technical foundations: agent memory, reflection and structured generation}
+
+Language-agent frameworks such as CoALA organise generative-agent designs into working, episodic and semantic memory, retrieval, reasoning and action modules \cite{sumers,wang,zhangmem}. Park et al. retrieve memories by recency, importance and relevance and synthesise them into reflections \cite{park2023}, and Reflexion stores verbal self-reflection to improve later decisions \cite{shinn}. These architectures produce believable behaviour but usually keep memories and actions as free text, which makes it hard to verify what an agent knew when it acted.
+
+Constrained decoding restricts output to a grammar or JSON schema and guarantees syntactic validity \cite{willard}; serving systems such as vLLM run open-weights models efficiently \cite{kwon}, and AWQ quantisation fits a 14-billion-parameter model on one consumer GPU \cite{awq}. Pinned open weights, deterministic decoding and stored prompts and responses together allow a simulation to be replayed exactly.
 
 \section{Critical analysis and research gap}
-Identify the unresolved challenge and the gap that your project addresses. This
-section must lead directly to your research question.
 
-\chapter{Research Methodology}
-
-\section{Research design}
-Describe the overall design of the study.
-
-\section{Methods and justification}
-Describe each method and justify why it was chosen over the alternatives.
-
-\section{Ethical, legal and risk considerations}
-Report the ethical approval obtained, and how legal, professional and risk
-issues were handled.
-
-\section{Feasibility and limitations}
-Assess the feasibility of the approach within the time and resources available,
-and state the limitations of the method.
-
-\chapter{Design and Implementation}
-% Rename this chapter where the research output is not an implemented artefact
-% --- for example "Model Development", "Study Design and Execution" or
-% "Review Protocol and Method".
-
-\section{Requirements and design goals}
-State the user requirements and the design goals against which the work will be
-evaluated.
-
-\section{Design}
-Present and justify the design. Use diagrams, for example as shown in
-Figure~\ref{fig:example}.
-
-\section{Implementation}
-Describe what was built, or how the study was carried out. Include enough
-detail for the work to be reproducible.
-
-\section{Project management and adaptation}
-Describe how the project was managed, what changed during the project, and why.
-
-\chapter{Evaluation and Results}
-
-\section{Evaluation approach and baselines}
-State how the work was evaluated, and against which baselines, benchmarks or
-comparison points.
-
-\section{Results}
-Present the results. Table~\ref{tab:example} shows an example of the required
-table formatting; refer to every table and figure in the text.
-
-\begin{table}[htbp]
-  \centering
-  \caption{An example table caption, placed above the table.}
-  \label{tab:example}
-  \begin{tabular}{@{}lll@{}}
+Table 1 compares the main methods used in the literature against four requirements of the present research question: observing the decision process, comparing the same student under different conditions, representing information as natural-language content that must be interpreted, and grounding the population in data about real students.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Comparison of methods for studying course choice and peer influence}
+  \label{tab:1}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.242\linewidth}>{\raggedright\arraybackslash}p{0.147\linewidth}>{\raggedright\arraybackslash}p{0.147\linewidth}>{\raggedright\arraybackslash}p{0.147\linewidth}>{\raggedright\arraybackslash}p{0.147\linewidth}@{}}
     \toprule
-    Condition & Value & Notes \\
+    \textbf{Approach} & \textbf{Process observable} & \textbf{Same-student counterfactual} & \textbf{Natural-language information} & \textbf{Grounded in student data} \\
     \midrule
-    Baseline  & 0.71  & Default configuration \\
-    Proposed  & 0.89  & Statistically significant ($p < 0.01$) \\
+    Surveys and interviews \cite{ting} & Self-reported, retrospective & No & Yes (reported) & Yes \\
+    Choice and information experiments \cite{babad,wiswall} & Partly (stated beliefs) & Partly (before/after) & Limited, fixed stimuli & Yes \\
+    Observational peer-effects studies \cite{sacerdote,degiorgi} & No & No & No & Yes \\
+    Rule-based agent-based models \cite{epstein,bonabeau} & Yes & Yes & No & Sometimes \\
+    LLM agent simulations \cite{park2023,gao,chuang} & Yes & Possible & Yes & Rarely \\
+    This study & Yes, event-level & Yes, paired runs & Yes, with cited evidence & Yes, survey marginals \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
+Table 2 compares the same approaches from the technical side, against the five technical problems identified in Section 1.2.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Comparison of simulation approaches against the technical requirements}
+  \label{tab:2}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.207\linewidth}>{\raggedright\arraybackslash}p{0.128\linewidth}>{\raggedright\arraybackslash}p{0.128\linewidth}>{\raggedright\arraybackslash}p{0.109\linewidth}>{\raggedright\arraybackslash}p{0.128\linewidth}>{\raggedright\arraybackslash}p{0.099\linewidth}@{}}
+    \toprule
+    \textbf{Approach} & \textbf{Natural-language interaction} & \textbf{Individual memory} & \textbf{Controlled exposure} & \textbf{Traceable decisions} & \textbf{Reproducible} \\
+    \midrule
+    Rule-based agent-based models \cite{epstein,macal} & No & Numeric state & Yes & Yes (rules) & Yes \\
+    Generative agents \cite{park2023} & Yes & Memory stream & Partial & Partial (free text) & Limited \\
+    LLM social-network simulation \cite{gao,chuang} & Yes & Limited & Partial & Limited & Limited \\
+    LLM survey/experiment replication \cite{argyle,aher} & Single prompts & None & Yes & Partial & Depends on model \\
+    This framework & Yes, with delivery/read separation & Structured read, belief and working memory & Scheduler-controlled & Evidence-cited, schema-validated & Exact replay \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Three gaps emerge. \textbf{First}, empirical studies show which attributes students value but not how a particular piece of information enters a particular decision. \textbf{Second}, peer and advice effects are confounded with selection in observational data, and information experiments use fixed stimuli rather than conversational information. \textbf{Third}, LLM social simulations have seldom been grounded in survey data on a specific decision or compared the same agents under controlled information conditions.
+
+A \textbf{fourth}, technical gap follows from Table 2: memory and actions are kept as free text, delivery is rarely separated from reading, exposure is rarely controlled tightly enough for paired experiments, and reproducibility and cost are seldom evaluated. This study addresses these gaps with a survey-grounded, event-level and replayable simulation in which every comparison is paired, leading to the research questions of Section 1.3.
+
+\chapter{Research Methodology}
+
+\section{Research design}
+
+The study follows a two-phase design. \textbf{Phase 1} is a cross-sectional questionnaire that establishes what students value, whom they consult and trust, how they share information and how their priorities vary by year. \textbf{Phase 2} is a computational experiment in which synthetic cohorts informed by Phase 1 are simulated under controlled conditions. The experiment uses a \textbf{paired (within-subject) design}: the unit of comparison is the same synthetic student under two or more conditions, with profile, contact network, course materials, schedule and random seed held constant. This removes between-student differences, the principal obstacle to identifying peer and advice effects in field data \cite{manski}.
+
+Four factors are manipulated (Table 3). In addition, the framework itself is evaluated technically (Section 3.2.6), with the independent and component runs serving as ablation baselines and offline replay as the reproducibility baseline.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Experimental factors and conditions}
+  \label{tab:3}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.166\linewidth}>{\raggedright\arraybackslash}p{0.344\linewidth}>{\raggedright\arraybackslash}p{0.277\linewidth}>{\raggedright\arraybackslash}p{0.072\linewidth}@{}}
+    \toprule
+    \textbf{Factor} & \textbf{Levels} & \textbf{Held constant} & \textbf{RQ} \\
+    \midrule
+    Communication & Natural (peer exchange available) vs independent (peer exchange disabled after the opening) & Private opening, profiles, contacts, handbook, schedule, deadline & RQ1 \\
+    Year of study & Year 2 cohort (18 GPA-first) vs Year 3 cohort (21 GPA-first) & Courses, estimated-mark baselines, network, model, seed & RQ2 \\
+    Senior-reply content & No reply vs past-student excerpts vs excerpts + personalised advice, for 12 randomly drawn students & Pre-submission state, the student’s question, excerpts & RQ3 \\
+    Memory and reflection & Full model vs A1 (scheduled review replaced by an ordinary opportunity) vs A2 (no recall of earlier appraisals at decision time) & Opening snapshot and all other settings & RQ4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+For each cohort the design yields a natural run, an independent run, a senior-reply run (three arms for each of the 30 students, 12 of whom can receive replies) and two component runs, with the recall component examined on the Year 3 cohort (Section 5.3.10).
+
+\section{Methods and justification}
+
+\subsection{Questionnaire}
+
+An online questionnaire collected 74 complete responses; most respondents were XJTLU students. It covered year and major (Q1–Q2), academic goals (Q3), past experience of choosing electives (Q4), the four most important factors in elective choice (Q5), six trade-off statements on five-point agreement scales (Q6), information channels (Q7), trust in sources (Q8), the number of people consulted (Q9), sharing behaviour (Q10), the source that would most likely prompt reconsideration (Q11) and first-week reconsideration triggers (Q12). A ranking task (Q13–Q16) asked respondents to rank three electives, read the same six peer comments and rank again with reasons; 70 responses provided valid paired rankings. Each item was analysed with its own valid denominator.
+
+A questionnaire was chosen over interviews because the simulation requires population-level distributions of categorical attributes—how many students consult one to two peers, how many share mainly with close friends—rather than in-depth accounts of a few students. Table 4 and Figures 2–3 summarise the findings used in the design.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Questionnaire findings used in the simulation design (n = 74 unless stated)}
+  \label{tab:4}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.195\linewidth}>{\raggedright\arraybackslash}p{0.419\linewidth}>{\raggedright\arraybackslash}p{0.276\linewidth}@{}}
+    \toprule
+    \textbf{Item} & \textbf{Finding} & \textbf{Use in the simulation} \\
+    \midrule
+    Q3 Goals (n = 73) & 43 chose ``maintain a high GPA for postgraduate application''; 34 career skills; 20 interest & Goal statements in profiles \\
+    Q4 Past choices & 36 had changed a choice after new information; 31 reconsidered but kept it & Prior-experience field \\
+    Q5 Factors (up to 4) & Difficulty 48, career relevance 46, interest 44, expected grades 40, assessment format 25 & Seven decision weights; course attributes \\
+    Q6 GPA trade-off & 52 agree (Year 2: 9/15; Year 3: 15/21) & GPA-first share per cohort \\
+    Q7 Channels & Official descriptions 50, past students 47, grade distributions 46 & Handbook, peer messages, senior replies \\
+    Q8 Trust & Grade distributions 65, first-class experience 62, past students 60 trusted & Source-trust profile field \\
+    Q9 People consulted & 0: 5; 1–2: 27; 3–5: 35; 6–10: 5; >10: 2 & Size of contact lists \\
+    Q10 Sharing & 48 share mainly with close friends; 13 only when asked; 10 rarely share; 3 proactively & Sharing style \\
+    Q11 Reconsideration source & 39 named senior students’ first-hand examples & Relayed experiences; senior replies \\
+    Q12 First-week triggers (n = 50) & Unexpected difficulty or workload 39; teaching or assessment not as expected 33 & Topics of questions and concerns \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\begin{figure}[!htbp]
   \centering
-  % \includegraphics[width=0.8\textwidth]{your-figure}
-  \fbox{\parbox[c][4cm][c]{0.8\textwidth}{\centering Insert your figure here}}
-  \caption{An example figure caption, placed below the figure.}
-  \label{fig:example}
+  \includegraphics[width=1.00\textwidth]{survey_factors}
+  \caption{Questionnaire: most important factors in elective choice (Q5) and information channels used (Q7).}
+  \label{fig:2}
+\end{figure}
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{survey_trust_gpa}
+  \caption{Questionnaire: sources trusted (Q8) and agreement that a more secure grade should be prioritised when GPA matters, by year (Q6).}
+  \label{fig:3}
 \end{figure}
 
+\textbf{A closer look at Q6: the GPA trade-off.} Q6 asked respondents to rate six trade-off statements. The statement ``When GPA matters for postgraduate applications, I prioritise a course with a more secure grade, even if another is more interesting or easier'' drew the strongest agreement: 52 of 74 respondents agreed, 19 were unsure and 3 disagreed (Figure 4, left). Agreement rose with year of study—9 of 15 Year 2 respondents (60\%) against 15 of 21 Year 3 respondents (71\%)—and was consistent with stated goals: of the 43 respondents who named ``maintaining a high GPA for postgraduate application'' as a main goal in Q3, 31 agreed.
+
+This item fixed the central difference between the two cohorts. Converting the year-specific shares to 30 students gives 18 GPA-first students in Year 2 and 21 in Year 3. Because 23 respondents also agreed that they would take a very interesting course even with an expected mark about five points lower, six students in each cohort were kept interest-led rather than assigning GPA priority to everyone.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{survey_q6}
+  \caption{Q6 GPA trade-off: full response distribution (left) and agreement by year and by goal (right).}
+  \label{fig:4}
+\end{figure}
+
+\textbf{A closer look at Q11: which source prompts reconsideration.} Q11 asked: ``Suppose you planned to take a course and then heard that its actual workload is much heavier than expected. Which situation would most likely make you reconsider?'' A first-hand example from a senior student who had taken the course was chosen by 39 of 74 respondents—three times as many as a close friend’s own judgment (13) or several same-year classmates saying the same (11); 11 said such comments would not usually affect their choice (Figure 5, left). Of the 48 respondents who share mainly with close friends (Q10), 27 still named the senior’s example as most persuasive, and 40 of the 47 who consult past students (Q7) trust their evaluations (Q8).
+
+The ranking task shows the same pattern in respondents’ own reasoning (Figure 5, right). Before reading the six peer comments, reasons for the initial ranking mentioned assessment format (66\% of interpretable reasons) and grades (32\%), the attributes visible in course descriptions; workload and teaching were rarely mentioned (9\% and 3\%). After reading the comments, workload and time (28\%) and teaching (27\%) became prominent. Peer accounts directed attention to exactly what descriptions leave out. In the simulation, this finding motivated three design elements: relayed first-hand experiences that twelve students per cohort can share, a senior-reply stage, and an evidence classification that separates first-hand or relayed experience from questions and statements of intention.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{survey_q11}
+  \caption{Q11 sources most likely to prompt reconsideration (left) and themes in ranking-task reasons before and after reading peer comments (right).}
+  \label{fig:5}
+\end{figure}
+
+\subsection{Synthetic cohorts}
+
+Survey aggregates were converted into 30 synthetic profiles per cohort by multiplying each category share by 30, allocating integer parts and assigning the remaining places by largest remainder. A fixed seed (42) assigned categories to student identifiers (S01–S30) and sampled directed contacts within each discussion-size band. Each profile contains a goal, interests and career themes, major and completed courses, weekly free hours and unavailable time slots, seven decision weights (interest, career, teaching, workload, grade, assessment, teamwork), grade-risk sensitivity, self-efficacy, openness to evidence, peer-influence sensitivity, a decision style, trust in seven source types and a sharing style.
+
+Six students in each cohort are interest-led; the other 24 face practical trade-offs. Following Q6, GPA-first students are drawn from these 24: \textbf{18 in the Year 2 cohort} (9/15 × 30) and \textbf{21 in the Year 3 cohort} (15/21 × 30). A GPA-first student’s goal reads ``Protect my GPA for applications. I usually give a credible difference in expected marks more weight than topic or assessment preferences,'' with a grade weight between 0.85 and 0.99. Every student holds a personal estimated mark for each course, drawn around course baselines (Data Practice 68, Software Design 77, Intelligent Systems 62, Interaction Research 71, ±4). The two cohorts share the network, the courses and the estimated marks, so they differ only in academic year and in the GPA-first assignment.
+
+Table 5 summarises the composition of the two cohorts.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Composition of the two synthetic cohorts}
+  \label{tab:5}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.468\linewidth}>{\raggedright\arraybackslash}p{0.211\linewidth}>{\raggedright\arraybackslash}p{0.211\linewidth}@{}}
+    \toprule
+    \textbf{Attribute} & \textbf{Year 2 cohort} & \textbf{Year 3 cohort} \\
+    \midrule
+    Students & 30 & 30 \\
+    Interest-led students & 6 & 6 \\
+    GPA-first students & 18 & 21 \\
+    Other practical priorities (feedback timing, avoiding group work, evening time, predictable grading) & 6 & 3 \\
+    Directed contact ties (close friend / classmate / weak tie) & 100 (35 / 33 / 32) & 100 (35 / 33 / 32) \\
+    Students holding a relayed first-hand experience & 12 & 12 \\
+    Course with highest estimated mark & Software Design for 28 of 30 & Software Design for 28 of 30 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Agent model and environment}
+
+Each student is played by Qwen3-14B-AWQ \cite{qwen}, quantised with AWQ \cite{awq} and served with vLLM \cite{kwon} at temperature 0 with an 8,192-token context. At each decision point the model receives only the information available to that student and must answer in a JSON schema restricted to the legal actions, while time, access and the registration rules are enforced by a Python scheduler. The agent architecture is described in Section 4.2.3.
+
+\subsection{Why an LLM-based multi-agent approach}
+
+Three alternatives were considered. A \textbf{survey or field study} cannot place the same student in different information conditions or record what they read. A \textbf{conventional agent-based model} offers control and speed \cite{macal} but must encode information as numeric signals and its interpretation as rules, whereas the research question concerns how students interpret natural-language claims whose meaning depends on their goals. An \textbf{LLM-based multi-agent system} lets each agent appraise messages in the light of its own profile while the surrounding system keeps the experimental control of an agent-based model \cite{park2023,sumers}. The LLM is therefore used only for judgements that require language understanding; time, access, eligibility and memory are handled by deterministic code.
+
+The model had to have pinnable open weights, a research licence, reliable instruction following and structured output, and fit on the available 24 GiB RTX 3090 GPUs with adequate throughput. Commercial APIs were excluded because versions change without notice and outputs cannot be replayed; larger open models exceed one GPU, and much smaller ones follow complex schemas less reliably. Qwen3-14B \cite{qwen} with AWQ \cite{awq} fits on one RTX 3090, is Apache-2.0 licensed and is supported by vLLM \cite{kwon}, which provides guided JSON decoding \cite{willard} and batching. Its ``thinking'' mode was disabled and decoding was deterministic.
+
+\subsection{Design rationale for memory, belief updating, interaction and scheduling}
+
+\textbf{Memory.} Following the distinction between working, episodic and semantic memory in language-agent architectures \cite{sumers,zhangmem}, each agent keeps a profile (stable traits), a read memory (episodic: only items actually opened), an assessment memory (semantic: course-by-dimension judgements with the quote that justified them) and a working memory (current comparison, open questions, latest review). Unlike a free-text memory stream \cite{park2023}, these structures can be queried and audited, and they keep the visible context within 8,192 tokens.
+
+\textbf{Belief updating.} Agents appraise each read item claim by claim, citing sentence identifiers; an evidence gate admits an update only if the cited sentence’s type, course and dimension match the update. This operationalises source-sensitive belief revision \cite{petty} while preventing unsupported updates—the main risk of LLM-generated reasoning \cite{santurkar}.
+
+\textbf{Reflection.} Two mechanisms implement reflection: recall of the agent’s own assessments at every decision, and scheduled private reviews in which the agent re-reads its opening, previous review and read material, in the spirit of reflective generative agents \cite{park2023,shinn}. Both can be ablated independently.
+
+\textbf{Interaction and scheduling.} A discrete-event scheduler with a minute-level priority queue governs when each agent acts, separates delivery from reading and enforces the window \cite{macal}; equal-time events of different agents are batched, but no agent has two events in flight.
+
+\subsection{Measures and technical metrics}
+
+Outcome and process measures are defined in Table 6. Process events are classified as before or after each student’s own submission, so that only information available while the choice was open counts towards the decision.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Outcome and process measures}
+  \label{tab:6}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.237\linewidth}>{\raggedright\arraybackslash}p{0.683\linewidth}@{}}
+    \toprule
+    \textbf{Measure} & \textbf{Definition} \\
+    \midrule
+    Submitted course & The course in the student’s first (locking) submission \\
+    Deviation from opening & Submitted course differs from the private-opening first choice \\
+    Paired difference & The same student submits different courses in two conditions \\
+    New switch & Keeps the opening choice in the baseline arm but submits another course in the treatment arm \\
+    Submission day & Day of the locking submission (Day 2–5) \\
+    Exposure & Peer messages read, handbook entries consulted and messages sent before submission \\
+    Appraisal & Claims appraised, by stance and evidence type; claims that changed a belief \\
+    Cited evidence & Read sources (0–4) the student cites when submitting \\
+    Unresolved question & Important question the student reports as still open after submitting \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The framework is evaluated with the technical metrics in Table 7, derived from the non-functional requirements of Section 4.1.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Technical evaluation metrics}
+  \label{tab:7}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.183\linewidth}>{\raggedright\arraybackslash}p{0.468\linewidth}>{\raggedright\arraybackslash}p{0.240\linewidth}@{}}
+    \toprule
+    \textbf{Metric} & \textbf{Definition} & \textbf{Source} \\
+    \midrule
+    Schema validity & Share of model responses that parse and satisfy the action schema & calls table, validator events \\
+    Recovery rate & Share of rejected responses recovered by the single retry & validation\_failed and retry events \\
+    Claim pass rate & Share of appraised claims passing evidence-ID and evidence-gate checks & appraisal analysis \\
+    Invalid updates & Belief updates violating type, course or dimension rules & quality report \\
+    Isolation & Peer messages and peer-sourced memory items in runs where communication is disabled & queue, snapshots \\
+    Replay fidelity & Whether offline re-execution from stored responses reproduces events and states & replay verifier \\
+    Cost & Events, model calls, tokens, latency (p50/p95) and wall-clock time & calls table, Slurm records \\
+    Mechanism effect & Paired differences in final course and timing between full model and ablation & paired runs \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Analysis}
+
+All comparisons are paired by student identifier. For binary outcomes under two conditions, the exact McNemar test \cite{mcnemar} is applied to the discordant pairs. Because every agent shares one network and one seed, p-values describe how one-sided the paired changes are rather than licensing generalisation to a population. Counts are reported with their denominators. Quantitative patterns are complemented by close reading of individual traces—the messages a student read, its appraisals, private reviews, cited sources and stated reasons—to explain how a given count arose.
+
+\section{Ethical, legal and risk considerations}
+
+\textbf{Human participants.} Only the questionnaire involved human participants. Responses were anonymous and are used in aggregate form only. Because each profile field is allocated independently from marginal distributions, no synthetic student corresponds to a real respondent. \placeholder{Author to confirm: ethics approval status and reference number, consent wording, recruitment channel, and data storage and retention arrangements.}
+
+\textbf{Synthetic agents.} Students, courses, relayed experiences and senior replies are synthetic, and results are reported as properties of the simulated population.
+
+\textbf{Legal and licensing.} Qwen3 is released under the Apache 2.0 licence; vLLM, SQLite, Python and the analysis libraries are open-source. All inference ran on university HPC resources; no questionnaire data or prompts were sent to external services.
+
+\textbf{Risks and mitigation.} LLM agents may reproduce stereotypes or produce unsupported statements \cite{santurkar}. Outputs are schema-constrained, appraisals must cite sentences the student has read, updates are evidence-gated, and every input and output is stored for audit; over-interpretation is addressed by paired reporting, explicit denominators and Section 6.4.
+
+\section{Feasibility and limitations}
+
+\textbf{Feasibility.} The quantised model fits on one 24 GiB RTX 3090; a natural run of 30 students took about two GPU-hours, and Slurm dependencies started each stage from the verified output of the previous one.
+
+\textbf{Limitations of the method.} The design trades breadth for control: one cohort size, one network and seed, four synthetic courses and one model, and survey marginals rather than joint distributions. These limits are revisited in Sections 5.5 and 6.4.
+
+\chapter{Design and Implementation}
+
+\section{Requirements and design goals}
+
+The requirements in Table 8 derive from the research questions, from the technical problems of Section 1.2 and from the principle that every claim in the analysis must be checkable against the raw record. Functional requirements (FR) specify what the framework must do; non-functional requirements (NFR) specify measurable qualities against which it is evaluated in Section 5.2.1.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Requirements with evaluation criteria}
+  \label{tab:8}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.126\linewidth}>{\raggedright\arraybackslash}p{0.399\linewidth}>{\raggedright\arraybackslash}p{0.365\linewidth}@{}}
+    \toprule
+    \textbf{ID} & \textbf{Requirement} & \textbf{Measurable criterion} \\
+    \midrule
+    FR1 & Each agent sees only its own profile, memory, inbox previews and opened materials & No cross-agent fields in visible context; peer items absent when communication is disabled \\
+    FR2 & Sending, delivery, reading, appraisal, review and submission are separate timestamped events & Every read has a matching delivery; every appraisal a matching read \\
+    FR3 & Paired conditions start from an identical snapshot & Snapshot hashes equal before any paired run \\
+    FR4 & The scheduler enforces the window, eligibility and action budget & All submissions eligible and within Day 2–Day 5 \\
+    FR5 & Decisions cite the read sources they rely on & Cited ids ⊆ read memory \\
+    NFR1 Validity & Model responses are structurally valid & ≥ 99 \% of responses valid after one retry \\
+    NFR2 Grounding & Belief updates are supported by cited evidence & Claim pass rate ≥ 95 \%; 0 invalid updates \\
+    NFR3 Reproducibility & Runs can be re-executed exactly & Offline replay reproduces all events and states \\
+    NFR4 Efficiency & A 30-agent run completes within a single GPU job & ≤ 3 h wall-clock on one RTX 3090 \\
+    NFR5 Robustness & Every agent completes the decision & 30 / 30 submissions in every run \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Four design goals follow: \textbf{control} (the researcher, not the model, sets conditions and rules), \textbf{traceability} (every number can be traced to events), \textbf{comparability} (conditions differ in one factor at a time) and \textbf{realism within scope} (agents face the trade-offs and information sources reported by real students).
+
+\section{Design}
+
+\subsection{Architecture}
+
+The system has four layers (Figure 6): a \textbf{scenario layer} that generates the cohort and materials, a \textbf{simulation engine}, a \textbf{model layer} that serves the LLM, and a \textbf{storage and analysis layer} that writes events, calls and snapshots to SQLite for reports and the trace viewer.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{flow_architecture}
+  \caption{System architecture.}
+  \label{fig:6}
+\end{figure}
+
+Figure 7 expands the engine into its components. The \textbf{scenario builder} generates profiles, the contact network, courses and private materials from survey aggregates and the seed. The \textbf{event scheduler} holds a priority queue ordered by simulated minute and event identifier and dispatches events in batches to a worker pool. For each decision event the \textbf{context builder} assembles the agent’s visible information from the \textbf{agent state store} and attaches a JSON schema of the legal actions; the request is sent over HTTP to the \textbf{LLM inference service} (vLLM serving Qwen3-14B-AWQ with guided JSON decoding). The \textbf{response validator} checks the schema, evidence identifiers and evidence gate and either passes the response to the \textbf{state updater} or re-queues the event once with the error. The state updater applies appraisals, belief updates and submissions, emits follow-up events through the \textbf{message bus} and writes everything to the \textbf{SQLite study database}. A \textbf{replay and verification} module re-executes runs from stored responses and checks pairing hashes; the \textbf{trace viewer} reads the database for analysis.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{tech_architecture}
+  \caption{System architecture of the LLM-based multi-agent simulation framework.}
+  \label{fig:7}
+\end{figure}
+
+\subsection{Courses, registration window and network}
+
+Table 9 lists the four elective courses as they are presented to students.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Elective courses presented to students}
+  \label{tab:9}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.180\linewidth}>{\raggedright\arraybackslash}p{0.180\linewidth}>{\raggedright\arraybackslash}p{0.164\linewidth}>{\raggedright\arraybackslash}p{0.211\linewidth}>{\raggedright\arraybackslash}p{0.095\linewidth}@{}}
+    \toprule
+    \textbf{Course} & \textbf{Assessment} & \textbf{Collaboration} & \textbf{Timing / feedback} & \textbf{Mean est. mark} \\
+    \midrule
+    C01 Data Practice & Project and presentation & Individual or group project & End-of-term project; milestone comments & 68 \\
+    C02 Software Design & Three design exercises & Individual submissions & Staggered deadlines; written feedback & 77 \\
+    C03 Intelligent Systems & Lab work and written exam & Individual exam & Weekly labs, final exam; lab feedback & 62 \\
+    C04 Interaction Research & Case report and oral presentation & Individual & Later in term; report feedback & 71 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip{\footnotesize\textit{Course cards state that weekly hours, expected grades and exact dates are not available from the handbook; estimated marks are personal estimates (baseline ±4).}}
+\end{table}
+
+Software Design offers the highest estimated mark for 28 of 30 students and features individual work and staggered deadlines, which makes it attractive both to GPA-first students and to those avoiding group coordination. Its costs—debugging time and marks lost on unanticipated cases—are not in the handbook and can only be learned from people who have taken it.
+
+The registration window runs from Day 0, 09:00 to Day 5, 17:00 (Figure 8). Days 0 and 1 form a \textbf{deliberation period} in which students can read, consult, message and reflect; submission opens on Day 2 at 09:00, and a submission locks the course. A student who has not submitted by the deadline is asked to submit at 17:00 on Day 5. Each student has up to 10 regular autonomous actions; the private opening, invited replies, encounters, inbox windows and the final deadline are handled separately.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{timeline}
+  \caption{Registration timeline.}
+  \label{fig:8}
+\end{figure}
+
+Each student has between zero and twelve directed contacts, labelled close friend, classmate or weak tie (Figure 9); the 100 ties are drawn from the Q9 discussion-size bands. Students without contacts can still meet others through the student group and chance encounters, which occur between students with overlapping schedules at a baseline rate of 0.25 per student-day.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.77\textwidth]{network}
+  \caption{Contact network shared by both cohorts. Node colour shows the Year 3 GPA-first assignment; edge style shows relationship type.}
+  \label{fig:9}
+\end{figure}
+
+\subsection{Agent architecture: profile, memory, reflection, communication and decision}
+
+Each agent is organised in five components (Figure 10). The \textbf{profile} fixes who the student is—goal, seven decision weights, estimated marks, traits, source trust, sharing style and schedule—and does not change during a run. \textbf{Memory} is private to each student and holds four kinds of content (Table 10). \textbf{Reflection} is the process by which the student revisits memory and writes conclusions back into it, at four points (Table 11). \textbf{Communication} brings new material into memory, but only when the student opens it. The \textbf{decision} is made from a visible context assembled from profile and memory at that moment, and returns either the next action or a submission with a reason and cited sources.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{flow_memory}
+  \caption{Agent architecture: profile, memory, reflection, communication and decision.}
+  \label{fig:10}
+\end{figure}
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Memory components of each agent}
+  \label{tab:10}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.159\linewidth}>{\raggedright\arraybackslash}p{0.350\linewidth}>{\raggedright\arraybackslash}p{0.159\linewidth}>{\raggedright\arraybackslash}p{0.191\linewidth}@{}}
+    \toprule
+    \textbf{Component} & \textbf{Content} & \textbf{Written when} & \textbf{Used when} \\
+    \midrule
+    Background memory & Prior experience of choosing electives (changed / kept / none), private materials, contacts and relationship types & At cohort generation & Every decision \\
+    Read memory & Each opened item with full text, source type (official, peer statement, relayed, environment), sender, course and time read; unopened messages remain previews & When the student reads an item & Appraisal, private review, submission (citable evidence) \\
+    Assessment memory & Judgment of each course on each dimension (interest, career, teaching, workload, grade, assessment, team) with the quote and source that justified it & After an appraisal passes the evidence gate & Recalled at every decision before submission \\
+    Working memory & Private opening (first choice, alternative, trade-off), current comparison, open questions, course confidence, latest private review & At the opening, after appraisals and reviews & Every decision; private review \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Reflection mechanisms}
+  \label{tab:11}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.161\linewidth}>{\raggedright\arraybackslash}p{0.194\linewidth}>{\raggedright\arraybackslash}p{0.290\linewidth}>{\raggedright\arraybackslash}p{0.215\linewidth}@{}}
+    \toprule
+    \textbf{Mechanism} & \textbf{Trigger} & \textbf{What the student does} & \textbf{Effect on memory} \\
+    \midrule
+    Appraisal & Immediately after reading an item & Evaluates up to three claims: stance, cited sentences, confidence, update or maintain & Writes evidence-gated judgments to assessment memory \\
+    Recall at decision & Every opportunity, inbox window and the deadline before submission & Sees its own earlier assessments of each eligible course with their quotes and compares options against its priorities & Read-only; keeps conclusions active when choosing \\
+    Scheduled private review & A wait chosen for a personal review, after the student’s review interval & Re-reads its opening, previous review and all read material; records current leaning, reasons, open questions and confidence & Writes the review to working memory; shown at later decisions \\
+    Post-submission reflection & After the locking submission & Reports whether an important question remains unresolved & Recorded separately; does not alter the run \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Memory is selective by design: a message that arrives but is never opened cannot be cited, cannot change a belief and does not appear in a review. The distinction between delivery and reading required by FR2 is therefore a property of the agent’s own memory rather than an after-the-fact classification. Reflection, in turn, is what links memory to choice: appraisal turns a reading into a judgment, recall puts those judgments in front of the student whenever it may act, and private review lets it step back from new input and restate its position.
+
+The resulting decision cycle is shown in Figure 11.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{flow_decision_cycle}
+  \caption{Agent decision cycle.}
+  \label{fig:11}
+\end{figure}
+
+The actions available at each opportunity are listed in Table 12.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Actions available to a student}
+  \label{tab:12}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.184\linewidth}>{\raggedright\arraybackslash}p{0.517\linewidth}>{\raggedright\arraybackslash}p{0.189\linewidth}@{}}
+    \toprule
+    \textbf{Action} & \textbf{Effect} & \textbf{Available} \\
+    \midrule
+    Read & Opens a delivered message; body enters memory and triggers appraisal & Any time \\
+    Consult handbook & Reads the official entry for a course; triggers appraisal & Any time \\
+    Send / reply & Private message to a contact, post in the student group, or reply & Natural condition only \\
+    Share experience & Passes on a relayed first-hand account to a contact or the group & Natural condition, holders only \\
+    Wait / schedule review & Defers action; a private reconsideration revisits preference and earlier appraisals & Any time \\
+    Submit & Chooses an eligible course, gives a reason and cites up to four read sources; locks the course & Day 2 09:00 onwards \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Information, appraisal and evidence}
+
+Figure 12 shows the life-cycle of a message. Messages are delivered with a short preview; the body enters memory only when the student reads it. After reading, the student evaluates up to three claims, each citing one to four sentence identifiers, with a stance (accept, partly accept, uncertain, reject, not relevant to me), an action (update or maintain) and a confidence level. An \textbf{evidence gate} checks that each update matches the type of the cited sentence (for example, a stated fact, a first-hand or relayed experience, a question or an intention), the course it concerns and the dimension being updated; an uncertain stance is recorded but does not change beliefs. At submission, the student cites the read sources it relies on, and afterwards reports any important question that remains open.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{flow_message_lifecycle}
+  \caption{Life-cycle of a message from sending to citation at submission.}
+  \label{fig:12}
+\end{figure}
+
+\textbf{Relayed experiences.} Reflecting the survey finding that senior students’ first-hand examples are the source most likely to prompt reconsideration, twelve students in each cohort (the same identifiers in both) hold a short account relayed from a final-year student about one course—for example, how a design rubric rewarded explaining a rejected option, or how reconciling data from a partner added an evening of work. Holders are offered one opportunity to share it with a contact or the student group.
+
+\subsection{Experimental conditions}
+
+Figure 13 summarises the experimental design. In the \textbf{natural condition}, students may message contacts, post in the group, reply, share relayed experiences and talk during encounters. In the \textbf{independent condition}, the scheduler disables new peer exchange after the opening; students keep the handbook, waiting and private reconsideration, and face the same deadline. In the \textbf{senior-reply stage}, starting from the natural condition’s pre-submission state, every student may ask senior students a question on one or two topics (workload, assessment, teaching, fit, timing); twelve students drawn at random receive replies, and each student is run in three arms—no reply; past-student excerpts selected for the topics asked; and the same excerpts with a short personalised interpretation from a senior student. In the \textbf{component analyses}, A1 replaces scheduled private review with an ordinary action opportunity, and A2 removes the recall of earlier appraisals at decision time.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{flow_experiment}
+  \caption{Experimental design.}
+  \label{fig:13}
+\end{figure}
+
+\subsection{Decision lifecycle and data structures}
+
+Figure 14 traces one decision through the system. The scheduler pops the earliest event, the context builder assembles the agent’s visible information, the LLM returns a schema-constrained response, the validator checks it, the call is logged, and either the state is updated and follow-up events are scheduled or the event is re-queued with the error.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{tech_sequence}
+  \caption{Sequence diagram of one agent decision.}
+  \label{fig:14}
+\end{figure}
+
+Three data structures carry the simulation (Table 13). The \textbf{event queue} is a database table indexed on (done, t, id), so that the earliest pending event is retrieved in logarithmic time and ties are broken deterministically by insertion order. The \textbf{agent state} is a JSON document per agent, versioned by a snapshot after every event. The \textbf{call log} stores, for every model call, the hash of the full request, the identifiers of the items visible to the agent, the response, token usage and latency, which together make replay and audit possible.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Core data structures}
+  \label{tab:13}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.183\linewidth}>{\raggedright\arraybackslash}p{0.479\linewidth}>{\raggedright\arraybackslash}p{0.228\linewidth}@{}}
+    \toprule
+    \textbf{Structure} & \textbf{Fields} & \textbf{Purpose} \\
+    \midrule
+    Event (queue) & id, t (minute), kind, actor, payload, parent, done & Discrete-event scheduling; causal links via parent \\
+    Agent state (snapshot) & profile, beliefs[course][dimension], seen\{id: text, source, sender, course, time\}, previews, open\_questions, current\_comparison, private\_review, choice & Individual memory; versioned per event \\
+    Call log (calls) & event, context\_hash, visible ids, response, usage (tokens, finish reason, request), seconds & Replay, audit, cost measurement \\
+    Belief entry & value, source id, quote, tentative flag, update time & Traceable belief updating \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Algorithms}
+
+The core behaviour of the framework is captured by five algorithms, given in condensed pseudocode below.
+
+\textbf{Algorithm 1 — Batched discrete-event scheduling}
+\begin{lstlisting}[numbers=none]
+while pending events exist:
+    rows ← earliest pending events ordered by (t, deadline-last, id), up to 128
+    batch ← longest prefix with equal t, decision kinds and distinct actors
+    requests ← [BuildContext(e) for e in batch]            # Algorithm 2
+    responses ← parallel LLM calls (worker pool)
+    for (e, response) in batch:
+        error ← Validate(e, response)                      # Algorithm 5
+        if error: log validation_failed; re-queue e once with error
+        else: Apply(e, response)                           # Algorithms 3–4
+        save snapshot(actor, t); mark e done
+\end{lstlisting}
+
+\textbf{Algorithm 2 — Context construction (prompt building)}
+\begin{lstlisting}[numbers=none]
+ctx ← profile, goal, estimated marks, eligible courses, deadline, time remaining
+ctx.memory ← read-memory items relevant to the task (full text only if opened)
+ctx.inbox ← previews of delivered but unread messages
+if recall enabled and not submitted: ctx.my_assessed_course_attributes ← updated beliefs with quotes
+if a private review exists: ctx.own_recent_review ← latest review
+schema ← legal actions at time t (read / consult / send / share / wait / submit)
+return {system prompt, ctx as JSON, schema, temperature 0, seed}
+\end{lstlisting}
+
+\textbf{Algorithm 3 — Information propagation}
+\begin{lstlisting}[numbers=none]
+on send(sender, audience, text): for r in audience: add delivered(r, msg) at t
+on delivered(r, msg): add preview to r.previews; schedule inbox window for r
+on read(r, msg): r.seen[msg.id] ← full text; schedule appraise(r, msg)
+on share(holder): post relayed experience to group → delivered to all group members
+encounters: sampled at 0.25 per student-day for students with overlapping schedules
+\end{lstlisting}
+
+\textbf{Algorithm 4 — Appraisal and evidence-gated belief update}
+\begin{lstlisting}[numbers=none]
+claims ← LLM appraisal (≤ 3 claims, each citing 1–4 sentence ids, stance, action, confidence)
+for claim in claims:
+    if cited ids ⊄ sentences of the read item: reject claim
+    if stance ∉ {accept, partly accept} and action = update: reject claim
+    if evidence type / course / dimension do not match the update: reject claim (gate)
+    else if action = update: belief[course][dim] ← target; store quote and source
+record stance and status of every claim
+\end{lstlisting}
+
+\textbf{Algorithm 5 — Response validation and recovery}
+\begin{lstlisting}[numbers=none]
+if response does not match schema: error ← "outside available options"
+if submit and cited ids ⊄ read memory or duplicated: error ← "invalid submission citation"
+if appraisal: run Algorithm 4 checks; error if no claim adopted
+if error and first attempt: re-queue event with retry flag and error message
+if error on retry: skip the event (agent acts at its next opportunity); at the deadline mark model_failed
+\end{lstlisting}
+
+\section{Implementation}
+
+The system is implemented in Python 3.12. Table 14 lists the main components.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Main implementation components}
+  \label{tab:14}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.332\linewidth}>{\raggedright\arraybackslash}p{0.588\linewidth}@{}}
+    \toprule
+    \textbf{Component} & \textbf{Responsibility} \\
+    \midrule
+    design.py, population.py & Survey-based allocation, profiles, contact network, observer scores \\
+    year3.py (cohort settings) & Year 2 and Year 3 settings: GPA-first counts, goal text, grade weights, estimated marks \\
+    materials.py, network\_experiences.py & Course cards, handbook entries, private prior experiences, relayed experiences \\
+    model.py & Visible-context construction and schemas of legal actions \\
+    engine.py & Event queue, opportunities, encounters, sharing, deadline, snapshots \\
+    appraisal\_v2.py, evidence\_gate.py & Claim-level appraisal; evidence-ID, type, course and dimension checks \\
+    message\_submission.py, peer\_advice\_submission.py & Senior-reply stage: questions, excerpts, advice, private assessment, submission \\
+    report.py, check\_year\_outputs.py, review\_run.py & Trajectories, conversation outcomes, quality reports, paired summaries, replay checks \\
+    React front-end & Profiles, timelines, information flow and decision evolution per student \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table 15 summarises the size of the implementation; the backend is covered by 80 unit tests.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Implementation size by component}
+  \label{tab:15}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.373\linewidth}>{\raggedright\arraybackslash}p{0.345\linewidth}>{\raggedright\arraybackslash}p{0.172\linewidth}@{}}
+    \toprule
+    \textbf{Component} & \textbf{Files} & \textbf{Lines of Python} \\
+    \midrule
+    Simulation engine and scheduler & engine.py & 379 \\
+    Context construction and schemas & model.py & 374 \\
+    Appraisal protocol and evidence gate & appraisal\_v2.py, evidence\_gate.py & ≈ 300 \\
+    Population, network and materials & population.py, design.py, materials.py, … & ≈ 900 \\
+    Senior-reply stage & message\_submission.py, peer\_advice\_submission.py & 355 \\
+    Reports, quality checks and replay & report.py, review\_run.py, verify scripts & ≈ 600 \\
+    Total backend & — & ≈ 3,800 \\
+    Unit tests & tests/ & 80 test functions \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Appraisal and pairing checks.} In both natural runs all 191 (Year 2) and 220 (Year 3) appraised claims passed the evidence checks of Algorithm 4. Before any independent, senior-reply or component run, the engine verifies the code hash, model revision, pair identifier and inherited snapshot hash and stops on any mismatch.
+
+\textbf{HPC deployment.} Code was deployed with rsync over SSH; each experiment was a Slurm job requesting one RTX 3090, 48 GB of memory and a time limit. The Year 2 and Year 3 natural runs took 1 h 52 min and 2 h 9 min of wall-clock time. 
+
+\textbf{Trace viewer.} The React front-end, bundled as a static page, shows each student’s profile, an event timeline, conversations grouped by thread with read receipts, and the evolution of the private leaning; any appraisal can be opened to show the cited sentences. Figures 15 and 16 show the main views.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{placeholder_1}
+  \caption{Trace viewer: student profile and event timeline. \placeholder{Screenshot to be inserted.}}
+  \label{fig:15}
+\end{figure}
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{placeholder_2}
+  \caption{Trace viewer: information-flow view with conversation threads and read receipts. \placeholder{Screenshot to be inserted.}}
+  \label{fig:16}
+\end{figure}
+
+\section{Project management and adaptation}
+
+The project was managed iteratively in five phases (Figure 17): questionnaire design and analysis; design of the cohorts and environment; implementation of the engine and agents; formal HPC runs; and analysis and writing. Source code was kept under Git, and each formal run recorded its code revision, model revision and configuration in a manifest stored with its database.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{gantt}
+  \caption{Project plan by phase. \placeholder{Author to adjust the week numbers to the actual schedule.}}
+  \label{fig:17}
+\end{figure}
+
+The main adaptation followed the oral presentation, which identified the year comparison and the importance of predictable grades as the most valuable directions. The design was extended with separate cohorts whose GPA-first shares come from the questionnaire, personal estimated marks, shareable relayed experiences, citation of evidence at submission and a senior-reply stage limited to twelve replies per cohort.
+
+Risks were tracked throughout the project; Table 16 lists the main risks and their mitigation.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Risk management}
+  \label{tab:16}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.326\linewidth}>{\raggedright\arraybackslash}p{0.594\linewidth}@{}}
+    \toprule
+    \textbf{Risk} & \textbf{Mitigation} \\
+    \midrule
+    GPU queue delays & Two RTX 3090 partitions; Slurm dependencies chain stages automatically \\
+    Long-running jobs interrupted & Every event stored; analysis can proceed from intermediate databases \\
+    Compared runs not sharing a starting point & Hash-based pairing checks before every dependent run \\
+    Unsupported model statements & Schema-constrained outputs, cited evidence and the evidence gate \\
+    Schedule pressure near submission & Analysis scripts regenerate all tables and figures from the stored runs \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\chapter{Evaluation and Results}
+
+\section{Evaluation approach and baselines}
+
+Each research question is evaluated against an explicit, paired baseline (Table 17). All runs use the same 30 student identifiers, model revision, temperature and seed. Unless stated otherwise, process events are counted only if they occurred before the student’s own submission.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Evaluation questions, baselines and measures}
+  \label{tab:17}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.067\linewidth}>{\raggedright\arraybackslash}p{0.189\linewidth}>{\raggedright\arraybackslash}p{0.255\linewidth}>{\raggedright\arraybackslash}p{0.350\linewidth}@{}}
+    \toprule
+    \textbf{RQ} & \textbf{Treatment} & \textbf{Baseline} & \textbf{Primary measures} \\
+    \midrule
+    RQ1 & Natural condition & Independent condition of the same cohort & Paired difference in final course; deviation from opening; submission day; exposure \\
+    RQ2 & Year 3 cohort & Year 2 cohort & Openings; communication; timing; final choices; behaviour of GPA-first students \\
+    RQ3 & Excerpts; excerpts + advice & No reply (same student, same state) & New switches among the 12 recipients; unresolved questions \\
+    RQ4 & Full process & A1 (no scheduled review); A2 (no appraisal recall) & Paired differences in final course and timing; appraisal and citation patterns \\
+    TQ1–3 & Full framework, all runs & Requirement criteria; ablations; offline replay & Validity, grounding, isolation, replay, tokens, latency, run time \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+A distinction runs through all results. \textbf{Deviation from opening} compares a submission with the student’s own first choice; \textbf{paired difference} compares two conditions. A student who switches in both conditions deviates from the opening but shows no paired difference, so the switch reflects the student’s own reconsideration rather than the manipulated factor.
+
+\section{Technical evaluation}
+
+Before the application results, the framework is evaluated against the requirements of Section 4.1 using the metrics of Table 7. The seven full runs comprise 3,875 model calls and 8.3 million tokens.
+
+\subsection{Requirement verification}
+
+Table 18 reports each requirement against its criterion across the seven full runs.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Requirement verification}
+  \label{tab:18}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.192\linewidth}>{\raggedright\arraybackslash}p{0.226\linewidth}>{\raggedright\arraybackslash}p{0.373\linewidth}>{\raggedright\arraybackslash}p{0.068\linewidth}@{}}
+    \toprule
+    \textbf{Requirement} & \textbf{Criterion} & \textbf{Result} & \textbf{Met} \\
+    \midrule
+    FR1 Private visibility & No peer items when communication disabled & Independent runs: 0 student messages; read memory 2.9 / 2.7 items (handbook and private only) & Yes \\
+    FR2 Separate events & Reads follow deliveries; appraisals follow reads & All reads and appraisals linked to parent events & Yes \\
+    FR3 Identical snapshots & Hash equality before paired runs & All paired runs started after hash verification & Yes \\
+    FR4 Rules enforced & Eligible submissions within window & All submissions eligible, Day 2–Day 5 & Yes \\
+    FR5 Cited sources & Cited ids ⊆ read memory & All submission citations validated; 26–29 students per run cited ≥ 1 source & Yes \\
+    NFR1 Validity & ≥ 99 \% valid after retry & 3835 of 3875 responses valid on first attempt; see Table 19 & Yes \\
+    NFR2 Grounding & Claim pass ≥ 95 \%; 0 invalid updates & Claim pass rate 100 \% in all runs; 0 invalid updates & Yes \\
+    NFR3 Reproducibility & Replay reproduces events and states & Offline replay passed for every accepted run & Yes \\
+    NFR4 Efficiency & ≤ 3 h per 30-agent run & Natural runs 1 h 52 min and 2 h 9 min & Yes \\
+    NFR5 Robustness & 30 / 30 submissions & 30 / 30 in every accepted run & Yes \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Validity and grounding of LLM decisions}
+
+Table 19 reports response validity and evidence grounding per run. Guided JSON decoding made every response parseable: all 3,875 responses terminated normally and none was truncated. Semantic validation rejected few responses: none in the Year 2 runs and the Year 3 independent run, and 8–16 in the other Year 3 runs (16 of 733 calls, 2.2 \%, in the Year 3 natural run). All rejections were decision responses that selected an action not offered at that moment; they came from two or three agents per run, and about half were recovered by the retry. When a retry also failed, the event was skipped and the agent acted at its next opportunity, so every agent still submitted. Appraisals passed the evidence checks in every case: 191 and 220 claims in the natural runs, with no invalid belief update.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Validity and grounding by run}
+  \label{tab:19}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.148\linewidth}>{\raggedright\arraybackslash}p{0.079\linewidth}>{\raggedright\arraybackslash}p{0.118\linewidth}>{\raggedright\arraybackslash}p{0.118\linewidth}>{\raggedright\arraybackslash}p{0.109\linewidth}>{\raggedright\arraybackslash}p{0.109\linewidth}>{\raggedright\arraybackslash}p{0.089\linewidth}@{}}
+    \toprule
+    \textbf{Run} & \textbf{Calls} & \textbf{Rejected (first attempt)} & \textbf{Recovered by retry} & \textbf{Appraisal parse rate} & \textbf{Claims passed} & \textbf{Invalid updates} \\
+    \midrule
+    Y2 natural & 660 & 0 & — & 100 \% & 191 / 191 & 0 \\
+    Y3 natural & 733 & 16 & 8 of 16 & 100 \% & 220 / 220 & 0 \\
+    Y2 independent & 289 & 0 & — & 100 \% & 73 / 73 & 0 \\
+    Y3 independent & 273 & 0 & — & 100 \% & 71 / 71 & 0 \\
+    Y2 A1 & 598 & 0 & — & 100 \% & 166 / 166 & 0 \\
+    Y3 A1 & 642 & 16 & 8 of 16 & 100 \% & 176 / 176 & 0 \\
+    Y3 A2 & 680 & 8 & 5 of 8 & 100 \% & 200 / 200 & 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+These results answer TQ2: guided decoding guarantees structural validity, and semantic checks catch the residual errors it cannot express, so every decision and belief update in the final data is linked to an allowed action and to evidence the agent had read.
+
+\subsection{Information isolation and memory management}
+
+Isolation was tested by comparing the natural runs with the independent runs, in which the scheduler disables peer communication. As required, the independent runs contained no student messages, and agents’ read memory contained only handbook and private items: 2.9 and 2.7 items on average at the end of the run, against 5.8 and 6.6 in the natural runs (maximum 21 and 25). Because memory holds only opened items, the visible context stayed well within the 8,192-token window: requests averaged 2,179 (Year 2) and 2,234 (Year 3) tokens including the response, with a 95th percentile of 2,887 and 3,106.
+
+\subsection{Reproducibility and consistency}
+
+Three properties support reproducibility: every accepted run was replayed offline from its stored responses, reproducing all events, calls and snapshots; every dependent run verified code, model, pair and snapshot hashes before starting; and decoding was deterministic with a pinned model revision.
+
+Consistency across conditions provides a robustness check. The two cohorts, which differ only in academic year and the GPA-first assignment, produced identical openings for 29 of 30 students; and the ablations changed final choices for at most one student per run while leaving every metric of validity unchanged (Table 19). Structural validity, claim pass rate and token usage per call were stable across all seven runs.
+
+\subsection{Computational performance}
+
+Table 20 and Figures 18–19 report the computational cost. A natural run of 30 agents generated 1,638–1,737 events and 660–733 model calls, consumed 1.44–1.64 million tokens and completed in 1.87–2.15 hours on one RTX 3090, i.e. about 5.9 calls and 214 tokens per second of wall-clock time. Median call latency was 5.46 s, with a long tail (95th percentile ≈ 48 s), likely reflecting longer appraisal outputs and two workers sharing one GPU. Disabling communication roughly halved the cost: the independent runs needed 289–273 calls and about 0.5 million tokens. Action opportunities, inbox windows and appraisals dominated the call count.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Computational cost per run}
+  \label{tab:20}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.138\linewidth}>{\raggedright\arraybackslash}p{0.076\linewidth}>{\raggedright\arraybackslash}p{0.081\linewidth}>{\raggedright\arraybackslash}p{0.081\linewidth}>{\raggedright\arraybackslash}p{0.085\linewidth}>{\raggedright\arraybackslash}p{0.095\linewidth}>{\raggedright\arraybackslash}p{0.095\linewidth}>{\raggedright\arraybackslash}p{0.090\linewidth}@{}}
+    \toprule
+    \textbf{Run} & \textbf{Events} & \textbf{Model calls} & \textbf{Tokens (M)} & \textbf{Tokens / call} & \textbf{Latency p50 (s)} & \textbf{Latency p95 (s)} & \textbf{Snapshots} \\
+    \midrule
+    Y2 natural & 1,638 & 660 & 1.44 & 2,179 & 5.46 & 48.3 & 1662 \\
+    Y3 natural & 1,737 & 733 & 1.64 & 2,234 & 5.47 & 48.08 & 1761 \\
+    Y2 independent & 739 & 289 & 0.53 & 1,820 & 4.61 & 47.38 & 765 \\
+    Y3 independent & 716 & 273 & 0.49 & 1,812 & 4.65 & 48.55 & 742 \\
+    Y2 A1 & 1,573 & 598 & 1.30 & 2,175 & 4.98 & 47.21 & 1597 \\
+    Y3 A1 & 1,582 & 642 & 1.40 & 2,182 & 5.31 & 51.69 & 1606 \\
+    Y3 A2 & 1,699 & 680 & 1.51 & 2,221 & 5.19 & 46.7 & 1723 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{tech_calls_tokens}
+  \caption{Model calls by task in the natural runs (left) and token consumption per run (right).}
+  \label{fig:18}
+\end{figure}
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.84\textwidth]{tech_latency}
+  \caption{Distribution of latency per model call in the natural runs.}
+  \label{fig:19}
+\end{figure}
+
+The memory and reasoning mechanisms are evaluated by the ablations in Section 5.3.10.
+
+\section{Application results}
+
+\subsection{Opening preferences}
+
+Table 21 and Figure 20 show the private-opening first choices and the final submissions in the natural condition. Software Design dominated the openings in both cohorts (23 and 24 of 30), followed by Data Practice (4 and 3). The two cohorts’ openings were identical for 29 of 30 students; the exception, S18, opened with Data Practice in Year 2 and with Software Design in Year 3, where S18 is GPA-first. All six interest-led students opened with the course matching their interest in both cohorts.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Opening choices and final submissions in the natural condition (n = 30 per cohort)}
+  \label{tab:21}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.256\linewidth}>{\raggedright\arraybackslash}p{0.133\linewidth}>{\raggedright\arraybackslash}p{0.154\linewidth}>{\raggedright\arraybackslash}p{0.133\linewidth}>{\raggedright\arraybackslash}p{0.154\linewidth}@{}}
+    \toprule
+    \textbf{Course} & \textbf{Y2 opening} & \textbf{Y2 final} & \textbf{Y3 opening} & \textbf{Y3 final} \\
+    \midrule
+    C01 Data Practice & 4 & 3 & 3 & 3 \\
+    C02 Software Design & 23 & 23 & 24 & 25 \\
+    C03 Intelligent Systems & 1 & 1 & 1 & 1 \\
+    C04 Interaction Research & 2 & 3 & 2 & 1 \\
+    Deviation from opening & — & 1 (S01: C01→C04) & — & 1 (S11: C04→C02) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{res_courses}
+  \caption{Opening choices and final submissions by course in the natural condition.}
+  \label{fig:20}
+\end{figure}
+
+\subsection{Final choices and timing}
+
+Final choices closely followed the openings: 29 of 30 students in each cohort submitted their opening choice. The one deviation in each cohort was made by a GPA-first student—S01 in Year 2 moved from Data Practice to Interaction Research, and S11 in Year 3 from Interaction Research to Software Design (both analysed in Section 5.4). GPA priority shaped the outcome: 16 of 18 GPA-first students in Year 2 and 18 of 21 in Year 3 submitted the course with their highest estimated mark, compared with 9 of 12 and 7 of 9 other students. Every interest-led student kept the opening choice.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.84\textwidth]{res_timing}
+  \caption{Day of submission in the natural condition. Submission opens on Day 2 at 09:00; Day 5 includes the 17:00 deadline.}
+  \label{fig:21}
+\end{figure}
+
+Most students submitted as soon as the window opened (Figure 21): 26 in Year 2 and 23 in Year 3. Year 3 students more often kept the decision open—seven submitted on Day 3 or later, against four in Year 2—and \textbf{all seven late Year 3 submitters were GPA-first}, compared with two of the four in Year 2. Three Year 3 students submitted at the 17:00 deadline.
+
+\subsection{Information seeking and communication}
+
+Table 22 reports information activity before and after each student’s own submission, and Figure 22 shows its distribution over the window.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Information activity in the natural condition: events (distinct students)}
+  \label{tab:22}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.295\linewidth}>{\raggedright\arraybackslash}p{0.145\linewidth}>{\raggedright\arraybackslash}p{0.123\linewidth}>{\raggedright\arraybackslash}p{0.145\linewidth}>{\raggedright\arraybackslash}p{0.123\linewidth}@{}}
+    \toprule
+    \textbf{Activity} & \textbf{Y2 before submission} & \textbf{Y2 after} & \textbf{Y3 before submission} & \textbf{Y3 after} \\
+    \midrule
+    Handbook consultations & 81 (28) & 9 (7) & 80 (27) & 9 (7) \\
+    Student messages sent & 31 (17) & 7 (5) & 55 (17) & 4 (3) \\
+    Peer messages read & 41 (9) & 11 (8) & 69 (12) & 6 (5) \\
+    Encounters & 11 & 22 & 13 & 20 \\
+    Claim-level appraisals (responses) & 138 (29) & 23 (14) & 165 (28) & 19 (14) \\
+    Scheduled private reconsiderations & 3 (2) & 0 & 3 (3) & 0 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip{\footnotesize\textit{Counts are events; figures in parentheses are distinct students. Reads count message–recipient events.}}
+\end{table}
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{res_activity}
+  \caption{Daily information activity in the natural condition.}
+  \label{fig:22}
+\end{figure}
+
+The handbook was the most widely used source: nearly every student consulted it before submitting, almost always on Day 0. Communication was concentrated in the deliberation period and was markedly higher in Year 3, whose students sent 59 messages against 38 in Year 2 and read 69 peer messages before submitting against 41. Year 2 messages travelled mainly through the student group (19) and private messages (14), with 5 in encounters; Year 3 relied more on private messages (29), followed by the group (17) and encounters (13). Year 3 students also asked far more questions: 25 of their messages were questions, against 9 in Year 2.
+
+Relayed first-hand experiences circulated widely (Table 23). Every Year 2 holder and eleven of twelve Year 3 holders shared their account, all of them in the student group, producing 24 and 26 messages carrying a first-hand experience.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Relayed first-hand experiences in the natural condition}
+  \label{tab:23}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.431\linewidth}>{\raggedright\arraybackslash}p{0.230\linewidth}>{\raggedright\arraybackslash}p{0.230\linewidth}@{}}
+    \toprule
+    \textbf{Measure} & \textbf{Year 2} & \textbf{Year 3} \\
+    \midrule
+    Holders / holders who shared & 12 / 12 & 12 / 11 \\
+    Channel used for sharing & Student group (12) & Student group (11) \\
+    Messages carrying an experience & 24 & 26 \\
+    …mentioning C01 / C02 / C03 / C04 & 8 / 9 / 5 / 4 & 11 / 9 / 4 / 3 \\
+    Appraised claims citing a relayed experience & 29 & 35 \\
+    …that changed a belief & 11 & 14 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip{\footnotesize\textit{A message can mention more than one course.}}
+\end{table}
+
+\subsection{Appraisal of information}
+
+Students appraised 191 (Year 2) and 220 (Year 3) claims. Figure 23 shows their stances. ``Uncertain'' was the most common stance (87 and 108 claims), followed by acceptance (62 and 61) and partial acceptance (21 and 33); rejection and ``not relevant to me'' were rare. Claims came from handbook entries (89 and 88), peer messages (82 and 111) and the opening system post (20 and 21). Before submitting, 28 students in each cohort revised at least one course judgment, through 74 (Year 2) and 78 (Year 3) belief updates.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{res_stance}
+  \caption{Stance towards appraised claims in the natural condition.}
+  \label{fig:23}
+\end{figure}
+
+The evidence types cited (Table 24) show what kind of information students were working with. Most cited sentences were statements of fact, largely from the handbook; questions and intentions—what classmates were considering—formed the next largest group; and relayed experiences, although fewer, were disproportionately likely to change a belief (11 of 29 and 14 of 35 claims).
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Evidence types of the sentences cited in appraisals}
+  \label{tab:24}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.475\linewidth}>{\raggedright\arraybackslash}p{0.208\linewidth}>{\raggedright\arraybackslash}p{0.208\linewidth}@{}}
+    \toprule
+    \textbf{Evidence type} & \textbf{Year 2} & \textbf{Year 3} \\
+    \midrule
+    Fact (e.g. handbook statement) & 141 & 155 \\
+    Question & 38 & 48 \\
+    Relayed first-hand experience & 29 & 35 \\
+    Intention (what a peer is considering) & 26 & 25 \\
+    Concern & 12 & 15 \\
+    Peer reporting no experience & 5 & 9 \\
+    Own first-hand experience & 2 & 1 \\
+    Other & 20 & 21 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip{\footnotesize\textit{A claim can cite sentences of more than one type.}}
+\end{table}
+
+\subsection{Evidence at submission and unresolved questions}
+
+At submission, 29 Year 2 and 28 Year 3 students cited at least one source they had read (Figure 24, left). Handbook entries were cited by 27 and 25 students; peer messages by 9 and 12. Year 3 students cited more sources per decision: 19 of 30 cited two or more, against 10 of 30 in Year 2.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{res_evidence_questions}
+  \caption{Sources cited at submission (left) and topics of unresolved questions after submission (right).}
+  \label{fig:24}
+\end{figure}
+
+Committing did not mean that every question had been answered. In each cohort, 24 of 30 students reported an important question still open after submitting (Figure above, right). Workload and time were by far the most common topic (14 in each cohort), followed by difficulty (5) and assessment or grading (3 and 4). GPA-first students accounted for 13 of the 24 in Year 2 and 16 of the 24 in Year 3. Typical questions were ``What is the weekly project workload for Software Design?'' and ``How does the workload of C02 compare to other courses?''—precisely the information the handbook does not provide.
+
+\subsection{Memory and reflection at the point of decision}
+
+Table 25 summarises what students held in memory when they submitted and how reflection operated.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Memory and reflection before submission (natural condition)}
+  \label{tab:25}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.545\linewidth}>{\raggedright\arraybackslash}p{0.172\linewidth}>{\raggedright\arraybackslash}p{0.172\linewidth}@{}}
+    \toprule
+    \textbf{Measure} & \textbf{Year 2} & \textbf{Year 3} \\
+    \midrule
+    Items in read memory at submission: mean (median; range) & 5.0 (5; 0–19) & 5.9 (5; 0–23) \\
+    …handbook entries / peer statements / relayed experiences & 80 / 41 / 12 & 79 / 69 / 12 \\
+    Students whose own earlier assessments were recalled at submission & 28 / 30 & 28 / 30 \\
+    Recalled course assessments: assessment / workload / teaching / teamwork / other & 55 / 6 / 6 / 4 / 1 & 55 / 7 / 6 / 3 / 1 \\
+    Scheduled private reviews (students) & 3 (2) & 3 (3) \\
+    Reviews whose leaning matched the course later submitted & 3 / 3 & 3 / 3 \\
+    Open questions recorded in a review (mean) & 1.7 & 1.3 \\
+    Agent-state snapshots stored & 1,662 & 1,761 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip{\footnotesize\textit{Read-memory composition sums over students and excludes the opening group post.}}
+\end{table}
+
+Memory was compact and dominated by official information. At submission the median student held five read items; handbook entries were the largest component in both cohorts, and peer statements nearly doubled in Year 3 (69 against 41), in line with its greater volume of communication. Reflection drew directly on this memory. When students submitted, 28 in each cohort were shown their own earlier assessments, and 55 of the recalled course assessments in each cohort concerned assessment format—the dimension the handbook describes—against only six or seven on workload. This explains why submission reasons so often cited assessment structure (Section 5.4) and why workload remained the most common unresolved question: it was rarely present in memory to be recalled.
+
+Scheduled private reviews were used sparingly—three times in each cohort—and in every case the student reaffirmed the leaning it went on to submit, while still rating its confidence as uncertain and listing one or two open questions. S25, GPA-first in both cohorts, reviewed its position on Day 0 and kept Software Design because it ``has higher estimated marks (75) compared to C04 (70), which aligns with my goal of protecting my GPA'', while noting that it still needed to weigh other considerations. Reflection therefore worked as consolidation: it brought earlier conclusions back into view and stabilised the preference rather than generating new reasons to switch.
+
+\subsection{Year 2 compared with Year 3}
+
+Table 26 brings the year comparison together. With nearly identical openings and the same courses and network, the cohorts differed mainly in how they reached their decisions rather than in what they chose.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Year 2 and Year 3 cohorts compared (natural condition)}
+  \label{tab:26}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.475\linewidth}>{\raggedright\arraybackslash}p{0.208\linewidth}>{\raggedright\arraybackslash}p{0.208\linewidth}@{}}
+    \toprule
+    \textbf{Measure} & \textbf{Year 2} & \textbf{Year 3} \\
+    \midrule
+    GPA-first students & 18 & 21 \\
+    Openings identical across cohorts & 29 / 30 & 29 / 30 \\
+    Final choice of Software Design & 23 & 25 \\
+    Deviation from opening & 1 & 1 \\
+    GPA-first choosing highest estimated mark & 16 / 18 & 18 / 21 \\
+    Submitted on Day 3 or later (of whom GPA-first) & 4 (2) & 7 (7) \\
+    Student messages / questions & 38 / 9 & 59 / 25 \\
+    Students reading peer messages before submitting & 9 & 12 \\
+    Students citing two or more sources & 10 & 19 \\
+    Unresolved question after submitting & 24 & 24 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Natural compared with independent condition}
+
+Table 27 compares the natural condition with the independent condition, in which the same students started from the same private openings but could not exchange messages. Final choices were almost identical. In each cohort exactly one student submitted a different course in the two conditions, and in both cases it was the student who had departed from the opening in the natural condition: S01 in Year 2 submitted Interaction Research with peers and kept Data Practice alone, and S11 in Year 3 submitted Software Design with peers and kept Interaction Research alone. No student departed from the opening in either independent run (exact McNemar p = 1.00 in both cohorts).
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Natural and independent conditions compared}
+  \label{tab:27}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.255\linewidth}>{\raggedright\arraybackslash}p{0.144\linewidth}>{\raggedright\arraybackslash}p{0.144\linewidth}>{\raggedright\arraybackslash}p{0.144\linewidth}>{\raggedright\arraybackslash}p{0.144\linewidth}@{}}
+    \toprule
+    \textbf{Measure} & \textbf{Y2 natural} & \textbf{Y2 independent} & \textbf{Y3 natural} & \textbf{Y3 independent} \\
+    \midrule
+    C01 / C02 / C03 / C04 final & 3 / 23 / 1 / 3 & 4 / 23 / 1 / 2 & 3 / 25 / 1 / 1 & 3 / 24 / 1 / 2 \\
+    Deviation from opening & 1 & 0 & 1 & 0 \\
+    Paired difference (natural vs independent) & 1 / 30 (S01) &  & 1 / 30 (S11) &  \\
+    Exact McNemar p (deviation) & 1.00 &  & 1.00 &  \\
+    Submitted Day 2 / 3 / 4 / 5 & 26 / 1 / 2 / 1 & 23 / 0 / 0 / 7 & 23 / 1 / 2 / 4 & 25 / 0 / 0 / 5 \\
+    Handbook consultations before submission & 81 & 73 & 80 & 69 \\
+    Appraisal responses before submission (students) & 138 (29) & 73 (27) & 165 (28) & 69 (26) \\
+    Belief updates before submission & 74 & 59 & 78 & 52 \\
+    Scheduled private reviews (students) & 3 (2) & 21 (10) & 3 (3) & 18 (9) \\
+    Students citing at least one read source & 29 & 27 & 28 & 26 \\
+    Unresolved question after submitting & 24 & 25 & 24 & 25 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{res_nat_ind}
+  \caption{Day of submission in the natural and independent conditions.}
+  \label{fig:25}
+\end{figure}
+
+The two conditions differed far more in process than in outcome (Figure 25). Without peers, students consulted the handbook almost as often but appraised about half as many items and made fewer belief updates (59 against 74 in Year 2; 52 against 78 in Year 3). They compensated with reflection: ten Year 2 and nine Year 3 students scheduled private reviews—21 and 18 reviews in total—against two and three students in the natural condition. Timing also polarised. Independent students either submitted as soon as the window opened or waited until the deadline; nobody submitted on Days 3 or 4, whereas natural-condition students who stayed open often submitted mid-window after an inbox check. Peer contact therefore did not change what most students chose, but it changed how they arrived there: it replaced private reconsideration with reading and appraising what others said, and it supplied the concrete detail behind the two choices that did differ.
+
+\subsection{Senior replies}
+
+In the senior-reply stage the same twelve students in each cohort—drawn at random—received replies; eight of the twelve in Year 2 and nine in Year 3 are GPA-first. Nearly all questions concerned workload and assessment. Each recipient was run three times from the same pre-submission state: with no reply, with past-student excerpts only, and with the same excerpts plus a personalised reply. Comparing the arms shows the effect of experience information alone, of a full reply, and of the advice itself with the excerpts held fixed. Table 28 and Figure 26 report the results.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Senior-reply arms for the twelve recipients in each cohort}
+  \label{tab:28}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.548\linewidth}>{\raggedright\arraybackslash}p{0.171\linewidth}>{\raggedright\arraybackslash}p{0.171\linewidth}@{}}
+    \toprule
+    \textbf{Comparison (same student, two arms)} & \textbf{Year 2} & \textbf{Year 3} \\
+    \midrule
+    Excerpts vs no reply: submitted a different course & 0 & 1 \\
+    Excerpts + advice vs no reply: submitted a different course & 8 & 10 \\
+    Excerpts + advice vs excerpts: submitted a different course & 8 & 9 \\
+    New switches with excerpts (kept opening without reply) & 0 & 0 \\
+    New switches with excerpts + advice (kept opening without reply) & 6 & 8 \\
+    Exact McNemar p, deviation from opening: advice vs no reply / advice vs excerpts & 0.125 / 0.125 & 0.039 / 0.008 \\
+    GPA-first students among new switchers & 5 of 6 & 7 of 8 \\
+    Unresolved question after submitting: no reply / excerpts / advice & 1 / 3 / 0 & 2 / 2 / 0 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip{\footnotesize\textit{``Submitted a different course'' counts recipients whose courses differ between the two arms; ``new switches'' counts those who kept their opening choice with no reply but submitted another course in the treatment arm.}}
+\end{table}
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{res_advice}
+  \caption{Senior-reply arms: recipients submitting a different course in each pairwise comparison (left) and new switches (right).}
+  \label{fig:26}
+\end{figure}
+
+\textbf{Experience excerpts alone barely changed choices.} In Year 2 every recipient submitted the same course with excerpts as with no reply. In Year 3 one student did not: S11, who had opened with Interaction Research but drifted to Software Design when left without a reply, returned to Interaction Research after reading the excerpts. Excerpts therefore produced no new switch in either cohort; at most they helped one student hold an existing preference.
+
+\textbf{A full reply changed most recipients’ choices.} Relative to no reply, eight of twelve recipients in Year 2 and ten of twelve in Year 3 submitted a different course after receiving excerpts and advice. Six and eight of these were new switches—students who would otherwise have kept their opening choice. In Year 3 the shift was one-sided (exact McNemar p = 0.039 against no reply).
+
+\textbf{The advice itself, not the facts, made the difference.} Holding the excerpts fixed, adding the personalised reply changed the course of eight Year 2 and nine Year 3 recipients (p = 0.008 for the deviation from opening in Year 3). Because the facts were identical in the two arms, almost the entire effect of a full reply (8 and 10 changes against no reply) came from how the advice related the facts to the student’s goal.
+
+\textbf{Why ``different course'' exceeds ``new switches''.} Some recipients had already left their opening with no reply: S28 moved again, to Intelligent Systems, with advice (both cohorts), and S18 in Year 2 was brought back to its opening choice. Advice re-weighed each student’s own trade-off rather than pushing everyone in one direction.
+
+Most changes nonetheless moved in the same direction (Table 29): away from Software Design, the course with the highest estimated mark, and most often towards Interaction Research. GPA-first students accounted for five of the six new switches in Year 2 and seven of the eight in Year 3, and no recipient submitted with an important question unresolved after receiving advice. The reasons repeatedly cited the past-student report of twelve to fourteen hours a week of debugging in Software Design against three to four hours a week on the Interaction Research report, and the more predictable marking of the latter (Section 5.4.6).
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Direction of advice-induced changes among recipients (no reply → excerpts + advice)}
+  \label{tab:29}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.509\linewidth}>{\raggedright\arraybackslash}p{0.191\linewidth}>{\raggedright\arraybackslash}p{0.191\linewidth}@{}}
+    \toprule
+    \textbf{Change} & \textbf{Year 2} & \textbf{Year 3} \\
+    \midrule
+    Software Design → Interaction Research & 3 & 6 \\
+    Software Design → Data Practice & 2 & 2 \\
+    Interaction Research → Intelligent Systems & 2 & 2 \\
+    Interaction Research → Software Design & 1 & 0 \\
+    Total recipients with a different course & 8 & 10 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Component analysis}
+
+Table 30 reports the component analyses. A1 replaced scheduled private review with an ordinary action opportunity in both cohorts; A2 removed the recall of earlier assessments at decision time and was examined on the Year 3 cohort. Each run started from the same private openings as the full process.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Component analysis: full process compared with A1 and A2}
+  \label{tab:30}
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.244\linewidth}>{\raggedright\arraybackslash}p{0.111\linewidth}>{\raggedright\arraybackslash}p{0.111\linewidth}>{\raggedright\arraybackslash}p{0.111\linewidth}>{\raggedright\arraybackslash}p{0.111\linewidth}>{\raggedright\arraybackslash}p{0.111\linewidth}@{}}
+    \toprule
+    \textbf{Measure} & \textbf{Y2 full} & \textbf{Y2 A1} & \textbf{Y3 full} & \textbf{Y3 A1} & \textbf{Y3 A2} \\
+    \midrule
+    Paired difference vs full process & — & 0 / 30 & — & 0 / 30 & 0 / 30 \\
+    Deviation from opening & 1 & 1 & 1 & 1 & 1 \\
+    Submitted Day 2 / 3 / 4 / 5 & 26 / 1 / 2 / 1 & 27 / 0 / 1 / 2 & 23 / 1 / 2 / 4 & 28 / 1 / 0 / 1 & 25 / 0 / 3 / 2 \\
+    Student messages sent & 38 & 32 & 59 & 42 & 57 \\
+    Peer messages read before submission (students) & 41 (9) & 30 (8) & 69 (12) & 32 (11) & 57 (11) \\
+    Belief updates before submission & 74 & 70 & 78 & 73 & 71 \\
+    Scheduled private reviews & 3 & 0 & 3 & 0 & 4 \\
+    Unresolved question after submitting & 24 & 22 & 24 & 24 & 22 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{res_components}
+  \caption{Effect of removing scheduled private review (A1) on late submission and communication.}
+  \label{fig:27}
+\end{figure}
+
+Neither component changed any final choice: every student submitted the same course with and without scheduled review, and with and without recall. Their effect lay in the process (Figure 27). Without scheduled review, students closed their decisions earlier—late submitters fell from seven to two in Year 3—and communicated less: Year 3 students sent 42 messages instead of 59 and read 32 peer messages before submitting instead of 69. Scheduled review thus kept decisions open long enough for more information to arrive, without itself redirecting choices. Removing recall left choices, timing and communication close to the full process, consistent with the finding in Section 5.3.6 that recall mainly brought back assessments the student had already made.
+
 \section{Analysis}
-Analyse what the results show and, importantly, why. Explain unexpected,
-negative or null results rather than omitting them.
+
+This section explains the results by reading individual traces. Each example is taken directly from the event record; quotations are the agent’s own output or the material it read.
+
+\subsection{Why most students kept their opening choice}
+
+Four features explain the stability of choices. The openings already matched students’ priorities: Software Design had the highest estimated mark for 28 of 30 students and suited those avoiding group work. Most information confirmed what students knew: handbook entries restate visible attributes, and many peer messages were questions or intentions that signal popularity rather than facts. Students were cautious appraisers, and an uncertain claim does not change a belief, so information refined judgements without overturning rankings. Finally, recall and private review consolidated these refinements.
+
+Relayed first-hand experiences were the exception. Although they made up a minority of the cited evidence, they changed a belief more often than any other type, because they offered concrete, course-specific detail of the kind the handbook lacks.
+
+\subsection{A relayed experience tips a decision: S11, Year 3}
+
+S11 is a GPA-first student who opened with Interaction Research and named Software Design as the alternative, noting that its staggered deadlines might reduce workload risk and that past difficulty and the exam format still needed checking. On Day 0 S11 read the opening group post, several classmates’ questions, and three relayed experiences shared in the group—about pair work in Data Practice, about a partner review in Software Design, and about the Software Design rubric: ``A Year 4 student told me about C02: The design rubric rewarded explaining one rejected option. The sample answer showed how much detail to give.'' S11 consulted the handbook entries for all four courses and continued reading relayed experiences on Days 1 to 3.
+
+S11 kept its options open until an inbox window on Day 4 at 11:46, then submitted Software Design, explaining that it ``has staggered deadlines which may reduce workload risk, and the design rubric rewards explaining rejected options'', and that ``the workload risk in C02 seems more manageable based on peer feedback''. Both reasons can be traced to sentences S11 had read: the first to its own opening trade-off and the handbook, the second to the relayed rubric account. The case shows how a concrete first-hand detail about assessment can resolve a trade-off that the official description left open. Figure 28 shows the trace in the viewer.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{placeholder_3}
+  \caption{Decision-evolution view of S11 (Year 3). \placeholder{Screenshot to be inserted.}}
+  \label{fig:28}
+\end{figure}
+
+\subsection{Reinterpreting ``protecting GPA'': S01, Year 2}
+
+S01 is a GPA-first student who opened with Data Practice, with Interaction Research as the alternative. On Day 0, S01 read the opening group post and then consulted the handbook entries for Data Practice, Interaction Research and Intelligent Systems. When submission opened on Day 2 at 09:00, S01 submitted Interaction Research, citing those three handbook entries and explaining: ``While C01 has higher estimated marks, the structured assessment in C04 provides a clearer path to success, which is crucial for protecting my GPA.''
+
+The trace shows that a GPA-first goal does not reduce to choosing the highest estimated mark. S01 interpreted protecting GPA as choosing a course whose assessment structure looked predictable—an interpretation supported by official information alone. The same reasoning appears in the survey, where students reported that they would consider dropping a course with a high average if its assessment format did not suit them. Figure 29 shows the trace.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{placeholder_4}
+  \caption{Trace of S01 (Year 2) with the cited handbook entries. \placeholder{Screenshot to be inserted.}}
+  \label{fig:29}
+\end{figure}
+
+\subsection{Accepting new information while keeping a choice: S02, Year 3}
+
+S02, GPA-first, opened with Software Design. On Day 0 it read S13’s relayed account that the Software Design rubric ``rewarded explaining one rejected option'', accepted it with high confidence and revised its view of the course’s assessment, yet on Day 4 submitted Software Design because of its ``higher estimated mark (75)'' and ``structured assessments with written feedback''. New information changed one judgement without changing the rank—why belief revision and choice change must be measured separately \cite{zafar}.
+
+\subsection{Why Year 3 deliberated longer}
+
+The year comparison points to the intensity of deliberation rather than its direction. Year 3 students, with more GPA-first members, sent more messages, asked nearly three times as many questions, cited more sources and more often delayed submission; every late Year 3 submitter was GPA-first. This pattern is consistent with the survey: students closer to postgraduate applications place more weight on predictable grades and appear to seek more reassurance before committing. Yet the openings and final distributions were almost identical, because the course that maximised estimated marks was the same for both cohorts.
+
+\subsection{Advice reframes the same facts: S09, Year 3}
+
+S09 is a GPA-first student with estimated marks of 78 for Software Design and 67 for Interaction Research, high workload and grade-risk sensitivity. S09 opened with Software Design and asked senior students about workload and assessment. With no reply, and again after reading the past-student excerpts—which included the account of twelve to fourteen hours a week of debugging—S09 submitted Software Design: the higher estimated mark still looked like the safer route to protecting its GPA.
+
+The personalised reply used the same facts but connected them to S09’s goal: ``C02 has heavier workload with debugging taking 12–14 hours weekly, while … C04 involves 3–4 hours weekly on reports. … Based on past experiences, C02 may challenge your GPA despite higher estimated marks due to its intense workload.'' S09 then submitted Interaction Research, explaining that although Software Design ``offers a higher estimated mark (78) and aligns with GPA protection, its reported workload (12–14 hours weekly on debugging) poses a significant risk to performance''. The facts in the excerpts and advice arms were identical; the advice changed how S09 interpreted them, redefining GPA protection from choosing the highest estimated mark to avoiding a workload that could put that mark at risk. The same reframing appears in the reasons of most GPA-first switchers.
 
 \section{Limitations of the evaluation}
-State honestly what the evaluation does and does not establish.
+
+The technical evaluation covers one model, deterministic decoding and one seed per condition, so it establishes validity, isolation and reproducibility for this configuration but not robustness to sampling or model changes; costs were measured on one GPU type with two workers. Each cohort is one network of 30 students generated from one seed, so counts describe this simulated population, and p-values describe how one-sided paired changes are rather than population-level significance. The evaluation measures whether the submitted course changes and which information was used; it does not assess whether the chosen course suits the student better, which would require outcome data such as grades or satisfaction. Relayed experiences and senior-reply excerpts were written for the study and emphasise workload and assessment information; different material could lead to different patterns. Finally, the classification of unresolved questions by topic is based on keywords in the students’ own wording.
 
 \chapter{Discussion}
 
 \section{Interpretation}
-Interpret the findings in relation to the research question and the literature.
+
+The interpretation first considers the framework as a technical artefact and then what it revealed about course selection.
+
+\textbf{Strengths of the architecture.} Confining the LLM to language-dependent judgements and giving time, access, eligibility, memory and validation to deterministic code made exposure scheduler-controlled, every decision traceable to evidence the agent had read, and runs exactly replayable. Compared with generative agents that keep free-text memories and actions \cite{park2023}, the structured design trades some expressiveness for auditability, which suits simulations used as experiments.
+
+\textbf{Effectiveness of LLM decision-making.} The 14-billion-parameter model produced structurally valid responses throughout and semantically valid ones in over 97 \% of first attempts; residual errors were concentrated in two or three agents, suggesting prompt sensitivity for particular profiles. Appraisals were cautious, which stabilised behaviour but may understate the persuasiveness of some messages—a model-specific tendency that must be measured rather than assumed \cite{santurkar,dillion}.
+
+\textbf{Reproducibility and efficiency.} Exact replay means the results describe one deterministic trajectory; variability across sampling settings is not yet measured. Cost grows with decision events rather than messages—about two GPU-hours and 1.5 million tokens per run—so larger cohorts would need batched appraisals, shorter contexts or a smaller model for routine decisions.
+
+\textbf{Information refines judgements more than it changes choices.} Almost every student revised at least one judgement, yet 29 of 30 submitted their opening choice. Students update beliefs in response to information \cite{wiswall,zafar}, but single-attribute updates need not change the ranking of options, and when the opening already satisfies the dominant priority, confirming information is easy to find.
+
+\textbf{Concrete first-hand detail is the information that matters.} Relayed experiences were the evidence most likely to change a belief and supplied the reasons behind S11’s switch. This agrees with the survey and with research showing that specific, goal-related information is processed more deeply \cite{petty,hattie}; generic questions and intentions mostly signalled popularity.
+
+\textbf{Memory and reflection stabilise preferences.} Selective memory kept contexts compact (about 2,200 tokens per call) but also determined what could be recalled: memory was dominated by handbook information on assessment, recall brought those assessments back, and private reviews reaffirmed the existing leaning. Unlike designs in which periodic reflection redirects behaviour \cite{park2023,shinn}, reflection here consolidated choices, which is why first-hand experiences—one of the few routes by which workload information entered memory—mattered.
+
+\textbf{Year of study changes how students deliberate.} Year 3 students did not choose differently, but they communicated more, asked more questions, cited more sources and took longer, and the students who held their decision open were all GPA-first. Students facing postgraduate applications appear to compensate for higher stakes by searching harder, which matches the survey finding that GPA priority increases with year.
+
+\textbf{Students commit with open questions.} Four in five students submitted while still unsure about workload, difficulty or grading. Commitment under residual uncertainty is consistent with bounded rationality \cite{simon}: students satisfice once the remaining questions cannot be answered from available sources. That the open questions concerned weekly workload—information neither the handbook nor most classmates could provide—identifies a specific information gap.
+
+\textbf{Peers change the route, not the destination.} With and without peers, 29 of 30 students per cohort chose the same course; peers changed how students got there, replacing private review with reading and appraisal and keeping decisions open longer. The two choices that differed both followed concrete course detail. With every other input fixed, most apparent peer influence is reinforcement of existing preferences, and genuine influence is narrow and content-specific \cite{manski}.
+
+\textbf{Advice works by interpretation.} Identical first-hand accounts produced no new switch, while the same accounts with a short personalised interpretation changed the course of eight and nine recipients relative to the excerpts alone. The advice added no facts; it related them to the student’s goal and, for GPA-first students, redefined protecting GPA as avoiding workload risk, consistent with research on goal-related feedback \cite{hattie} and on beliefs about personal outcomes \cite{wiswall}.
 
 \section{Contribution and significance}
-State the contribution precisely, and what it means for theory or practice.
+
+The computational contribution is a reference architecture for LLM-based multi-agent simulation in which controllability and traceability are designed in rather than added afterwards. Relative to generative agents \cite{park2023} and LLM social-network simulations \cite{gao,chuang}, its distinctive elements are the separation of delivery, reading and appraisal; structured, auditable memory; evidence-gated belief updating; schema-validated decisions with a retry policy; and exact replay from a call log. Together with the technical evaluation methodology—requirements with measurable criteria, ablations as baselines and cost measurement—it offers a template for building simulations whose outputs can be checked. 
+
+Methodologically, this design allows distinctions rarely available in field data—between receiving and reading a message, revising a judgement and changing a choice, and a source being available and being used \cite{manski}—and responds to calls for LLM simulations that are grounded in real populations and transparent about their mechanisms \cite{argyle,dillion}.
+
+\subsection{Insights for teachers and course design}
+
+The results tell module leaders what students want to know before committing—weekly workload, when it peaks and how predictably work is marked, the items the course cards left unknown—and which information changes a judgement: concrete detail about rubrics, exemplars and time spent, rather than general descriptions. The Software Design case shows how a visible advantage can attract students before a course’s demands are understood.
+
+Module descriptions could therefore state typical weekly hours and peaks, show rubrics and exemplar work, and explain how feedback is returned. Because the framework records what each student read and how it changed their judgements, a revised description can also be tested on the synthetic cohorts before publication.
+
+\subsection{Implications for the university and for XJTLU}
+
+At institutional level the results suggest three levers. \textbf{Timing:} information mattered most before submission opened, so advising and peer mentoring are most useful between the publication of electives and the opening of selection. \textbf{Targeting:} GPA-oriented students deliberated longest and cared most about predictable grading, suggesting grade distributions published with rubrics and year-specific guidance. \textbf{Access:} first-hand experiences were influential but held by few; moderated sessions with students who have completed a module would make them available to all.
+
+These implications are most relevant to XJTLU, whose students formed most of the sample, so the cohorts’ priorities—GPA for postgraduate applications, reliance on module descriptions and past students, and attention to assessment and workload—reflect its context. The findings can inform XJTLU’s module specifications, the scheduling of elective guidance for Year 2 and Year 3, and peer mentoring, and the framework could be configured with its real modules and validated against anonymised enrolment data.
 
 \section{Ethical, social and environmental implications}
-Discuss the wider implications of the work and of deploying it.
+
+\textbf{Ethical.} Simulated behaviour reflects both the survey-informed design and the model’s tendencies \cite{santurkar}, so the results should not be used to decide about individual students or rank real modules. Because concrete accounts shift judgements, any advice system can also steer students away from interests they value and should keep their own goals visible.
+
+\textbf{Social.} First-hand experiences reached others mainly through the student group; students with few contacts may decide with less information, which official channels for such information would reduce.
+
+\textbf{Environmental.} All inference used one quantised model on existing university GPUs, about two GPU-hours per natural run, and stored responses allow re-verification without repeating inference.
 
 \section{Threats to validity}
-Discuss what could weaken your conclusions.
+
+\textbf{Internal validity.} Paired runs start from hash-verified common states, use temperature 0 and differ only in the manipulated factor, which rules out differences in starting conditions or sampling noise as explanations for paired differences. Some behaviour may reflect the model’s sensitivity to the wording of its context; this is mitigated by requiring explicit reasons and cited evidence and by the evidence gate.
+
+\textbf{Construct validity.} Changes of choice are measured directly from submissions and complemented by process measures, but internal states are inferred from generated text and structured appraisals. Estimated marks and the GPA-first goal operationalise survey statements in simplified form.
+
+\textbf{External validity.} Each cohort is one synthetic population of 30 students in one network, with four synthetic courses and one language model. Survey marginals inform the profiles but not the joint distribution of traits within real students, and the survey sample—74 responses, mostly from XJTLU, of which 36 reported Year 2 or Year 3—is modest. The magnitudes should be read as properties of this setting; the qualitative pattern—extensive information use, refinement rather than reversal of choices, the influence of concrete first-hand detail and longer deliberation among Year 3 GPA-first students—is the result intended to transfer, most directly to XJTLU.
+
+\textbf{Conclusion validity.} With 30 paired agents per cohort, exact tests detect only strongly one-sided changes. Replicating the design across further seeds, networks and models would allow the variability of the effects to be estimated directly.
 
 \chapter{Conclusions and Future Work}
 
 \section{Conclusions}
-Answer the research question explicitly. Do not introduce new material here.
+
+This dissertation asked how peer communication, senior-student advice and year of study shape the process by which undergraduates form, revise and commit to an elective choice. A survey of 74 students, mostly at XJTLU, was used to construct Year 2 and Year 3 synthetic cohorts, and an event-driven LLM-based multi-agent simulation, designed for controlled exposure, traceable decisions and exact replay, recorded every step of their decisions.
+\begin{itemize}
+  \item \textbf{RQ1.} Peer communication changed the process far more than the outcome. With and without peers, 29 of 30 students in each cohort submitted the same course; with peers, students read and appraised more and kept decisions open longer, whereas alone they relied on private review (21 and 18 reviews against 3 and 3). The one paired difference per cohort followed concrete course detail.
+  \item \textbf{RQ2.} Year 3 students, with more GPA-first members, chose almost exactly as Year 2 students did but deliberated more intensively: they sent more messages (59 vs 38), asked more questions (25 vs 9), cited more sources and more often delayed submission, and all seven late Year 3 submitters were GPA-first.
+  \item \textbf{RQ3.} For the twelve recipients per cohort, past-student excerpts alone changed the course of none (Year 2) and one (Year 3) recipient, whereas the same excerpts with personalised advice changed eight and ten—eight and nine relative to excerpts alone—including six and eight new switches, mostly away from the highest-mark course and mostly by GPA-first students, and left no recipient with an unresolved question.
+  \item \textbf{RQ4.} Memory and reflection consolidated preferences: at submission 28 students per cohort recalled their own assessments, mostly about assessment format, and every private review reaffirmed the leaning that was then submitted. Relayed first-hand experiences were the main route by which new, workload-related detail entered memory and the evidence most likely to change a belief. Removing scheduled review or recall changed no final choice; without scheduled review, students closed decisions earlier and communicated less.
+\end{itemize}
+\begin{itemize}
+  \item \textbf{TQ1 (architecture).} Separating scheduling, state, context construction, inference, validation and state update—with the LLM confined to language-dependent judgements—yielded scheduler-controlled exposure (no peer information in the independent runs) and decisions traceable to cited evidence; all functional requirements were met.
+  \item \textbf{TQ2 (validity and grounding).} Guided decoding produced structurally valid responses in all 3,875 calls; semantic validation rejected few responses (at most 2.2 \% per run), about half of which were recovered by retry, and every appraised claim passed the evidence checks with no invalid update.
+  \item \textbf{TQ3 (reproducibility and performance).} Every accepted run replayed exactly and validity metrics were stable across cohorts and conditions; a 30-agent natural run required 660–733 calls, 1.4–1.6 million tokens and about two hours on one RTX 3090.
+\end{itemize}
+
+Across the comparisons, the study shows that what changes a decision is not the availability of information in general, but concrete detail that connects a course’s demands to a student’s own goal—and that students still commit with questions about workload unanswered.
 
 \section{Reflection on the research process}
-Reflect critically on the process, the decisions taken and what you would do
-differently.
+
+Grounding the simulation in a questionnaire supplied defensible proportions for network size, sharing and GPA priority and made the year comparison meaningful. Designing for control and traceability from the start—separating delivery, reading, appraisal and submission, and hash-checking every pairing—made it possible to answer ``did the student actually use this?'' in every case.
+
+An open-weights model on university GPUs kept every run reproducible at the cost of working with a mid-sized model. If the project were repeated, I would collect survey data that supports joint distributions of traits, build cost logging and replay checks into the first prototype, and plan several seeds and sampling settings from the outset.
 
 \section{Future work}
-Give specific, justified next steps --- not generic suggestions.
-
-\section*{Example code listing}
-\addcontentsline{toc}{section}{Example code listing}
-Code is set with the \texttt{lstlisting} environment, as shown below. Delete
-this section and the listing if you do not need it.
-
-\begin{lstlisting}[language=Python,caption={An example code listing.},label={lst:example}]
-def evaluate(model, data):
-    # Return the evaluation score for the model on the given data.
-    return model.score(data)
-\end{lstlisting}
+\begin{itemize}
+  \item \textbf{Replication across networks and seeds.} Running the paired design on several independently generated networks and seeds would show how consistently the observed patterns recur and allow their variability to be estimated.
+  \item \textbf{Real module information.} Configuring the courses with real XJTLU module specifications and selection calendars, and comparing simulated choices with anonymised enrolment patterns, would test the external validity of the cohorts.
+  \item \textbf{Course-description experiments.} Using the cohorts to compare alternative module descriptions—with and without weekly-hour estimates, rubrics or exemplar work—would directly test the guidance proposed for teaching staff in Section 6.2.1.
+  \item \textbf{Outcome follow-up.} Extending the simulation beyond enrolment to the first weeks of a course would link decision processes to satisfaction and to the reconsideration triggers reported in the survey.
+  \item \textbf{Memory retrieval and scaling.} Comparing structured recall with relevance-based retrieval from a memory stream, batching appraisals and routing routine decisions to a smaller model would allow larger cohorts and longer horizons.
+  \item \textbf{Model and sampling comparison.} Repeating the design with other open-weights models, and at non-zero sampling temperatures, would establish which findings depend on the particular model and decoding settings.
+\end{itemize}

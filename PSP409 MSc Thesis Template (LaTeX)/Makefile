@@ -2,7 +2,7 @@ MAIN = thesis
 
 all: $(MAIN).pdf
 
-$(MAIN).pdf: $(MAIN).tex title.tex frontmatter.tex content.tex appendices.tex references.bib
+$(MAIN).pdf: $(MAIN).tex title.tex frontmatter.tex content.tex abbreviations.tex appendices.tex references.bib
 	latexmk -pdf -interaction=nonstopmode $(MAIN).tex
 
 clean:
