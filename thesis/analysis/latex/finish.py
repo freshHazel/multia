@@ -91,3 +91,6 @@ open(OUT+'/title.tex','w').write(ti)
 mk=open(OUT+'/Makefile').read().replace("content.tex appendices.tex","content.tex abbreviations.tex appendices.tex")
 open(OUT+'/Makefile','w').write(mk)
 print('ok')
+
+c=open(OUT+'/content.tex').read().replace(r'\textbf{profile–memory–reflection–communication–decision}',r'\textbf{profile--\allowbreak memory--\allowbreak reflection--\allowbreak communication--\allowbreak decision}')
+open(OUT+'/content.tex','w').write(c)
