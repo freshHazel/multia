@@ -46,9 +46,9 @@ else:
      "P('**数据保护。** 不收集任何可识别身份的信息。答卷从问卷星（服务器位于中国大陆）导出到一台设有密码、仅研究者和导师可访问的电脑上，不传输到中国大陆以外，并将在项目结束三年后删除。由于答卷是匿名的，提交后无法撤回。结果只以汇总形式报告，没有任何合成学生对应真实受访者。')",
      "P('**人工智能的使用。** 只有汇总后的发现——回答分布和汇总统计——用于设定模拟；没有任何个人答卷被输入语言模型，该模型为开源模型，在学校计算资源上本地运行。参与者不与任何人工智能系统交互。')"])
 if lang=='en':
-    S("d.add_paragraph('Appendix B  Example of a schema-constrained submission',style='Sub Heading')",
-      "P(f'Figures {nf()} and {nf()+1} show two questionnaire items as presented to respondents: the trust rating (Q8) and the ranking task (Q13–Q15).')\nFIGR('survey_screen_q8.png','Questionnaire item Q8: trust in sources of module information.',13)\nFIGR('survey_screen_q13.png','Questionnaire items Q13–Q15: ranking task before and after reading six student comments.',13)\nd.add_paragraph('Appendix B  Example of a schema-constrained submission',style='Sub Heading')")
+    S("rank three electives before and after reading six peer comments (70 valid pairs).')",
+      "rank three electives before and after reading six peer comments (70 valid pairs); Figure '+str(nf())+' shows this task as presented to respondents.')\nFIGR('survey_screen_q13.png','Questionnaire items Q13–Q15: ranking task before and after reading six student comments.',13)")
 else:
-    S("d.add_paragraph('附录 B  受模式约束的提交示例',style='Sub Heading')",
-      "P(f'图 {nf()} 和图 {nf()+1} 展示了受访者看到的两道问卷题目：对信息来源的信任评分（Q8）和排序任务（Q13–Q15）。')\nFIGR('survey_screen_q8.png','问卷第 8 题：对课程信息来源的信任程度。',13)\nFIGR('survey_screen_q13.png','问卷第 13–15 题：阅读六条同学评论前后的排序任务。',13)\nd.add_paragraph('附录 B  受模式约束的提交示例',style='Sub Heading')")
+    S("排序（70 组有效配对）。')",
+      "排序（70 组有效配对）；图 '+str(nf())+' 展示了受访者看到的这一任务。')\nFIGR('survey_screen_q13.png','问卷第 13–15 题：阅读六条同学评论前后的排序任务。',13)")
 open(S0+('tbuild3t3.py' if lang=='en' else 'tbuild3t3_zh.py'),'w',encoding='utf-8').write('\n'.join(L)); print('ok',lang)
