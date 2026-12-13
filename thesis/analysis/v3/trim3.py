@@ -64,8 +64,8 @@ else:
 
 if lang=='en':
     S("rank three electives before and after reading six peer comments (70 valid pairs).')",
-      "rank three electives before and after reading six peer comments (70 valid pairs); Figure '+str(nf())+' shows this task as presented to respondents.')\nFIGR('survey_screen_q13.png','Questionnaire items Q13–Q15: ranking task before and after reading six student comments.',13)")
+      "rank three electives before and after reading six peer comments (70 valid pairs); Figure '+str(nf())+' shows this task as presented to respondents.')\nFIGR('survey_screen_q13.png','Questionnaire items Q13–Q15: ranking task before and after reading six student comments.',9.5)")
 else:
     S("排序（70 组有效配对）。')",
-      "排序（70 组有效配对）；图 '+str(nf())+' 展示了受访者看到的这一任务。')\nFIGR('survey_screen_q13.png','问卷第 13–15 题：阅读六条同学评论前后的排序任务。',13)")
+      "排序（70 组有效配对）；图 '+str(nf())+' 展示了受访者看到的这一任务。')\nFIGR('survey_screen_q13.png','问卷第 13–15 题：阅读六条同学评论前后的排序任务。',9.5)")
 open(S0+('tbuild3t3.py' if lang=='en' else 'tbuild3t3_zh.py'),'w',encoding='utf-8').write('\n'.join(L)); print('ok',lang)
