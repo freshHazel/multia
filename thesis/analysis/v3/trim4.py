@@ -86,4 +86,16 @@ else:
     DELCALL("T('每个智能体的记忆组成'")
     S("三个数据结构承载了整个模拟（表 {nt()}）。","三个数据结构承载了整个模拟。")
     DELCALL("T('核心数据结构'")
+def para_for_block(key,paras):
+    i=idx(key,('B([',)); j=i
+    while not L[j].rstrip().endswith('])'): j+=1
+    L[i:j+1]=["P('"+x+"')" for x in paras]
+if EN:
+    para_for_block("**Replication across networks and seeds.**",[
+     "Several extensions follow from the limits of this study. The most immediate is robustness: running the paired design on several independently generated networks and seeds, with other open-weights models and at non-zero sampling temperatures, would show how consistently the observed patterns recur and which findings depend on the particular model and decoding settings. On the technical side, comparing structured recall with relevance-based retrieval from a memory stream, batching appraisals and routing routine decisions to a smaller model would allow larger cohorts and longer time horizons.",
+     "A second direction concerns validity and practical use. Configuring the courses with real XJTLU module specifications and selection calendars, and comparing simulated choices with anonymised enrolment patterns, would test the external validity of the cohorts. The same cohorts could then be used to compare alternative module descriptions—with and without weekly-hour estimates, rubrics or exemplar work—directly testing the guidance proposed in Section 6.2.1. Finally, extending the simulation into the first weeks of a course would link decision processes to later satisfaction and to the reconsideration triggers reported in the survey."])
+else:
+    para_for_block("**跨网络和种子的重复。**",[
+     "本研究的局限指出了几个延伸方向。最直接的是稳健性：在多个独立生成的网络和种子上、用其他开源权重模型并在非零采样温度下重复配对设计，可以显示观察到的模式重复出现的一致程度，并确定哪些发现依赖于特定模型和解码设置。在技术上，比较结构化回顾与基于相关性的记忆流提取、批量处理评价并把常规决策交给更小的模型，可以支持更大的群体和更长的时间跨度。",
+     "另一个方向涉及效度和实际应用。用 XJTLU 真实的课程大纲和选课日程配置课程，并把模拟选择与匿名选课模式比较，可以检验群体设定的外部效度。随后可以用同样的群体比较不同版本的课程介绍——有无每周学时估计、评分标准或范例作业——直接检验第 6.2.1 节提出的建议。最后，把模拟延伸到开课后的头几周，可以把决策过程与之后的满意度以及问卷中报告的重新考虑触发因素联系起来。"])
 open(S0+('tbuild3t4.py' if EN else 'tbuild3t4_zh.py'),'w',encoding='utf-8').write('\n'.join(x for x in L if x is not None)); print('ok',lang)

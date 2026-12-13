@@ -686,11 +686,7 @@ The design also changed during the project. Feedback at the oral presentation id
 An open-weights model on university GPUs kept every run reproducible at the cost of working with a mid-sized model. If the project were repeated, I would collect survey data that supports joint distributions of traits, build cost logging and replay checks into the first prototype, and plan several seeds and sampling settings from the outset.
 
 \section{Future work}
-\begin{itemize}
-  \item \textbf{Replication across networks and seeds.} Running the paired design on several independently generated networks and seeds would show how consistently the observed patterns recur and allow their variability to be estimated.
-  \item \textbf{Real module information.} Configuring the courses with real XJTLU module specifications and selection calendars, and comparing simulated choices with anonymised enrolment patterns, would test the external validity of the cohorts.
-  \item \textbf{Course-description experiments.} Using the cohorts to compare alternative module descriptions—with and without weekly-hour estimates, rubrics or exemplar work—would directly test the guidance proposed for teaching staff in Section 6.2.1.
-  \item \textbf{Outcome follow-up.} Extending the simulation beyond enrolment to the first weeks of a course would link decision processes to satisfaction and to the reconsideration triggers reported in the survey.
-  \item \textbf{Memory retrieval and scaling.} Comparing structured recall with relevance-based retrieval from a memory stream, batching appraisals and routing routine decisions to a smaller model would allow larger cohorts and longer horizons.
-  \item \textbf{Model and sampling comparison.} Repeating the design with other open-weights models, and at non-zero sampling temperatures, would establish which findings depend on the particular model and decoding settings.
-\end{itemize}
+
+Several extensions follow from the limits of this study. The most immediate is robustness: running the paired design on several independently generated networks and seeds, with other open-weights models and at non-zero sampling temperatures, would show how consistently the observed patterns recur and which findings depend on the particular model and decoding settings. On the technical side, comparing structured recall with relevance-based retrieval from a memory stream, batching appraisals and routing routine decisions to a smaller model would allow larger cohorts and longer time horizons.
+
+A second direction concerns validity and practical use. Configuring the courses with real XJTLU module specifications and selection calendars, and comparing simulated choices with anonymised enrolment patterns, would test the external validity of the cohorts. The same cohorts could then be used to compare alternative module descriptions—with and without weekly-hour estimates, rubrics or exemplar work—directly testing the guidance proposed in Section 6.2.1. Finally, extending the simulation into the first weeks of a course would link decision processes to later satisfaction and to the reconsideration triggers reported in the survey.
