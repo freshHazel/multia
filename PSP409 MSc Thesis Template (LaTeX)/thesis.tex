@@ -1,0 +1,140 @@
+% ---------------------------------------------------------------------------
+%  PSP409 MSc Dissertation Project - Thesis template (LaTeX)
+%  Xi'an Jiaotong-Liverpool University
+%  Academy of Artificial Intelligence and Advanced Technology (AIAT)
+%  Department of Professional Skills and Practice
+%  Version 1.0  |  Academic year 2026-27
+%
+%  Build with:   latexmk -pdf thesis      (or simply:  make)
+%  Engine:       pdfLaTeX (default). See README.md for XeLaTeX/LuaLaTeX.
+% ---------------------------------------------------------------------------
+
+\documentclass[a4paper,12pt,oneside]{book}
+
+% --- Page geometry, matching the Word template ------------------------------
+\usepackage[left=3.05cm,right=3.05cm,top=2.54cm,bottom=2.54cm]{geometry}
+
+% --- Fonts: Arial-equivalent sans serif throughout --------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=0.92]{helvet}       % Helvetica: the Arial metric equivalent
+\renewcommand{\familydefault}{\sfdefault}
+
+% --- Line spacing: 1.5, as in the Word template -----------------------------
+\usepackage{setspace}
+\onehalfspacing
+
+% --- Graphics, tables and mathematics ---------------------------------------
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+
+% --- Captions: small, bold label, centred -----------------------------------
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,justification=centering,
+              singlelinecheck=false,skip=6pt}
+
+% --- Headings: 14 pt bold centred chapter, 12 pt bold section ---------------
+\usepackage{titlesec}
+\titleformat{\chapter}[block]
+  {\normalfont\fontsize{14}{17}\bfseries\centering}
+  {\chaptertitlename\ \thechapter.}{0.6em}{\fontsize{14}{17}\bfseries\centering}
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+\titleformat{\section}
+  {\normalfont\fontsize{12}{15}\bfseries}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{18pt}{6pt}
+\titleformat{\subsection}
+  {\normalfont\fontsize{12}{15}\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+\titleformat{\subsubsection}
+  {\normalfont\fontsize{12}{15}\bfseries\itshape}{\thesubsubsection}{0.6em}{}
+% Front-matter and back-matter headings are unnumbered: use \chapter*{...}
+
+% --- Headers and footers: page number centred in the footer -----------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+% The book class switches to roman numerals in \frontmatter and back to
+% arabic numerals in \mainmatter automatically.
+
+% --- Code listings ----------------------------------------------------------
+\usepackage{listings}
+\usepackage{xcolor}
+\definecolor{lightgray}{rgb}{0.96,0.96,0.96}
+\definecolor{darkblue}{rgb}{0,0.03,0.25}
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{gray},
+  backgroundcolor=\color{lightgray},
+  tabsize=2,
+  showstringspaces=false,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  captionpos=b,
+}
+
+% --- Hyperlinks -------------------------------------------------------------
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true, linkcolor=darkblue, citecolor=darkblue, urlcolor=darkblue,
+  bookmarksnumbered=true,
+  pdftitle={Thesis - <Your name>},
+  pdfauthor={<Your name>},
+}
+
+% --- Bibliography: IEEE numeric by default ----------------------------------
+% For Harvard instead, comment out the two lines below and uncomment the
+% Harvard pair, then rebuild twice.
+\usepackage[numbers,sort&compress]{natbib}
+\bibliographystyle{IEEEtran}
+% \usepackage{natbib}
+% \bibliographystyle{agsm}
+\renewcommand{\bibname}{References Cited}
+
+% --- Avoid widows and orphans ----------------------------------------------
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+% --- Document metadata used by title.tex and frontmatter.tex ----------------
+\newcommand{\thesistitle}{The Title of Your Work}
+\newcommand{\authorname}{<Your name>}
+\newcommand{\studentid}{<Your student ID>}
+\newcommand{\supervisorname}{<Your supervisor's name>}
+\newcommand{\submissiondate}{<Month Year>}
+\newcommand{\thesistype}{Thesis}
+\newcommand{\degreetext}{MASTER OF SCIENCE}
+
+\begin{document}
+
+\include{title}
+
+\frontmatter
+\setlength{\parskip}{10pt}
+\include{frontmatter}
+
+\setlength{\parskip}{0pt}
+\tableofcontents
+\listoftables
+\listoffigures
+\setlength{\parskip}{6pt}
+
+\mainmatter
+\include{content}
+
+\singlespacing
+\bibliography{references}
+\addcontentsline{toc}{chapter}{References Cited}
+
+\appendix
+\include{appendices}
+
+\end{document}
