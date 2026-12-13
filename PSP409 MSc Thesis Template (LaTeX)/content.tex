@@ -414,12 +414,18 @@ The system is implemented in Python 3.12: about 3,800 lines of backend code (eng
 
 \textbf{HPC deployment.} Code was deployed with rsync over SSH; each experiment was a Slurm job requesting one RTX 3090, 48 GB of memory and a time limit. The Year 2 and Year 3 natural runs took 1 h 52 min and 2 h 9 min of wall-clock time. 
 
-\textbf{Trace viewer.} A static React page shows each student’s profile, event timeline, conversations with read receipts and evolving leaning; any appraisal opens to its cited sentences (Figure 9).
+\textbf{Trace viewer.} A static React page shows each student’s profile, event timeline, conversations with read receipts and evolving leaning; any appraisal opens to its cited sentences (Figures 9 and 10).
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=1.00\textwidth]{placeholder_1}
-  \caption{Trace viewer: student profile and event timeline. \placeholder{Screenshot to be inserted.}}
+  \includegraphics[width=1.00\textwidth]{viewer_profile}
+  \caption{Trace viewer: profile view of a synthetic student (S04, Year 2), with goal, interests, observer-only course ranking and private opening.}
   \label{fig:9}
+\end{figure}
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.00\textwidth]{viewer_flow}
+  \caption{Trace viewer: information-flow view with conversation threads, replies and read receipts.}
+  \label{fig:10}
 \end{figure}
 
 \chapter{Evaluation and Results}
@@ -514,7 +520,7 @@ Consistency across conditions provides a robustness check. The two cohorts, whic
 
 \subsection{Computational performance}
 
-Table 8 and Figure 10 report the cost. A natural run of 30 agents generated 1,638–1,737 events and 660–733 model calls, consumed 1.44–1.64 million tokens and took 1.9–2.2 hours on one RTX 3090. Median latency was 5.5 s with a long tail (95th percentile ≈ 48 s), mainly long appraisal outputs with two workers sharing one GPU. Disabling communication roughly halved the cost (273–289 calls, about 0.5 million tokens); opportunities, inbox windows and appraisals dominated the call count.
+Table 8 and Figure 11 report the cost. A natural run of 30 agents generated 1,638–1,737 events and 660–733 model calls, consumed 1.44–1.64 million tokens and took 1.9–2.2 hours on one RTX 3090. Median latency was 5.5 s with a long tail (95th percentile ≈ 48 s), mainly long appraisal outputs with two workers sharing one GPU. Disabling communication roughly halved the cost (273–289 calls, about 0.5 million tokens); opportunities, inbox windows and appraisals dominated the call count.
 \begin{table}[!htbp]
   \centering\small
   \caption{Computational cost per run}
@@ -538,7 +544,7 @@ Table 8 and Figure 10 report the cost. A natural run of 30 agents generated 1,63
   \centering
   \includegraphics[width=1.00\textwidth]{tech_calls_tokens}
   \caption{Model calls by task in the natural runs (left) and token consumption per run (right).}
-  \label{fig:10}
+  \label{fig:11}
 \end{figure}
 
 The memory and reasoning mechanisms are evaluated by the ablations in Section 5.3.10.
@@ -547,12 +553,12 @@ The memory and reasoning mechanisms are evaluated by the ablations in Section 5.
 
 \subsection{Opening preferences}
 
-Figure 11 shows the private-opening first choices and the final submissions in the natural condition. Software Design dominated the openings in both cohorts (23 and 24 of 30), followed by Data Practice (4 and 3). The two cohorts’ openings were identical for 29 of 30 students; the exception, S18, opened with Data Practice in Year 2 and with Software Design in Year 3, where S18 is GPA-first. All six interest-led students opened with the course matching their interest in both cohorts.
+Figure 12 shows the private-opening first choices and the final submissions in the natural condition. Software Design dominated the openings in both cohorts (23 and 24 of 30), followed by Data Practice (4 and 3). The two cohorts’ openings were identical for 29 of 30 students; the exception, S18, opened with Data Practice in Year 2 and with Software Design in Year 3, where S18 is GPA-first. All six interest-led students opened with the course matching their interest in both cohorts.
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=1.00\textwidth]{res_courses}
   \caption{Opening choices and final submissions by course in the natural condition.}
-  \label{fig:11}
+  \label{fig:12}
 \end{figure}
 
 \subsection{Final choices and timing}
@@ -575,12 +581,12 @@ The evidence types cited show what kind of information students were working wit
 
 \subsection{Evidence at submission and unresolved questions}
 
-At submission, 29 Year 2 and 28 Year 3 students cited at least one source they had read (Figure 12, left). Handbook entries were cited by 27 and 25 students; peer messages by 9 and 12. Year 3 students cited more sources per decision: 19 of 30 cited two or more, against 10 of 30 in Year 2.
+At submission, 29 Year 2 and 28 Year 3 students cited at least one source they had read (Figure 13, left). Handbook entries were cited by 27 and 25 students; peer messages by 9 and 12. Year 3 students cited more sources per decision: 19 of 30 cited two or more, against 10 of 30 in Year 2.
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=1.00\textwidth]{res_evidence_questions}
   \caption{Sources cited at submission (left) and topics of unresolved questions after submission (right).}
-  \label{fig:12}
+  \label{fig:13}
 \end{figure}
 
 Committing did not mean that every question had been answered. In each cohort, 24 of 30 students reported an important question still open after submitting (Figure above, right). Workload and time were by far the most common topic (14 in each cohort), followed by difficulty (5) and assessment or grading (3 and 4). GPA-first students accounted for 13 of the 24 in Year 2 and 16 of the 24 in Year 3. Typical questions were ``What is the weekly project workload for Software Design?'' and ``How does the workload of C02 compare to other courses?''—precisely the information the handbook does not provide.
@@ -648,7 +654,7 @@ The two conditions differed far more in process than in outcome. Without peers, 
 
 \subsection{Senior replies}
 
-In the senior-reply stage the same twelve students in each cohort—drawn at random—received replies; eight of the twelve in Year 2 and nine in Year 3 are GPA-first. Nearly all questions concerned workload and assessment. Each recipient was run three times from the same pre-submission state: with no reply, with past-student excerpts only, and with the same excerpts plus a personalised reply. Comparing the arms shows the effect of experience information alone, of a full reply, and of the advice itself with the excerpts held fixed. Table 11 and Figure 13 report the results.
+In the senior-reply stage the same twelve students in each cohort—drawn at random—received replies; eight of the twelve in Year 2 and nine in Year 3 are GPA-first. Nearly all questions concerned workload and assessment. Each recipient was run three times from the same pre-submission state: with no reply, with past-student excerpts only, and with the same excerpts plus a personalised reply. Comparing the arms shows the effect of experience information alone, of a full reply, and of the advice itself with the excerpts held fixed. Table 11 and Figure 14 report the results.
 \begin{table}[!htbp]
   \centering\small
   \caption{Senior-reply arms for the twelve recipients in each cohort}
@@ -674,7 +680,7 @@ In the senior-reply stage the same twelve students in each cohort—drawn at ran
   \centering
   \includegraphics[width=1.00\textwidth]{res_advice}
   \caption{Senior-reply arms: recipients submitting a different course in each pairwise comparison (left) and new switches (right).}
-  \label{fig:13}
+  \label{fig:14}
 \end{figure}
 
 \textbf{Experience excerpts alone barely changed choices.} In Year 2 every recipient submitted the same course with excerpts as with no reply. In Year 3 one student did not: S11, who had opened with Interaction Research but drifted to Software Design when left without a reply, returned to Interaction Research after reading the excerpts. Excerpts therefore produced no new switch in either cohort; at most they helped one student hold an existing preference.
@@ -727,13 +733,7 @@ Relayed first-hand experiences were the exception. Although they made up a minor
 
 S11, GPA-first, opened with Interaction Research, with Software Design as the alternative. On Day 0 it read classmates’ questions and three relayed experiences in the group, including one on the Software Design rubric: ``The design rubric rewarded explaining one rejected option. The sample answer showed how much detail to give.''
 
-S11 kept its options open until an inbox window on Day 4 at 11:46, then submitted Software Design, explaining that it ``has staggered deadlines which may reduce workload risk, and the design rubric rewards explaining rejected options'', and that ``the workload risk in C02 seems more manageable based on peer feedback''. Both reasons can be traced to sentences S11 had read: the first to its own opening trade-off and the handbook, the second to the relayed rubric account. A concrete first-hand detail resolved a trade-off the official description had left open (Figure 14).
-\begin{figure}[!htbp]
-  \centering
-  \includegraphics[width=1.00\textwidth]{placeholder_3}
-  \caption{Decision-evolution view of S11 (Year 3). \placeholder{Screenshot to be inserted.}}
-  \label{fig:14}
-\end{figure}
+S11 kept its options open until an inbox window on Day 4 at 11:46, then submitted Software Design, explaining that it ``has staggered deadlines which may reduce workload risk, and the design rubric rewards explaining rejected options'', and that ``the workload risk in C02 seems more manageable based on peer feedback''. Both reasons can be traced to sentences S11 had read: the first to its own opening trade-off and the handbook, the second to the relayed rubric account. A concrete first-hand detail resolved a trade-off the official description had left open.
 
 \subsection{Reinterpreting ``protecting GPA'': S01, Year 2}
 

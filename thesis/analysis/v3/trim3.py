@@ -50,6 +50,19 @@ else:
      "**风险与应对。** LLM 智能体可能再现刻板印象或生成缺乏依据的陈述 {{santurkar}}。输出受模式约束，评价必须引用学生读过的原句，判断更新经证据门控，每个输入和输出都保存以供审核；结果作为模拟人群的属性报告，并给出明确的分母（第 6.4 节）。"])
 
 if lang=='en':
+    S("cited sentences (Figure '+str(nf())+').')","cited sentences (Figures '+str(nf())+' and '+str(nf()+1)+').')")
+    S("FIGR('placeholder_1.png','Trace viewer: student profile and event timeline. [[Screenshot to be inserted.]]')",
+      "FIGR('viewer_profile.jpg','Trace viewer: profile view of a synthetic student (S04, Year 2), with goal, interests, observer-only course ranking and private opening.',15)\nFIGR('viewer_flow.jpg','Trace viewer: information-flow view with conversation threads, replies and read receipts.',15)")
+    S(" description had left open (Figure '+str(nf())+').')"," description had left open.')")
+    S("FIGR('placeholder_3.png','Decision-evolution view of S11 (Year 3). [[Screenshot to be inserted.]]')\n","")
+else:
+    S("所引原句（图 '+str(nf())+'）。')","所引原句（图 '+str(nf())+' 和图 '+str(nf()+1)+'）。')")
+    S("FIGR('placeholder_1.png','轨迹查看页面：学生画像与事件时间线。[[此处插入截图。]]')",
+      "FIGR('viewer_profile.jpg','轨迹查看页面：一名合成学生（大二 S04）的画像视图，包括目标、兴趣、仅供观察者查看的课程排序和私人开场。',15)\nFIGR('viewer_flow.jpg','轨迹查看页面：信息流视图，显示会话、回复和阅读回执。',15)")
+    S("没有解决的取舍（图 '+str(nf())+'）。')","没有解决的取舍。')")
+    S("FIGR('placeholder_3.png','大三 S11 的决策演变视图。[[此处插入截图。]]')\n","")
+
+if lang=='en':
     S("rank three electives before and after reading six peer comments (70 valid pairs).')",
       "rank three electives before and after reading six peer comments (70 valid pairs); Figure '+str(nf())+' shows this task as presented to respondents.')\nFIGR('survey_screen_q13.png','Questionnaire items Q13–Q15: ranking task before and after reading six student comments.',13)")
 else:
