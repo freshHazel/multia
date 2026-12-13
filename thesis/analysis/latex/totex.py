@@ -2,6 +2,10 @@ import re, json, shutil, os, sys
 SP='/tmp/claude-0/s/918753236982/scratchpad/'
 OUT=sys.argv[1]
 src=open(SP+'v3/tbuild3t2.py',encoding='utf-8').read()
+# LaTeX version: no Section 4.4 (project management)
+i=src.index("H2('4.4 Project management"); j=src.index('# ================= CHAPTER 5')
+src=src[:i]+src[j:]
+BW={'flow_framework.png','tech_architecture.png','flow_memory.png','flow_experiment.png','tech_sequence.png'}
 FIGDIR=SP+'work/f5/'
 os.makedirs(OUT+'/figures',exist_ok=True)
 # ---------- conversion helpers
@@ -65,7 +69,7 @@ def T(title,header,rows,widths=None,note=None,fs=None):
     return CNT['Table']
 def FIGR(fn,text,w=15.5):
     CNT['Figure']+=1
-    shutil.copy(FIGDIR+fn,OUT+'/figures/'+fn)
+    shutil.copy((SP+'work/f5bw/' if fn in BW else FIGDIR)+fn,OUT+'/figures/'+fn)
     emit('\\begin{figure}[!htbp]\n  \\centering\n  \\includegraphics[width=%.2f\\textwidth]{%s}\n  \\caption{%s}\n  \\label{fig:%d}\n\\end{figure}'%(min(w/14.9,1.0),fn[:-4],tex(text),CNT['Figure']))
     return CNT['Figure']
 class Dummy:
