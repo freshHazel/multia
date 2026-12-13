@@ -1,7 +1,7 @@
 import re, json, shutil, os, sys
 SP='/tmp/claude-0/s/918753236982/scratchpad/'
 OUT=sys.argv[1]
-src=open(SP+'v3/tbuild3t3.py',encoding='utf-8').read()
+src=open(SP+'v3/tbuild3t4.py',encoding='utf-8').read()
 # LaTeX version: no Section 4.4 (project management)
 i=src.index("H2('4.4 Project management"); j=src.index('# ================= CHAPTER 5')
 src=src[:i]+src[j:]
