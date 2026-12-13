@@ -18,7 +18,7 @@ module = re.search(r'<script type="module">(.*?)</script>', head, re.S)
 head = head[:module.start()] + head[module.end():]
 head += "<style>" + Path(__file__).with_name("defense-replay.css").read_text() + "</style>"
 options, payloads, pairs = [], [], {}
-labels = {'':'自然交流', '-independent':'独立组', '-noreview':'关闭私人反思', '-norecall':'关闭记忆回顾'}
+labels = {'':'自然交流', '-independent':'独立组', '-noreview':'关闭私人反思', '-norecall':'关闭记忆回顾', '-norecall-citationfix':'关闭记忆回顾（引用修复）'}
 for path in args.runs:
     raw = path.read_bytes()
     run = json.loads(raw)
