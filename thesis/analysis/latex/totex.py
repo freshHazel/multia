@@ -1,7 +1,7 @@
 import re, json, shutil, os, sys
 SP='/tmp/claude-0/s/918753236982/scratchpad/'
 OUT=sys.argv[1]
-src=open(SP+'v3/tbuild3t.py',encoding='utf-8').read()
+src=open(SP+'v3/tbuild3t2.py',encoding='utf-8').read()
 FIGDIR=SP+'work/f5/'
 os.makedirs(OUT+'/figures',exist_ok=True)
 # ---------- conversion helpers
