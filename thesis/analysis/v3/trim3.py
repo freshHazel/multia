@@ -26,11 +26,6 @@ if lang=='en':
     S("thank my supervisor, [[supervisor’s name]], for","thank my supervisor, Bo Zhao, for")
     after_block("**Natural-language interaction.**","P('The problem addressed is therefore twofold: to build an LLM-based multi-agent simulation in which agents interact in natural language under controlled exposure, keep individual memories and make traceable, reproducible decisions; and to use it to establish how peer communication, senior-student advice and year of study shape the way students reach an elective choice.')")
     append_to("Each cohort runs in a natural condition"," This design suits the question because it combines what neither source offers alone: the questionnaire grounds the cohorts in real students’ priorities, while the paired simulation observes the same students under controlled information conditions and records the decision process that field data cannot capture (Section 3.2.4).")
-    replace_line("**Human participants.**",[
-     "P('**Ethical review.** The questionnaire was submitted through XJTLU’s research ethics application for research involving human participants (project “Multi-agent simulation of student module selection”, supervised by Bo Zhao) [[approval reference number and date]]. The risk-assessment checklist identified no vulnerable participants, deception, covert data collection, sensitive topics, intrusive procedures or risks to participants or the researcher, and no external permission was required. The study was designed with reference to national requirements, XJTLU’s Policy on Ethical Conduct in Research and UK guidance (UKRIO, UKRI, ESRC).')",
-     "P('**Participants and consent.** University students aged 18 or over with experience of course selection, most of them at XJTLU, were invited by voluntary convenience sampling through personal contacts and student groups, using a link or QR code to a questionnaire on the Wenjuanxing platform; the analysis uses the 74 complete responses received. The participant information sheet appeared on the first page; participants confirmed electronically that they were 18 or over, had understood the information and agreed to take part, and could stop at any time before submitting. Participation took about 5–8 minutes and was unpaid.')",
-     "P('**Data protection.** No identifying information was collected. Responses were exported from Wenjuanxing (servers in mainland China) to a password-protected computer accessible only to the researcher and supervisor, are not transferred outside mainland China and will be deleted three years after the project ends. Because responses are anonymous, they cannot be withdrawn once submitted. Results are reported only in aggregate, and no synthetic student corresponds to a real respondent.')",
-     "P('**Use of AI.** Only aggregated findings—response distributions and summary statistics—informed the simulation; no individual response was entered into the language model, which is open-source and runs locally on university computing resources. Participants did not interact with any AI system.')"])
 else:
     i=idx("ABS=[",('ABS=[',)); j=i
     while not L[j].rstrip().endswith(']'): j+=1
@@ -40,11 +35,20 @@ else:
     S("感谢我的导师[[导师姓名]]在","感谢我的导师 Bo Zhao 在")
     after_block("**自然语言交互。**","P('因此，本研究要解决的问题有两方面：构建一个基于 LLM 的多智能体模拟，使智能体在受控信息接触下用自然语言交互、保有个体记忆并做出可追溯、可复现的决定；并用它弄清同伴交流、学长建议和年级如何影响学生做出选修课选择的过程。')")
     append_to("每个年级组先运行自然组","这一设计适合本研究问题，因为它结合了单一数据来源都无法提供的东西：问卷使群体以真实学生的优先考虑为依据，配对模拟则在受控信息条件下观察同一批学生，并记录现实数据无法捕捉的决策过程（第 3.2.4 节）。")
-    replace_line("**人类参与者。**",[
-     "P('**伦理审查。** 问卷已通过 XJTLU 涉及人类参与者研究的伦理申请提交审查（项目“Multi-agent simulation of student module selection”，指导教师 Bo Zhao）[[批准编号与日期]]。风险评估清单显示，本研究不涉及弱势参与者、欺骗、隐蔽收集数据、敏感话题、侵入性程序，也不会给参与者或研究者带来风险，且无需外部机构许可。研究设计参考了国家相关要求、XJTLU《研究伦理行为政策》以及英国的相关指南（UKRIO、UKRI、ESRC）。')",
-     "P('**参与者与知情同意。** 研究以自愿方便抽样，通过个人联系和学生群邀请年满 18 岁、有选课经历的大学生（大多为 XJTLU 学生），经链接或二维码填写问卷星问卷；分析使用收到的 74 份完整答卷。参与者信息说明位于问卷首页；参与者以电子方式确认年满 18 岁、已理解说明并自愿参加，提交前可随时退出。填写约需 5–8 分钟，无报酬。')",
-     "P('**数据保护。** 不收集任何可识别身份的信息。答卷从问卷星（服务器位于中国大陆）导出到一台设有密码、仅研究者和导师可访问的电脑上，不传输到中国大陆以外，并将在项目结束三年后删除。由于答卷是匿名的，提交后无法撤回。结果只以汇总形式报告，没有任何合成学生对应真实受访者。')",
-     "P('**人工智能的使用。** 只有汇总后的发现——回答分布和汇总统计——用于设定模拟；没有任何个人答卷被输入语言模型，该模型为开源模型，在学校计算资源上本地运行。参与者不与任何人工智能系统交互。')"])
+def section(h_start,h_next,paras):
+    i=[k for k,l in enumerate(L) if l.startswith("H2('"+h_start)][0]; j=[k for k,l in enumerate(L) if l.startswith("H2('"+h_next)][0]
+    L[i+1:j]=["P('"+x+"')" for x in paras]
+if lang=='en':
+    section('3.3','3.4',[
+     "**Human participants.** Only the questionnaire involved human participants, and it was conducted under XJTLU’s research ethics procedures. Respondents were students aged 18 or over with experience of course selection, recruited voluntarily through personal contacts and student groups. An information sheet preceded the questionnaire, consent was given electronically, participants could stop at any time before submitting, and no payment was offered. No identifying information was collected; responses were stored on a password-protected computer within mainland China and are reported only in aggregate.",
+     "**Use of AI and synthetic agents.** Only aggregated findings informed the simulation; no individual response was entered into the language model, which is open-source (Apache 2.0) and ran locally on university GPUs. Simulated students, courses, experiences and replies are synthetic, and no synthetic student corresponds to a real respondent.",
+     "**Risks and mitigation.** LLM agents may reproduce stereotypes or produce unsupported statements {{santurkar}}. Outputs are schema-constrained, appraisals must cite sentences the student has read, updates are evidence-gated, and every input and output is stored for audit; results are reported as properties of the simulated population with explicit denominators (Section 6.4)."])
+else:
+    section('3.3','3.4',[
+     "**人类参与者。** 只有问卷涉及人类参与者，并按 XJTLU 的研究伦理程序开展。受访者是年满 18 岁、有选课经历的学生，通过个人联系和学生群自愿参与。问卷前附有参与者信息说明，参与者以电子方式表示同意，提交前可随时退出，没有报酬。研究不收集任何可识别身份的信息；答卷保存在中国大陆境内一台设有密码的电脑上，只以汇总形式报告。",
+     "**人工智能与合成智能体。** 只有汇总后的发现用于设定模拟，没有任何个人答卷被输入语言模型；该模型为开源模型（Apache 2.0），在学校 GPU 上本地运行。模拟中的学生、课程、经历和答复都是合成的，没有任何合成学生对应真实受访者。",
+     "**风险与应对。** LLM 智能体可能再现刻板印象或生成缺乏依据的陈述 {{santurkar}}。输出受模式约束，评价必须引用学生读过的原句，判断更新经证据门控，每个输入和输出都保存以供审核；结果作为模拟人群的属性报告，并给出明确的分母（第 6.4 节）。"])
+
 if lang=='en':
     S("rank three electives before and after reading six peer comments (70 valid pairs).')",
       "rank three electives before and after reading six peer comments (70 valid pairs); Figure '+str(nf())+' shows this task as presented to respondents.')\nFIGR('survey_screen_q13.png','Questionnaire items Q13–Q15: ranking task before and after reading six student comments.',13)")

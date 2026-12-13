@@ -217,19 +217,11 @@ All comparisons are paired by student. Binary outcomes are tested with the exact
 
 \section{Ethical, legal and risk considerations}
 
-\textbf{Ethical review.} The questionnaire was submitted through XJTLU’s research ethics application for research involving human participants (project ``Multi-agent simulation of student module selection'', supervised by Bo Zhao) \placeholder{approval reference number and date}. The risk-assessment checklist identified no vulnerable participants, deception, covert data collection, sensitive topics, intrusive procedures or risks to participants or the researcher, and no external permission was required. The study was designed with reference to national requirements, XJTLU’s Policy on Ethical Conduct in Research and UK guidance (UKRIO, UKRI, ESRC).
+\textbf{Human participants.} Only the questionnaire involved human participants, and it was conducted under XJTLU’s research ethics procedures. Respondents were students aged 18 or over with experience of course selection, recruited voluntarily through personal contacts and student groups. An information sheet preceded the questionnaire, consent was given electronically, participants could stop at any time before submitting, and no payment was offered. No identifying information was collected; responses were stored on a password-protected computer within mainland China and are reported only in aggregate.
 
-\textbf{Participants and consent.} University students aged 18 or over with experience of course selection, most of them at XJTLU, were invited by voluntary convenience sampling through personal contacts and student groups, using a link or QR code to a questionnaire on the Wenjuanxing platform; the analysis uses the 74 complete responses received. The participant information sheet appeared on the first page; participants confirmed electronically that they were 18 or over, had understood the information and agreed to take part, and could stop at any time before submitting. Participation took about 5–8 minutes and was unpaid.
+\textbf{Use of AI and synthetic agents.} Only aggregated findings informed the simulation; no individual response was entered into the language model, which is open-source (Apache 2.0) and ran locally on university GPUs. Simulated students, courses, experiences and replies are synthetic, and no synthetic student corresponds to a real respondent.
 
-\textbf{Data protection.} No identifying information was collected. Responses were exported from Wenjuanxing (servers in mainland China) to a password-protected computer accessible only to the researcher and supervisor, are not transferred outside mainland China and will be deleted three years after the project ends. Because responses are anonymous, they cannot be withdrawn once submitted. Results are reported only in aggregate, and no synthetic student corresponds to a real respondent.
-
-\textbf{Use of AI.} Only aggregated findings—response distributions and summary statistics—informed the simulation; no individual response was entered into the language model, which is open-source and runs locally on university computing resources. Participants did not interact with any AI system.
-
-\textbf{Synthetic agents.} Students, courses, relayed experiences and senior replies are synthetic, and results are reported as properties of the simulated population.
-
-\textbf{Legal and licensing.} Qwen3 is released under the Apache 2.0 licence; vLLM, SQLite, Python and the analysis libraries are open-source. All inference ran on university HPC resources; no questionnaire data or prompts were sent to external services.
-
-\textbf{Risks and mitigation.} LLM agents may reproduce stereotypes or produce unsupported statements \cite{santurkar}. Outputs are schema-constrained, appraisals must cite sentences the student has read, updates are evidence-gated, and every input and output is stored for audit; over-interpretation is addressed by paired reporting, explicit denominators and Section 6.4.
+\textbf{Risks and mitigation.} LLM agents may reproduce stereotypes or produce unsupported statements \cite{santurkar}. Outputs are schema-constrained, appraisals must cite sentences the student has read, updates are evidence-gated, and every input and output is stored for audit; results are reported as properties of the simulated population with explicit denominators (Section 6.4).
 
 \section{Feasibility and limitations}
 
